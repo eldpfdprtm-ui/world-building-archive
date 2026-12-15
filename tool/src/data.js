@@ -63,6 +63,10 @@ const SRC = {
   chronicle: { t: '옛 연대기(12세기 초) 사도 안드레아 이야기 원문', u: 'https://azbyka.ru/otechnik/prochee/izbornik-sbornik-proizvedenij-literatury-drevnej-rusi/1_3', c: '옛 원전 · 이용 조건 확인 전' },
   ktItaly: { t: 'Korea Times 2008-02-17 이태리타월 기사', u: 'https://www.koreatimes.co.kr/business/companies/20080217/italy-towel-enjoys-decades-of-boom', c: '언론 기사 · 인용만' },
   medBath: { t: 'Medievalists.net 「Did people in the Middle Ages take baths?」', u: 'https://www.medievalists.net/2013/04/did-people-in-the-middle-ages-take-baths/', c: '이용 조건 확인 전' },
+  wkSento: { t: 'Wikipedia "Sentō"', u: 'https://en.wikipedia.org/wiki/Sent%C5%8D', c: WIKI },
+  wkMikveh: { t: 'Wikipedia "Mikveh"', u: 'https://en.wikipedia.org/wiki/Mikveh', c: WIKI },
+  wkStepwell: { t: 'Wikipedia "Stepwell"', u: 'https://en.wikipedia.org/wiki/Stepwell', c: WIKI },
+  unRani: { t: 'UNESCO 세계유산 「Rani-ki-Vav」', u: 'https://whc.unesco.org/en/list/922', c: 'UNESCO · CC BY-SA 3.0 IGO' },
   wkOndol: { t: '위키백과 「온돌」', u: 'https://ko.wikipedia.org/wiki/%EC%98%A8%EB%8F%8C', c: WIKI },
   wkHypo: { t: 'Wikipedia "Hypocaust"', u: 'https://en.wikipedia.org/wiki/Hypocaust', c: WIKI },
   vitru: { t: 'Vitruvius, De architectura 5권 10장(욕장)', u: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/5*.html', c: '옛 원전 · 번역문 이용 조건 확인 전' },
@@ -296,7 +300,7 @@ const BUILDINGS = [
     rooms: '큰 수영 못 → 찬물 방 → 미지근한 방 → 뜨거운 방(둥근 돔) · 양옆 운동장 · 도서관',
     history: [['옛 생각', '욕장은 씻는 곳'], ['새 근거', '운동 · 책 읽기 · 만남이 한데 있음'], ['지금', '도시 모임 시설로 봄']],
     myths: ['medievalbath'], techs: ['hypocaust', 'aqueduct'], links: ['물가 대비 도감(그때 값)', '크기도감(넓이 자)'], src: ['wkCara'],
-    words: '로마 목욕탕 욕장 카라칼라 테르마이 baths of caracalla thermae', events: [[212, null, '짓기 시작'], [216, null, '열음'], [235, null, '바깥 구역 마침(대략)']]
+    words: '로마 목욕탕 욕장 로마욕장 카라칼라 테르마이 baths of caracalla thermae', events: [[212, null, '짓기 시작'], [216, null, '열음'], [235, null, '바깥 구역 마침(대략)']]
   },
   {
     id: 'pubbath', ko: '대중목욕탕', local: '목욕탕 · 공중목욕탕', en: 'Korean public bathhouse (mogyoktang)', old: '공중욕장',
@@ -381,6 +385,42 @@ const BUILDINGS = [
     history: [['옛 생각', '지금 건물이 옛 그대로'], ['새 근거', '헐려 다른 궁 전각을 짓는 데 옮겨 씀'], ['지금', '지금 건물은 다시 지은 것 — 복원 가름 「새로 지음」']],
     myths: [], techs: ['ondol'], links: ['궁정 예법 사전(전각 쓰임 · 동선)', '고을 지도(서울 종로)'], src: ['encyGang', 'wkGang', 'royal'],
     words: '경복궁 강녕전 왕 침전 궁궐 온돌 gyeongbokgung', events: [[1395, null, '강녕전 처음 지음'], [1553, null, '강녕전 불탐'], [1554, null, '강녕전 다시 지음'], [1592, null, '강녕전 불탐(임진 전쟁)'], [1867, null, '강녕전 다시 지음(대략)'], [1920, null, '강녕전 헐어 창덕궁 내전에 씀'], [1994, 12, '강녕전 다시 지음 마침']]
+  },
+  {
+    id: 'sento', ko: '센토', local: '銭湯 (せんとう)', en: 'Sentō (Japanese public bath)', old: '유야(湯屋)',
+    u1: '목욕', u2: '공중 목욕탕', tags: [], form: '갈래 꼴', region: '동아시아', place: '일본 도시', y: 1600,
+    era: '에도 시대 도시에 넓게 퍼짐(때 · 첫 곳은 확인 전) · 지금은 줄어듦', climate: '습한 바닷가 기후', strength: '모름',
+    remain: ['확인됨', '지금 쓰는 곳 있음'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['나무', '타일'], structure: ['짜기', '틀 + 채움'], heat: '물 데움(솥 → 보일러)', cool: '—', water: '우물 → 상수도',
+    size: '확인 전', nowUse: '그대로 씀', builder: '가게 주인', cost: '확인 전',
+    rebuild: '없음', risk: '데임 · 미끄러짐', roof: '박공', mat0: '나무',
+    plan: null, sec: null, rooms: '확인 전',
+    history: [['옛 생각', '확인 전'], ['새 근거', '확인 전'], ['지금', '확인 전 표제어 — 이름 · 갈래 · 출처만']],
+    myths: [], techs: [], links: ['대중목욕탕과 견줌'], src: ['wkSento'], words: '일본 목욕탕 센토 대중탕 sento', events: []
+  },
+  {
+    id: 'mikveh', ko: '미크베', local: 'מקווה', en: 'Mikveh (Jewish ritual bath)', old: '—',
+    u1: '목욕', u2: '의례 목욕 시설', tags: ['종교(의례)'], form: '갈래 꼴', region: '서아시아 · 북아프리카', place: '유대 공동체가 있는 곳', y: -100,
+    era: '옛 유적은 기원전 1세기 무렵부터 많음(대략 · 확인 전) · 지금도 씀', climate: '—', strength: '모름',
+    remain: ['확인됨', '옛 유적 · 지금 쓰는 곳 모두 있음'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['돌'], structure: ['쌓기'], heat: '없음', cool: '—', water: '빗물 · 샘물',
+    size: '확인 전', nowUse: '그대로 씀 · 유적', builder: '공동체', cost: '확인 전',
+    rebuild: '없음', risk: '—', roof: '모름', mat0: '돌',
+    plan: null, sec: null, rooms: '계단으로 내려가는 못(확인 전)',
+    history: [['옛 생각', '확인 전'], ['새 근거', '확인 전'], ['지금', '확인 전 표제어 — 이름 · 갈래 · 출처만']],
+    myths: [], techs: [], links: ['종교 건물 갈래'], src: ['wkMikveh'], words: '유대 의례 목욕 의례목욕시설 미크베 mikveh', events: []
+  },
+  {
+    id: 'stepwell', ko: '계단 우물', local: 'बावड़ी (바오리) · vav', en: 'Stepwell', old: '—',
+    u1: '물', u2: '우물', tags: ['목욕(씻는 자리)', '종교'], form: '갈래 꼴', region: '남아시아', place: '인도 서부(구자라트 · 라자스탄)', y: 1050,
+    era: '라니 키 바브(파탄)는 11세기 · 2014년 세계유산(확인 전)', climate: '건조 · 계절풍(마른 철이 김)', strength: '모름',
+    remain: ['확인됨', '여럿 남음'], restore: ['고쳐 지음', '곳마다 다름'],
+    material: ['돌'], structure: ['쌓기'], heat: '없음', cool: '땅속(시원함)', water: '우물 · 물 저장',
+    size: '확인 전', nowUse: '관광 · 유적', builder: '나라 · 기부', cost: '확인 전',
+    rebuild: '없음', risk: '떨어짐', roof: '모름', mat0: '돌',
+    plan: null, sec: null, rooms: '여러 층 계단으로 물가까지 내려감',
+    history: [['옛 생각', '확인 전'], ['새 근거', '확인 전'], ['지금', '확인 전 표제어 — 이름 · 갈래 · 출처만']],
+    myths: [], techs: [], links: ['물 갈래(우물 · 물 저장)'], src: ['wkStepwell', 'unRani'], words: '계단 우물 바오리 바브 stepwell', events: [[2014, null, '라니 키 바브 세계유산(확인 전)']]
   }
 ];
 

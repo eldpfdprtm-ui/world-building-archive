@@ -7,4 +7,6 @@ for mark, name in (('/*DATA*/', 'data.js'), ('/*SVG*/', 'svg.js'), ('/*APP*/', '
     html = html.replace(mark, (src / name).read_text(encoding='utf-8'))
 out = Path(__file__).parent / 'index.html'
 out.write_text(html, encoding='utf-8')
+dist = Path(__file__).parent / 'dist'; dist.mkdir(exist_ok=True)
+(dist / '집성곽건축도감_1판_내부.html').write_text(html, encoding='utf-8')
 print(out, len(html.encode('utf-8')), 'bytes')

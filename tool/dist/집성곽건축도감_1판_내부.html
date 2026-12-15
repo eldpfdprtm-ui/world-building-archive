@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동서고금 집 · 성곽 · 건축 도감 · 1판 · 내부</title>
+<meta name="claude:search" content="동서고금의 집 · 성곽 · 목욕탕 · 난방 기술을 쓰임 축과 기술 축으로 나눠 찾는 건축 도감입니다. 세로 분류 칸에서 고르거나 찾기 칸에 이름을 치면 건물 한 장에 사진 · 복원 그림 · 평면 · 단면이 나란히 나오고, 남아 있음 · 복원 여부 · 출처 줄이 붙습니다. 온돌 · 하이포코스트 · 하맘 · 반야 같은 난방 · 목욕 갈래를 견줌 판 · 대입표 · 교차표 · 연표로 볼 수 있습니다. 건축 사전, 건축사 백과, 문화유산 목록과 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121518);--panel:light-dark(#f4f4f2,#1a1e22);--ink:light-dark(#1b1d20,#e8eaed);--muted:light-dark(#5b626b,#9ea7b0);--line:light-dark(#dfe2e5,#2d3339);
+--soot:light-dark(#23292e,#0b0d0f);--soot-ink:#f2efe9;--fire:light-dark(#c4421a,#ff7b4a);--fire-soft:light-dark(#fbe6dc,#3a2219);--water:light-dark(#1d6c96,#62b4e0);--water-f:light-dark(rgba(29,108,150,.18),rgba(98,180,224,.22));
+--earth:light-dark(#ece6dc,#26231f);--wall:light-dark(#d8d2c8,#4a463f);--wall2:light-dark(#b9b1a4,#6b655b);--wood:light-dark(#c69a66,#8a6844);--ondol:light-dark(#f6dccb,#4b3125);--maru:light-dark(#ecd7b6,#4d3e2b);--smoke:light-dark(#7d848c,#8d959e);
+--ok:light-dark(#2d6a3e,#7fcf95);--warn:light-dark(#9a5a00,#f0b25a);--bad:light-dark(#a1261c,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-contrast=high]{--ink:light-dark(#000,#fff);--muted:light-dark(#1d1d1d,#e6e6e6);--line:light-dark(#000,#fff);--panel:light-dark(#fff,#000);--bg:light-dark(#fff,#000)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{display:flex;flex-direction:column;margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+h2,h3,h4{margin:0}
+a{color:var(--water)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+.m{color:var(--muted);font-size:.85rem}
+pre,.scroll{overflow-x:auto}
+/* 머리 */
+.top{background:var(--soot);color:var(--soot-ink);position:sticky;top:0;z-index:20}
+.ver{display:flex;gap:8px;align-items:center;padding:4px 16px;font-size:.8rem;opacity:.9;max-width:1400px;margin:0 auto}
+.ver .inner{background:var(--fire);color:#fff;border-radius:4px;padding:0 8px;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 16px 10px;max-width:1400px;margin:0 auto}
+.bar .ib,.bar select{min-height:44px;min-width:44px;border:1px solid #ffffff33;background:#ffffff12;color:var(--soot-ink);border-radius:8px;padding:0 10px}
+.bar a.ib{display:none;align-items:center;text-decoration:none}
+.bar .ib.on{background:var(--fire);border-color:var(--fire)}
+.bar select option{color:#000}
+.search{flex:1 1 260px;display:flex}
+.search input{width:100%;min-height:44px;border-radius:8px;border:0;padding:0 14px;font-size:16px;background:#fff;color:#111}
+.bar .grp{display:flex;gap:4px;align-items:center}
+.bar .lab{font-size:.8rem;opacity:.8}
+.id{max-width:1400px;margin:0 auto;padding:12px 16px 4px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.id h1{font:700 clamp(1.4rem,3vw,2rem)/1.1 "Noto Serif KR",serif;margin:0}
+.id p{margin:0;color:var(--muted)}
+#resume[hidden]{display:none}
+#resume{max-width:1400px;margin:6px auto 0;padding:6px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--fire-soft);border-radius:8px}
+#tools{max-width:1400px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px}
+.tool{min-height:40px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 14px;font-size:.9rem}
+.tool.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#filters{max-width:1400px;margin:0 auto;padding:0 16px 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flt{display:flex;align-items:center;gap:4px;font-size:.85rem;color:var(--muted)}
+.flt select{min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 6px;font-size:16px}
+.flt.set select{border-color:var(--fire);color:var(--fire)}
+option.z{color:#999}
+#path{max-width:1400px;margin:0 auto;padding:0 16px 6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.9rem}
+#path button{border:0;background:none;color:var(--water);text-decoration:underline;min-height:32px;padding:0 2px}
+#path i{color:var(--muted);font-style:normal}
+/* 세로 칸 */
+.dir{max-width:1400px;margin:0 auto;padding:0 16px 24px;display:grid;grid-template-columns:170px 170px 230px minmax(0,1fr);gap:12px;align-items:start}
+.col{background:var(--panel);border-radius:12px;padding:8px}
+.col h3{font-size:.8rem;color:var(--muted);font-weight:500;padding:4px 6px}
+#axis{display:flex;gap:4px;padding-bottom:6px;flex-wrap:wrap}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;border:0;background:none;border-radius:8px;padding:4px 8px;text-align:start}
+.row b{font-weight:500;color:var(--muted);font-size:.85rem}
+.row.on{background:var(--ink);color:var(--bg)}.row.on b{color:var(--bg)}
+.row.zero{opacity:.45}
+.c3h{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:4px 6px}
+.cnt{font-size:.8rem;color:var(--muted);margin-inline-end:auto}
+.mini{white-space:nowrap;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.mini select,.mini input{min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+.item{display:grid;grid-template-columns:1fr auto;gap:0 6px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;padding:8px;min-height:48px}
+.item .nm{font-weight:700}.item .sub{grid-column:1;font-size:.8rem;color:var(--muted)}.item .v3{grid-row:1/3;grid-column:2;align-self:center}
+.item.on{background:var(--bg);box-shadow:inset 4px 0 0 var(--fire)}
+.hits{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.8rem;padding:4px 6px}
+.empty{padding:12px}.empty p{color:var(--muted);font-size:.9rem}
+.chip{display:inline-flex;align-items:center;gap:4px;min-height:36px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 12px;font-size:.88rem;text-decoration:none;color:inherit;margin:2px}
+.chip.on{background:var(--fire);border-color:var(--fire);color:#fff}
+.chip.zero{opacity:.45}
+.chip b{font-weight:500;opacity:.75}
+.lnk{border:0;background:none;color:var(--water);text-decoration:underline;padding:0;min-height:0;text-align:start}
+/* 세 값 */
+.v3{font-size:.75rem;border-radius:4px;padding:1px 6px;font-weight:700;white-space:nowrap}
+.v-확인됨{background:light-dark(#e3f1e6,#1f3a27);color:var(--ok)}.v-확인\ 전{background:light-dark(#fdf0d8,#3b2e14);color:var(--warn)}.v-없음{background:light-dark(#f1e1df,#3d1f1c);color:var(--bad)}
+.vd{font-size:.8rem;font-weight:700;border-radius:4px;padding:1px 6px;white-space:nowrap}.vd-x{background:light-dark(#f1e1df,#3d1f1c);color:var(--bad)}.vd-h{background:light-dark(#fdf0d8,#3b2e14);color:var(--warn)}.vd-s{background:light-dark(#e2ecf4,#1c2d3a);color:var(--water)}
+/* 한 장 */
+#card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px 24px}
+.crumb{margin:0;font-size:.85rem;color:var(--muted)}
+#card h2{font:700 clamp(1.8rem,3.4vw,2.6rem)/1.05 "Noto Serif KR",serif;margin:4px 0}
+.names{margin:0 0 8px;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.bd{font-size:.85rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px}.bd.tag{border-style:dashed}
+.note{font-size:.88rem;color:var(--muted);margin:6px 0 0}
+.vchips{margin:14px 0 6px;display:flex;flex-wrap:wrap}
+.figs{display:grid;gap:10px}
+.figs.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.figs.tech{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;margin-top:14px}
+.fig{margin:0;background:var(--panel);border-radius:10px;padding:8px;display:flex;flex-direction:column}
+.fig figcaption{font-size:.78rem;color:var(--muted);padding-top:4px}
+.fig img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.fig .ph{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:1px dashed var(--line);border-radius:6px;padding:8px}
+.fig .ph span{font-size:.82rem;color:var(--muted)}
+.svgbox svg{width:100%;height:auto;display:block}
+.prin{margin:0;padding-inline-start:1.3em}.prin li{margin:6px 0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 18px;margin:16px 0 0}
+.f{border-top:1px solid var(--line);padding:6px 0;display:grid;grid-template-columns:7.5em 1fr;gap:8px}
+.f dt{color:var(--muted);font-size:.85rem}.f dd{margin:0}
+#card section{margin-top:18px}
+#card h4{font-size:1rem;margin-bottom:6px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.hist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.hist li{background:var(--panel);border-radius:8px;padding:8px;font-size:.9rem;position:relative}
+.hist li b{display:block;font-size:.78rem;color:var(--fire)}
+.hist li:not(:last-child)::after{content:"→";position:absolute;inset-inline-end:-10px;top:40%;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
+thead th{font-size:.8rem;color:var(--muted);font-weight:500}
+.xt td{text-align:end;font-variant-numeric:tabular-nums}.xt tr.l1 th{font-weight:700}.xt tr.l2 th{font-weight:400;color:var(--muted);padding-inline-start:14px}.xt tr.zero{opacity:.45}.xt tr.tot{border-top:2px solid var(--ink)}
+.ev{margin:0;padding-inline-start:1.1em}.ev li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.lk{font-size:.85rem;background:var(--panel);border-radius:6px;padding:2px 8px;display:inline-block;margin:2px}
+.src{margin:0;padding-inline-start:1.1em;font-size:.88rem}
+textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:16px}
+.tagline{border-top:1px solid var(--line);padding-top:10px;margin-top:18px}
+/* 판 */
+#sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:flex;justify-content:center;align-items:flex-start;padding:24px 12px;overflow:auto}
+#sheet[hidden]{display:none}
+.sheetIn{background:var(--bg);border-radius:14px;max-width:1100px;width:100%;padding:0 18px 24px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.sheetH{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);z-index:1}
+.sheetH h2{font:700 1.4rem/1.2 "Noto Serif KR",serif;margin-inline-end:auto}
+.btn{white-space:nowrap;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:0 14px}
+.btn.warn{border-color:var(--bad);color:var(--bad)}
+#sheetB h4{margin:18px 0 6px}
+.lede{font-size:1.02rem;margin:12px 0}
+.notes{padding-inline-start:1.1em}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.dial{font-size:.8rem;border-radius:4px;padding:1px 6px;font-weight:700}.d-0{background:var(--panel);color:var(--muted)}.d-1{background:var(--fire-soft);color:var(--fire)}
+.tl{display:grid;gap:6px;margin-top:8px}
+.tl-row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center}
+.tl-k{font-size:.85rem}
+.tl-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);min-height:64px;background:var(--panel);border-radius:8px}
+.tl-track i{border-inline-start:1px solid var(--line);font-style:normal;font-size:.78rem;color:var(--muted);padding:2px 4px}
+.tl-row.head .tl-track{min-height:0;background:none}
+.tl-dot{position:absolute;top:22px;transform:translateX(-4px);border:0;background:none;font-size:.72rem;padding:0;white-space:nowrap;min-height:28px;text-align:start}
+.tl-dot::before{content:"●";color:var(--fire);margin-inline-end:2px}.tl-dot.t::before{content:"◆";color:var(--water)}
+.cal{background:var(--panel);border-radius:10px;padding:10px;margin-top:12px}
+.calh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.calh .ib{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;font-size:1.1rem}
+.calh select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;padding:0 6px}
+.conv{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.conv input,.conv select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;padding:0 8px;width:9em}.conv select{width:auto}
+.nrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:6px 0}.nk{font-size:.85rem;color:var(--muted);width:6em}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 12px}
+details.pr{border-bottom:1px solid var(--line);padding:6px 0}details.pr summary{cursor:pointer;min-height:36px;font-weight:700}
+.prk pre{white-space:pre-wrap;background:var(--panel);border-radius:8px;padding:8px;font-size:.85rem}
+.fix{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:.85rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.confirm{background:var(--fire-soft);border-radius:8px;padding:10px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;z-index:60;display:flex;gap:10px;align-items:center}
+#toast[hidden]{display:none}
+#copyBox{position:fixed;bottom:70px;left:5%;width:90%;height:120px;z-index:60}
+#cropDlg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;display:flex;align-items:center;justify-content:center;padding:12px}
+#cropDlg[hidden]{display:none}
+.cropIn{background:var(--bg);border-radius:12px;padding:14px;max-width:640px;width:100%}
+#cropCv{width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.cropIn label{display:flex;gap:8px;align-items:center;font-size:.85rem}.cropIn input[type=range]{flex:1}
+footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+/* 그림 선 */
+.d-ln{fill:none;stroke:var(--ink);stroke-width:1.6}.d-ln-gs{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4}
+.d-wall{fill:var(--wall);stroke:var(--ink);stroke-width:1.1}.d-wall2{fill:var(--wall2);stroke:none}.d-earth{fill:var(--earth)}.d-air{fill:var(--bg)}.d-air2{fill:var(--bg);stroke:var(--ink)}
+.d-wood{fill:var(--wood);stroke:var(--ink);stroke-width:.8}.d-wood2{fill:none;stroke:var(--wood);stroke-width:4}.d-wood-gs{fill:none;stroke:var(--wood);stroke-width:2;stroke-dasharray:5 3}
+.d-cloth{fill:var(--fire-soft);stroke:var(--fire);stroke-width:1}.d-cloth2{fill:none;stroke:var(--fire);stroke-width:3}
+.d-fire{fill:none;stroke:var(--fire);stroke-width:2.4;marker-end:url(#a-fire)}.d-flame{fill:var(--fire)}
+.d-smk{fill:none;stroke:var(--smoke);stroke-width:1.6;stroke-dasharray:3 3;marker-end:url(#a-smk)}.d-smk2{fill:none;stroke:var(--smoke);stroke-width:1.6;stroke-dasharray:3 3}
+.d-steam{fill:none;stroke:var(--water);stroke-width:1.4;opacity:.8}
+.d-wat{fill:var(--water-f);stroke:var(--water);stroke-width:1}.d-wat2{fill:none;stroke:var(--water);stroke-width:1;stroke-dasharray:3 2}.d-watline{stroke:var(--water);stroke-width:1.5}
+.d-watl{fill:none;stroke:var(--water);stroke-width:2;marker-end:url(#a-wat)}.d-watlh{fill:none;stroke:var(--fire);stroke-width:2;marker-end:url(#a-fire)}.d-watl0{fill:none;stroke:var(--water);stroke-width:2}
+.d-coldl{fill:none;stroke:var(--water);stroke-width:1.6;stroke-dasharray:4 3;marker-end:url(#a-wat)}
+.d-rad{fill:none;stroke:var(--fire);stroke-width:1.6}
+.d-stone{fill:var(--wall2);stroke:var(--ink);stroke-width:.8}.d-stoneslab{fill:var(--wall2);stroke:var(--ink);stroke-width:.8}
+.d-gap{stroke:var(--bg);stroke-width:4}.d-light{fill:#ffe9a8;stroke:var(--ink);stroke-width:.6}
+.d-bitumen{fill:none;stroke:light-dark(#222,#000);stroke-width:5}
+.d-floor{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}.d-floor2{fill:var(--panel);stroke:var(--ink);stroke-width:1}.d-floor-gs{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.d-dome{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+.d-ondol{fill:var(--ondol);stroke:var(--ink);stroke-width:1}.d-ondol2{fill:var(--fire-soft);stroke:var(--fire);stroke-width:1.6}
+.d-maru{fill:var(--maru);stroke:var(--ink);stroke-width:1}.d-maruline{stroke:var(--wood);stroke-width:.8}
+.d-path{fill:none;stroke:var(--muted);stroke-width:1.4;marker-end:url(#a-smk)}.d-axis{stroke:var(--muted);stroke-dasharray:6 4}.d-diag{stroke:var(--fire);stroke-dasharray:4 4}
+.d-drain{stroke:var(--water);stroke-width:2;stroke-dasharray:6 3}.d-drain2{fill:var(--water)}.d-wallline{stroke:var(--ink);stroke-width:2}.d-icon{fill:var(--fire-soft);stroke:var(--fire)}
+.d-dim{stroke:var(--muted);stroke-width:1;marker-start:url(#a-dim);marker-end:url(#a-dim)}
+.d-tx{font-size:11px;fill:var(--ink);font-family:"IBM Plex Sans KR",sans-serif}.d-txs{font-size:9.5px;fill:var(--muted);font-family:"IBM Plex Sans KR",sans-serif}.d-txw{font-size:10px;fill:var(--fire);font-weight:700}
+@media(max-width:1100px){.dir{grid-template-columns:160px 160px minmax(0,1fr)}#card{grid-column:1/-1}}
+@media(max-width:760px){
+ .dir{display:flex;flex-direction:column;gap:8px}
+ .col{padding:6px}.col h3{display:none}
+ #c1,#c2{display:flex;flex-wrap:wrap;gap:4px}
+ #c1 .row,#c2 .row{width:auto;min-height:40px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;gap:6px;background:var(--bg)}
+ #c1 .row.on,#c2 .row.on{background:var(--ink)}
+ #c1 .row.zero,#c2 .row.zero{display:none}
+ #c3{display:flex;flex-wrap:wrap;gap:4px}#c3 .c3h,#c3 .hits,#c3 .empty{width:100%}
+ #c3 .item{width:auto;border:1px solid var(--line);border-radius:10px;min-height:44px;grid-template-columns:auto;padding:6px 10px}
+ #c3 .item .sub,#c3 .item .v3{display:none}
+ .figs.four{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figs.tech{grid-template-columns:1fr}
+ .hist{grid-template-columns:1fr}.hist li::after{display:none}
+ .bar{padding:4px 8px 6px;gap:4px;font-size:.85rem}.bar .lab,.ver span:last-child{display:none}.bar .ib{padding:0 7px}.search{order:9;flex:1 1 200px}#jump{order:10}.bar select{max-width:6.5em;padding:0 4px}
+ .ver{padding:2px 8px}.ver span:last-child{display:inline;font-size:.72rem}
+ #filters{order:5}#tools{order:4}#resume,#tools,#filters,#path,.dir,.id,footer{width:100%}
+ .id{padding:8px 12px 2px}.id h1{font-size:1.25rem}.id p{font-size:.82rem}
+ #jump{display:inline-flex}
+ #tools{order:5;border-top:1px solid var(--line);padding-top:14px}#tools::before{content:"판 · 기능";width:100%;font-weight:700}
+ footer{order:6}
+ #filters::before{content:"속성으로 거르기";grid-column:1/-1;font-weight:700}
+ #filters{border-top:1px solid var(--line);padding-top:10px!important;display:grid;grid-template-columns:1fr 1fr;padding:0 12px 6px}.flt select{width:100%;font-size:16px}.flt{display:grid;grid-template-columns:auto 1fr}
+ #path{padding:0 12px 4px}.dir{padding:0 12px 16px}
+ #card{padding:12px}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:400}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l]),.stack tbody th:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="a-fire" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fire)"/></marker>
+<marker id="a-smk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--smoke)"/></marker>
+<marker id="a-wat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--water)"/></marker>
+<marker id="a-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+</defs></svg>
+<header class="top">
+ <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 1판 · 내부</span></div>
+ <div class="bar">
+  <button class="ib" id="home" title="처음 화면" aria-label="처음 화면">⌂ 처음</button>
+  <button class="ib" id="back" title="이전 화면" aria-label="이전 화면">◀ 이전</button>
+  <div class="search"><input id="q" type="search" placeholder="예: 온돌 · 증기 목욕 · 바닥 데우는 옛 난방 · hammam" aria-label="찾기" autocomplete="off"></div>
+  <div class="grp"><span class="lab">글자</span><button class="ib" id="szm" aria-label="글자 작게">가−</button><span id="sz" class="lab"></span><button class="ib" id="szp" aria-label="글자 크게">가+</button></div>
+  <button class="ib" id="hc" aria-pressed="false">고대비</button>
+  <a class="ib" id="jump" href="#tools">판 · 거르기 ↓</a>
+  <select id="th" aria-label="밝기"><option value="">밝기: 기기대로</option><option value="light">밝게</option><option value="dark">어둡게</option></select>
+ </div>
+</header>
+<div class="id"><h1>동서고금 집 · 성곽 · 건축 도감</h1><p>동서고금 집 · 성 · 목욕탕을 같은 칸(쓰임 · 짜임 · 재료 · 난방 · 남아 있음)으로 견주고 단면 · 평면까지 한 장으로 보여 줍니다</p></div>
+<div id="resume" hidden><span id="resumeT"></span><button class="chip" id="resumeHome">새로 시작(처음 화면)</button><button class="chip" id="resumeX" aria-label="닫기">닫기</button></div>
+<nav id="tools" aria-label="판"></nav>
+<div id="filters"></div>
+<div id="path" aria-label="경로 줄"></div>
+<main class="dir">
+ <section class="col" aria-label="1층"><div id="axis" role="group" aria-label="첫 축 바꾸기"></div><div id="c1"></div></section>
+ <section class="col" id="c2" aria-label="2층"></section>
+ <section class="col" id="c3" aria-label="표제어"></section>
+ <article id="card" aria-live="polite"></article>
+</main>
+<footer>단면 · 평면은 손으로 그린 풀이 그림입니다(짓는 도면 아님 · 비례 대략 · 점선 = 짐작). 사진은 바깥 공개 자료로 잇고, 복원 그림은 그림 요청 글로 만들어 올립니다. 기록마다 출처 · 이용 조건 · 받은 날이 붙습니다. 온천 · 목욕 · 난방이 몸에 좋다는 단정은 싣지 않습니다 — 몸 일은 의사와 상의하세요.</footer>
+<div id="sheet" hidden><div class="sheetIn" role="dialog" aria-labelledby="sheetT"><div class="sheetH"><button class="ib btn" id="back2" onclick="history.back()">◀ 이전</button><h2 id="sheetT"></h2><button class="btn" id="sheetX">닫기</button></div><div id="sheetB"></div></div></div>
+<div id="cropDlg" hidden><div class="cropIn" role="dialog" aria-label="그림 맞추기 틀"><h3>그림 맞추기 틀 · 4:3</h3><canvas id="cropCv" width="960" height="720"></canvas><p class="m" id="cropInfo"></p>
+ <label>확대<input type="range" id="cz" min="1" max="3" step="0.01" value="1"></label><label>가로 자리<input type="range" id="cx" min="0" max="100" value="50"></label><label>세로 자리<input type="range" id="cy" min="0" max="100" value="50"></label>
+ <label><input type="checkbox" id="cropAi" checked> AI로 만든 그림(그림 밑에 한 줄로 적음)</label>
+ <div class="acts"><button class="btn" id="cropOk">확정</button><button class="btn" id="cropX">그만두기</button></div></div></div>
+<div id="toast" hidden></div>
+<textarea id="copyBox" hidden aria-label="복사할 글"></textarea>
+<script>
+/* 동서고금 집 · 성곽 · 건축 도감 — 자료 (1판 · 시범 갈래: 불 · 물을 다룬 집 — 난방과 목욕)
+   값 규칙: 남아 있음 = 확인됨 · 확인 전 · 없음 / 설명 세기 = 관찰됨 · 학설 · 모름
+   출처 줄 = 출처 · 이용 조건 · 받은 날 */
+
+const GOT = '2026-12-15';
+const WIKI = '위키백과 · CC BY-SA 4.0';
+
+/* 첫 축 ① 쓰임 — 1층 · 2층(코드북 2절) */
+const USE_AXIS = [
+  ['사는 집', ['움집', '굴집', '천막', '나무 짜기 집', '흙집', '돌집', '높은 마루 집', '물 위 집', '긴 집', '가운데 뜰 집', '얼음 집', '여러 층 집']],
+  ['지킴 성곽', ['도성', '읍성', '산성', '긴 성벽', '성채', '바닷가 요새', '망루', '봉수']],
+  ['종교', ['절', '탑', '교회', '모스크', '신전', '사당', '제단', '돌 둘레']],
+  ['다스림', ['궁궐', '관청', '행궁', '의회', '나라 관측대', '기념물']],
+  ['무덤', ['고인돌', '돌무지무덤', '계단식 돌무지', '피라미드', '능', '굴 무덤', '탑 무덤']],
+  ['물', ['저수지', '둑', '댐', '물길', '물 나르는 다리', '우물', '물 저장고', '하수', '간척 둑']],
+  ['길', ['길', '굴', '운하', '항구', '등대', '역참']],
+  ['다리', ['돌다리', '나무다리', '배다리', '줄다리', '쇠다리']],
+  ['일터', ['공방', '가마', '방앗간', '창고', '장터 가게', '공장', '광산 시설', '사무 건물', '데이터 센터']],
+  ['모임', ['극장', '경기장', '광장', '장터', '학교', '도서관', '병원', '회관']],
+  ['목욕', ['공중 목욕탕', '증기 목욕', '하맘', '큰 욕장', '온천 탕', '온천 행궁', '찜질방', '의례 목욕 시설']],
+  ['확인 전', ['쓰임 못 가름']]
+];
+
+/* 첫 축 ② 기술 — 1층 · 2층 */
+const TECH_AXIS = [
+  ['쌓기', ['돌', '말린 벽돌', '구운 벽돌']],
+  ['짜기', ['나무 짜임', '끼움']],
+  ['다지기', ['판축']],
+  ['아치', ['둥근 아치', '뾰족 아치']],
+  ['둥근 지붕', ['돔']],
+  ['지붕 꼴', ['박공', '우진각', '평지붕']],
+  ['기초', ['돌 기초', '말뚝']],
+  ['땅 높이기', ['돋운 터']],
+  ['난방', ['바닥 밑 불길', '큰 난로', '벽난로', '가운데 화덕', '상 밑 열']],
+  ['식힘', ['두꺼운 벽', '가운데 뜰', '바람길']],
+  ['물 다루기', ['증기 내기', '물 대기']],
+  ['빛', ['창', '천창']],
+  ['바람길', ['바람 탑']],
+  ['지킴 부품', ['옹성', '해자', '적대', '치', '성문']],
+  ['터 · 도시 짜기', ['바둑판 도성', '둥근 도시']],
+  ['옮기기', ['쐐기 돌 떼기', '굴림대', '흙 언덕', '뗏목']],
+  ['꾸밈', ['단청', '타일']],
+  ['확인 전', ['해결 못 가름']]
+];
+
+/* 시대 띠(교차표 · 땅 × 시대 판) */
+const ERAS = [
+  ['선사', -99999, -3000], ['고대', -3000, 500], ['중세', 500, 1500], ['근세', 1500, 1900], ['지금', 1900, 9999]
+];
+const eraOf = y => y == null ? '확인 전' : (ERAS.find(e => y >= e[1] && y < e[2]) || ['확인 전'])[0];
+
+/* 큰 땅 */
+const REGIONS = ['동아시아', '남아시아', '서아시아 · 북아프리카', '유럽', '북유럽 · 러시아', '메소아메리카'];
+
+/* 출처 묶음 — 기록마다 출처 · 이용 조건 · 받은 날 */
+const SRC = {
+  encyOndol: { t: '한국민족문화대백과사전 「온돌」', u: 'https://encykorea.aks.ac.kr/Article/E0005703', c: '한국학중앙연구원 · 이용 조건 확인 전' },
+  encyOndolC: { t: '한국민족문화대백과사전 「온돌문화」', u: 'https://encykorea.aks.ac.kr/Article/E0077489', c: '한국학중앙연구원 · 이용 조건 확인 전' },
+  encyPub: { t: '한국민족문화대백과사전 「목욕탕」', u: 'https://encykorea.aks.ac.kr/Article/E0018658', c: '한국학중앙연구원 · 이용 조건 확인 전' },
+  encyGang: { t: '한국민족문화대백과사전 「경복궁 강녕전」', u: 'https://encykorea.aks.ac.kr/Article/E0002435', c: '한국학중앙연구원 · 이용 조건 확인 전' },
+  segyeOnyang: { t: '세계일보 2017-04-07 온양행궁 기사', u: 'https://www.segye.com/newsView/20170407002023', c: '언론 기사 · 인용만' },
+  ruStove: { t: '러시아어 위키백과 「Русская печь」', u: 'https://ru.wikipedia.org/wiki/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D0%B5%D1%87%D1%8C', c: WIKI },
+  chronicle: { t: '옛 연대기(12세기 초) 사도 안드레아 이야기 원문', u: 'https://azbyka.ru/otechnik/prochee/izbornik-sbornik-proizvedenij-literatury-drevnej-rusi/1_3', c: '옛 원전 · 이용 조건 확인 전' },
+  ktItaly: { t: 'Korea Times 2008-02-17 이태리타월 기사', u: 'https://www.koreatimes.co.kr/business/companies/20080217/italy-towel-enjoys-decades-of-boom', c: '언론 기사 · 인용만' },
+  medBath: { t: 'Medievalists.net 「Did people in the Middle Ages take baths?」', u: 'https://www.medievalists.net/2013/04/did-people-in-the-middle-ages-take-baths/', c: '이용 조건 확인 전' },
+  wkSento: { t: 'Wikipedia "Sentō"', u: 'https://en.wikipedia.org/wiki/Sent%C5%8D', c: WIKI },
+  wkMikveh: { t: 'Wikipedia "Mikveh"', u: 'https://en.wikipedia.org/wiki/Mikveh', c: WIKI },
+  wkStepwell: { t: 'Wikipedia "Stepwell"', u: 'https://en.wikipedia.org/wiki/Stepwell', c: WIKI },
+  unRani: { t: 'UNESCO 세계유산 「Rani-ki-Vav」', u: 'https://whc.unesco.org/en/list/922', c: 'UNESCO · CC BY-SA 3.0 IGO' },
+  wkOndol: { t: '위키백과 「온돌」', u: 'https://ko.wikipedia.org/wiki/%EC%98%A8%EB%8F%8C', c: WIKI },
+  wkHypo: { t: 'Wikipedia "Hypocaust"', u: 'https://en.wikipedia.org/wiki/Hypocaust', c: WIKI },
+  vitru: { t: 'Vitruvius, De architectura 5권 10장(욕장)', u: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/5*.html', c: '옛 원전 · 번역문 이용 조건 확인 전' },
+  wkGloria: { t: 'Wikipedia "Gloria (heating)"', u: 'https://en.wikipedia.org/wiki/Gloria_(heating_system)', c: WIKI },
+  wkStove: { t: 'Wikipedia "Russian oven"', u: 'https://en.wikipedia.org/wiki/Russian_oven', c: WIKI },
+  wkFire: { t: 'Wikipedia "Fireplace"', u: 'https://en.wikipedia.org/wiki/Fireplace', c: WIKI },
+  wkChim: { t: 'Wikipedia "Chimney"', u: 'https://en.wikipedia.org/wiki/Chimney', c: WIKI },
+  whoHAP: { t: 'WHO 「Household air pollution」 알림 글', u: 'https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health', c: 'WHO · 이용 조건 확인 전' },
+  wkLong: { t: 'Wikipedia "Longhouse"', u: 'https://en.wikipedia.org/wiki/Longhouse', c: WIKI },
+  wkKota: { t: 'Wikipedia "Kotatsu"', u: 'https://en.wikipedia.org/wiki/Kotatsu', c: WIKI },
+  wkSauna: { t: 'Wikipedia "Sauna"', u: 'https://en.wikipedia.org/wiki/Sauna', c: WIKI },
+  herod: { t: 'Herodotus, 역사 4권 73–75절(스키타이 증기)', u: 'https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+4.75', c: '옛 원전 · 페르세우스 이용 조건 확인 전' },
+  wkAque: { t: 'Wikipedia "Roman aqueduct"', u: 'https://en.wikipedia.org/wiki/Roman_aqueduct', c: WIKI },
+  wkHammam: { t: 'Wikipedia "Hammam"', u: 'https://en.wikipedia.org/wiki/Hammam', c: WIKI },
+  unAmra: { t: 'UNESCO 세계유산 「Quseir Amra」', u: 'https://whc.unesco.org/en/list/327', c: 'UNESCO · CC BY-SA 3.0 IGO' },
+  wkBath: { t: 'Wikipedia "Great Bath, Mohenjo-daro"', u: 'https://en.wikipedia.org/wiki/Great_Bath', c: WIKI },
+  unMoen: { t: 'UNESCO 세계유산 「Archaeological Ruins at Moenjodaro」', u: 'https://whc.unesco.org/en/list/138', c: 'UNESCO · CC BY-SA 3.0 IGO' },
+  wkBanya: { t: 'Wikipedia "Banya (sauna)"', u: 'https://en.wikipedia.org/wiki/Banya_(sauna)', c: WIKI },
+  wkTemaz: { t: 'Wikipedia "Temazcal"', u: 'https://en.wikipedia.org/wiki/Temazcal', c: WIKI },
+  wkOnyang: { t: '위키백과 「온양행궁」', u: 'https://ko.wikipedia.org/wiki/%EC%98%A8%EC%96%91%ED%96%89%EA%B6%81', c: WIKI },
+  encyOnyang: { t: '한국민족문화대백과사전 「온양행궁」 찾기', u: 'https://encykorea.aks.ac.kr/Search/List?keyword=%EC%98%A8%EC%96%91%ED%96%89%EA%B6%81', c: '한국학중앙연구원 · 이용 조건 확인 전' },
+  wkCara: { t: 'Wikipedia "Baths of Caracalla"', u: 'https://en.wikipedia.org/wiki/Baths_of_Caracalla', c: WIKI },
+  wkPubKo: { t: '위키백과 「대중목욕탕」', u: 'https://ko.wikipedia.org/wiki/%EB%8C%80%EC%A4%91%EB%AA%A9%EC%9A%95%ED%83%95', c: WIKI },
+  wkJjim: { t: 'Wikipedia "Jjimjilbang"', u: 'https://en.wikipedia.org/wiki/Jjimjilbang', c: WIKI },
+  wkHanok: { t: 'Wikipedia "Hanok"', u: 'https://en.wikipedia.org/wiki/Hanok', c: WIKI },
+  wkIzba: { t: 'Wikipedia "Izba"', u: 'https://en.wikipedia.org/wiki/Izba', c: WIKI },
+  wkGang: { t: '위키백과 「경복궁 강녕전」', u: 'https://ko.wikipedia.org/wiki/%EA%B0%95%EB%85%95%EC%A0%84', c: WIKI },
+  royal: { t: '국가유산청 궁능유적본부 경복궁 누리집', u: 'https://royal.khs.go.kr/', c: '공공누리 · 유형 확인 전' },
+  wkStews: { t: 'Wikipedia "Public bathing" (중세 유럽)', u: 'https://en.wikipedia.org/wiki/Public_bathing', c: WIKI },
+  wkItaly: { t: '위키백과 「이태리타월」', u: 'https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%83%9C%EB%A6%AC%ED%83%80%EC%9B%94', c: WIKI },
+  wkHuaqing: { t: 'Wikipedia "Huaqing Pool"', u: 'https://en.wikipedia.org/wiki/Huaqing_Pool', c: WIKI },
+  wkCember: { t: 'Wikipedia "Çemberlitaş Hamam"', u: 'https://en.wikipedia.org/wiki/%C3%87emberlita%C5%9F_Hamam%C4%B1', c: WIKI },
+  wkMosque: { t: 'Wikipedia "Mosque" (건축 갈래)', u: 'https://en.wikipedia.org/wiki/Mosque', c: WIKI },
+  wkWall: { t: 'Wikipedia "Great Wall of China" (우주에서 보이나)', u: 'https://en.wikipedia.org/wiki/Great_Wall_of_China', c: WIKI },
+  wkWindcatcher: { t: 'Wikipedia "Windcatcher"', u: 'https://en.wikipedia.org/wiki/Windcatcher', c: WIKI },
+  wkCourt: { t: 'Wikipedia "Courtyard house"', u: 'https://en.wikipedia.org/wiki/Courtyard_house', c: WIKI },
+  wkSulfur: { t: 'Wikipedia "Balneotherapy"', u: 'https://en.wikipedia.org/wiki/Balneotherapy', c: WIKI }
+};
+
+/* 기술 표제어 */
+const TECHS = [
+  {
+    id: 'ondol', ko: '온돌', local: '구들', en: 'Ondol (Korean floor heating)', old: '구들 · 방구들',
+    t1: '난방', t2: '바닥 밑 불길', region: '동아시아', place: '한반도 · 만주 남부', y: -300,
+    era: 'ㄱ자 쪽구들(방 한쪽만 데움)은 기원전 300년 무렵 초기 철기 유적부터(수원 서둔동 등 · 만주 동부 · 연해주에 몰림) · 고구려가 이음 · 방 전체 온구들은 고려 말 ~ 조선 초 절터에 처음 → 16~17세기 양반집 → 그 뒤 백성 집',
+    climate: '겨울 추운 땅(대륙 기후)', strength: '관찰됨',
+    solves: '겨울 방바닥 데우기 · 밥 짓는 불의 남은 열 쓰기',
+    principle: ['아궁이에서 땐 불길이 방바닥 밑 고래(불길)를 지나 구들장(얇은 돌판)을 데움', '구들장 위 흙 · 기름종이 바닥이 열을 오래 품어 밤새 따뜻함', '고래 끝 개자리에서 연기가 쉬었다가 굴뚝으로 나감'],
+    other: '하이포코스트(로마) · 글로리아(카스티야) · 불 데운 침상(이웃 땅 북쪽) · 페치카 위 잠자리',
+    usedIn: ['hanok', 'gangnyeong', 'jjimjil', 'onyang'], fuel: '나무 · 솔가지 · 짚 · 잎 → 지금은 기름 · 가스 보일러 물관(물 온돌)',
+    risk: '연기(일산화탄소) 새어 듦 · 아궁이 불', cool: '여름엔 대청 마루(바람길)와 짝',
+    history: [['옛 생각', '온돌은 처음부터 방 전체를 데움'], ['새 근거', '옛 유적은 방 한쪽 벽을 따라 고래를 낸 쪽구들 · 고려까지도 온구들 없음'], ['지금', '쪽구들 → 온구들(고려 말 ~ 조선 초 절터) → 양반집 → 백성 집 차례로 봄 · 처음 생긴 곳은 확실하지 않음']],
+    myths: [], links: ['조리기구 · 식기 도감(아궁이 · 솥)', '기후 · 날씨 · 바다 도감(추운 땅)', '재난 대처 길잡이(연기 · 불)'],
+    src: ['encyOndol', 'encyOndolC', 'wkOndol'], words: '바닥 데우는 옛 난방 구들장 고래 아궁이 방바닥 난방 floor heating',
+    events: [[-300, null, '쪽구들 유적(수원 서둔동 등 · 대략)'], [2018, 4, '「온돌문화」 국가무형유산 지정(4월 30일 · 보유자 없음)']], sec: 'ondol'
+  },
+  {
+    id: 'hypocaust', ko: '하이포코스트', local: 'hypocaustum', en: 'Hypocaust', old: '「밑에서 데움」 뜻의 그리스 · 라틴 낱말',
+    t1: '난방', t2: '바닥 밑 불길', region: '유럽', place: '로마 세계(이탈리아 · 서유럽 · 북아프리카 · 브리타니아)', y: -80,
+    era: '기원전 1세기 무렵부터 로마 욕장 · 큰 집에 퍼짐 · 서로마가 무너진 뒤 줄어듦', climate: '지중해 · 서늘한 바닷가 기후까지', strength: '관찰됨',
+    solves: '욕장 뜨거운 방 · 큰 집 방바닥과 벽 데우기',
+    principle: ['바깥 아궁이(프라이푸르니움)의 더운 공기가 벽돌 기둥(필라이) 사이 빈 칸을 지남', '기둥이 받친 두꺼운 바닥(서스펜수라)이 데워짐', '벽 속 네모 관(투불리)으로 더운 공기가 올라가 벽도 데움'],
+    other: '온돌(한반도) · 글로리아(카스티야) · 하맘 바닥 밑 난방(이슬람 세계)',
+    usedIn: ['caracalla', 'hammam'], fuel: '나무 · 숯', risk: '바닥이 너무 뜨거워 나무 신을 신었다는 기록(확인 전) · 연기 · 불',
+    cool: '찬물 방(프리기다리움)과 한 짝',
+    history: [['옛 생각', '세르기우스 오라타(기원전 95~90년 무렵)가 처음 만듦'], ['새 근거', '플리니우스 · 발레리우스가 오라타에게 돌린 것은 「매달린 욕조(balineae pensiles)」 — 이것이 바닥 난방인지는 학설 갈림'], ['지금', '비트루비우스 5권 10장 2절이 띄운 바닥을 적음 · 처음 만든 사람은 확인 전']],
+    myths: ['medievalbath'], links: ['기후 · 날씨 · 바다 도감(지중해 기후)'], src: ['wkHypo', 'vitru'],
+    words: '로마 바닥 난방 기둥 벽돌 더운 공기 hypocaust', events: [], sec: 'hypocaust'
+  },
+  {
+    id: 'gloria', ko: '글로리아', local: 'gloria', en: 'Gloria (Castilian floor heating)', old: '—',
+    t1: '난방', t2: '바닥 밑 불길', region: '유럽', place: '스페인 내륙 메세타(카스티야 · 레온)', y: 1000,
+    era: '중세 카스티야부터 · 카스티야 · 레온 시골에서 지금도 일부 씀', climate: '겨울 춥고 건조한 내륙 고원', strength: '학설',
+    solves: '나무가 귀한 고원에서 적은 땔감으로 방바닥 데우기',
+    principle: ['집 바깥이나 부엌 쪽 아궁이에 짚 · 마른 잎 · 솔방울처럼 천천히 타는 것을 넣음', '바닥 밑 땅굴 같은 불길로 연기와 열이 지나며 바닥을 데움', '불을 세게 내지 않고 오래 뜸 들이듯 태움'],
+    other: '하이포코스트(로마)에서 이어졌다는 풀이 · 온돌(한반도)과 원리가 닮음',
+    usedIn: [], fuel: '짚 · 마른 잎 · 잔가지 · 솔잎 · 솔방울', risk: '연기 · 바닥 밑 불', cool: '두꺼운 흙벽',
+    history: [['옛 생각', '로마 하이포코스트가 그대로 이어짐'], ['새 근거', '이슬람 시기 · 중세 기록과 견줌이 더 필요함'], ['지금', '「로마에서 이음」은 학설 · 확인 전']],
+    myths: [], links: ['땅 · 돌 도감(흙벽)'], src: ['wkGloria'], words: '스페인 카스티야 바닥 난방 짚 잎 솔방울 gloria', events: [], sec: 'gloria'
+  },
+  {
+    id: 'pechka', ko: '페치카', local: 'печь (페치)', en: 'Russian stove', old: '러시아 화덕 · 큰 난로',
+    t1: '난방', t2: '큰 난로', region: '북유럽 · 러시아', place: '동유럽 · 러시아 · 우크라이나 · 벨라루스', y: 1500,
+    era: '동슬라브 난로는 8~13세기부터(연기 구멍 없음) · 연기 빼는 장치는 15~16세기 무렵 · 지금 꼴은 18세기 초 · 굴뚝 없는 「검은 집」은 19세기까지 많음', climate: '긴 겨울 · 아주 추운 대륙 기후', strength: '학설',
+    solves: '긴 겨울 집 전체 데우기 · 밥 · 빵 굽기 · 위에서 잠자기',
+    principle: ['두꺼운 벽돌 · 흙 덩이 안 화실에서 불을 세게 땜', '굽은 연기길을 지나며 덩이가 열을 품고 하루 넘게 천천히 내놓음', '화덕 위 넓은 자리가 겨울 잠자리'],
+    other: '온돌 위 잠자리(한반도) · 타일 난로(중부 유럽) · 벽난로(서유럽)',
+    usedIn: ['izba', 'banya'], fuel: '나무(자작나무 등)', risk: '불 · 연기(옛 굴뚝 없는 집)', cool: '—',
+    history: [['옛 생각', '러시아 화덕은 아주 옛날부터 같은 꼴'], ['새 근거', '옛 난로는 연기 구멍이 없음 · 연기 빼는 장치는 15~16세기'], ['지금', '흔히 아는 꼴은 18세기 초에 자리 잡음']],
+    myths: [], links: ['조리기구 · 식기 도감(화덕 · 빵 굽기)'], src: ['wkStove', 'ruStove'], words: '러시아 난로 큰 난로 페치카 벽돌 난로 잠자리 pechka', events: [], sec: 'pechka'
+  },
+  {
+    id: 'fireplace', ko: '벽난로', local: 'fireplace · cheminée', en: 'Fireplace', old: '—',
+    t1: '난방', t2: '벽난로', region: '유럽', place: '서유럽에서 세계로', y: 1150,
+    era: '벽에 붙인 굴뚝 난로는 12세기 무렵 유럽 성 · 큰 집에 나타남(확인 전)', climate: '서늘한 바닷가 · 대륙 기후', strength: '학설',
+    solves: '방 가운데 화덕 연기를 벽 굴뚝으로 빼면서 방 데우기',
+    principle: ['벽에 판 화로 자리에서 불을 땜', '연기는 굴뚝으로 빠지고 방은 불의 복사열로 데워짐', '굴뚝으로 더운 공기가 많이 빠져 열 효율은 낮음'],
+    other: '가운데 화덕(이전 꼴) · 페치카 · 타일 난로(열을 품는 꼴)',
+    usedIn: [], fuel: '나무 · 석탄', risk: '굴뚝 불(그을음) · 일산화탄소', cool: '—',
+    history: [['옛 생각', '로마 때부터 굴뚝 벽난로가 있었음'], ['새 근거', '로마 집은 화로 · 바닥 난방 위주'], ['지금', '굴뚝 벽난로는 중세 유럽에서 퍼짐(때는 학설)']],
+    myths: [], links: ['재난 대처 길잡이(불)'], src: ['wkFire', 'wkChim'], words: '벽난로 굴뚝 서양 난로 fireplace chimney', events: [], sec: 'fireplace'
+  },
+  {
+    id: 'hearth', ko: '집 가운데 화덕', local: 'central hearth · 이로리(일본)', en: 'Central hearth', old: '화덕 · 노(爐)',
+    t1: '난방', t2: '가운데 화덕', region: '북유럽 · 러시아', place: '세계 곳곳(움집 · 긴 집 · 천막)', y: -8000,
+    era: '선사 움집부터 · 굴뚝이 퍼지기 전까지 많은 땅에서 기본', climate: '거의 모든 기후', strength: '관찰됨',
+    solves: '한 불로 데우기 · 밥 짓기 · 밝히기 · 지붕 벌레 쫓기',
+    principle: ['집 가운데 바닥에 돌을 둘러 불을 땜', '연기는 지붕 연기 구멍이나 틈으로 천천히 빠짐', '방 안에 연기가 머물러 숨길 병이 많았다는 기록'],
+    other: '이로리(일본) · 게르 가운데 난로(초원) · 벽난로(뒤 꼴)',
+    usedIn: ['longhouse'], fuel: '나무 · 이탄 · 마른 똥', risk: '집 안 연기 — 지금도 땔감 연기가 큰 건강 문제(WHO)', cool: '—',
+    history: [['옛 생각', '연기는 그저 불편함'], ['새 근거', '집 안 땔감 연기가 숨길 병과 이어진다는 보건 자료'], ['지금', '집 안 연기는 세계 보건 문제로 다룸(WHO)']],
+    myths: [], links: ['재난 대처 길잡이(연기)'], src: ['wkLong', 'whoHAP'], words: '화덕 연기 구멍 움집 긴 집 바이킹 이로리 hearth', events: [], sec: 'hearth'
+  },
+  {
+    id: 'kotatsu', ko: '고타쓰', local: '炬燵 (こたつ)', en: 'Kotatsu', old: '호리고타쓰 · 오키고타쓰',
+    t1: '난방', t2: '상 밑 열', region: '동아시아', place: '일본', y: 1350,
+    era: '14세기 무렵 이로리 위에 틀을 얹은 꼴로 시작했다는 풀이 · 지금은 전기 고타쓰', climate: '겨울 습하고 서늘한 바닷가 기후', strength: '학설',
+    solves: '집 전체를 못 데우는 나무집에서 사람 몸 둘레만 데우기',
+    principle: ['낮은 상 밑에 열원(숯 → 전기 히터)을 둠', '상 위에 두꺼운 이불을 덮어 열을 가둠', '다리를 넣어 몸 아래쪽부터 데움'],
+    other: '화로(한반도) · 브라세로(스페인 상 밑 화로)',
+    usedIn: [], fuel: '숯 → 전기', risk: '숯 고타쓰의 일산화탄소 · 화상 · 불', cool: '—',
+    history: [['옛 생각', '고타쓰는 전기 기구'], ['새 근거', '숯 · 이로리를 쓰던 옛 꼴이 먼저'], ['지금', '전기 꼴이 20세기에 퍼짐']],
+    myths: [], links: ['조리기구 · 식기 도감(화로)', '가구 · 살림 기구'], src: ['wkKota'], words: '고타쓰 이불 상 일본 난방 탁자 kotatsu', events: [], sec: 'kotatsu'
+  },
+  {
+    id: 'steam', ko: '달군 돌에 물 붓기', local: '로일리(핀란드) · 파르(러시아)', en: 'Steam from heated stones', old: '—',
+    t1: '물 다루기', t2: '증기 내기', region: '북유럽 · 러시아', place: '북유럽 · 러시아 · 초원 · 메소아메리카 · 북아메리카', y: -450,
+    era: '초원 사람들이 달군 돌로 증기를 냈다는 기록(기원전 5세기 헤로도토스) · 땅마다 따로 생김', climate: '추운 땅 · 더운 땅 모두', strength: '관찰됨',
+    solves: '물을 적게 쓰고 땀을 내 몸 씻기 · 데우기',
+    principle: ['작은 방 안 화덕 위에 돌을 쌓아 달굼', '국자로 물을 부어 뜨거운 증기를 냄', '뜨거운 공기는 위로 올라 높은 단일수록 더 뜨거움'],
+    other: '반야 · 사우나 · 테마스칼 · 땀 집(북아메리카) · 하맘(물을 데워 증기)',
+    usedIn: ['banya', 'temazcal', 'jjimjil'], fuel: '나무', risk: '데임 · 숨 막힘 · 탈수', cool: '찬물 · 눈 · 강에 몸 담그기와 짝',
+    history: [['옛 생각', '사우나는 한 나라에서 퍼짐'], ['새 근거', '돌 증기 목욕은 여러 땅에서 따로 나타남'], ['지금', '한 곳에서 퍼졌다는 말은 근거 약함']],
+    myths: ['sulfur'], links: ['건강 · 몸 일은 의사와 상의'], src: ['wkSauna', 'herod'], words: '증기 목욕 사우나 돌 물 붓기 땀 steam sauna', events: [], sec: 'steam'
+  },
+  {
+    id: 'aqueduct', ko: '물길로 욕장 물 대기', local: 'aquaeductus', en: 'Aqueduct supply for baths', old: '수도교',
+    t1: '물 다루기', t2: '물 대기', region: '유럽', place: '로마 세계', y: -312,
+    era: '로마 첫 물길은 기원전 312년(아피아 물길) · 큰 욕장마다 물길 · 저수조를 둠', climate: '—', strength: '관찰됨',
+    solves: '먼 산의 물을 도시 욕장까지 쉬지 않고 흘려 보내기',
+    principle: ['아주 완만한 기울기로 물이 저절로 흐르게 길을 냄', '골짜기는 아치 다리로 건넘 · 대부분은 땅속 물길', '욕장 옆 저수조에 모았다가 아궁이 옆 물통에서 데움'],
+    other: '하맘 물 데우는 솥 · 우물 · 빗물 받기(물이 모자란 땅)',
+    usedIn: ['caracalla'], fuel: '— (물 흐름은 기울기)', risk: '납 관 · 물 오염(확인 전)', cool: '—',
+    history: [['옛 생각', '로마 물길은 거의 다 아치 다리'], ['새 근거', '길 대부분은 땅속 물길'], ['지금', '아치 다리는 골짜기 건너는 몇 곳뿐']],
+    myths: [], links: ['물 갈래(저수지 · 물 나르는 다리)'], src: ['wkAque'], words: '수도교 물길 아치 로마 물 저장 aqueduct', events: [[-312, null, '로마 아피아 물길 놓음']], sec: 'aqueduct'
+  }
+];
+
+/* 건물 표제어 */
+const BUILDINGS = [
+  {
+    id: 'hammam', ko: '하맘', local: 'حمّام · hamam', en: 'Hammam (Islamic bathhouse)', old: '튀르크 목욕탕',
+    u1: '목욕', u2: '하맘', tags: ['종교(의례 씻기와 이어짐)'], form: '갈래 꼴', region: '서아시아 · 북아프리카', place: '서아시아 · 북아프리카 · 튀르키예 · 발칸', y: 700,
+    era: '7~8세기 이슬람 세계에서 로마 · 비잔틴 욕장을 이어 지음(우마이야 왕조 사막 성의 욕장이 이른 보기) · 지금도 씀', climate: '덥고 건조한 땅 · 지중해 기후', strength: '관찰됨',
+    remain: ['확인됨', '많은 곳이 남아 지금도 씀(옛 하맘 · 새 하맘)'], restore: ['고쳐 지음', '곳마다 다름'],
+    material: ['돌', '구운 벽돌', '대리석'], structure: ['돔', '아치'], heat: '바닥 밑 불길(하이포코스트를 이음) · 물 데우는 솥', cool: '두꺼운 벽 · 돔', water: '물길 · 우물 · 물 저장',
+    size: '곳마다 다름', nowUse: '그대로 씀 · 관광', builder: '나라 · 기부(와크프) · 공동체', cost: '확인 전',
+    rebuild: '없음', risk: '데임 · 미끄러짐', roof: '돔', mat0: '돌',
+    plan: 'hammam', sec: 'hammam',
+    rooms: '탈의 · 쉬는 방 → 미지근한 방 → 뜨거운 방(가운데 배꼽 돌) · 그 뒤 아궁이 · 물 솥',
+    history: [['옛 생각', '하맘은 이슬람이 새로 만든 꼴'], ['새 근거', '로마 · 비잔틴 욕장의 방 차례(찬 · 미지근 · 뜨거움)를 이음'], ['지금', '찬물 탕을 줄이고 증기 · 씻기 위주로 바뀐 꼴로 봄']],
+    myths: ['turkishname'], techs: ['hypocaust', 'steam'], links: ['동서고금 신 · 요괴 도감 아님 — 종교 건물 갈래(믿는 사람의 말 · 학계의 말 나란히)'],
+    src: ['wkHammam', 'unAmra', 'wkCember'], words: '튀르키예 목욕 증기 목욕탕 하맘 터키탕 hammam turkish bath',
+    events: [[1584, null, '이스탄불 체메를리타시 하맘 지음(설계는 미마르 시난 쪽으로 전해짐 · 학설)']]
+  },
+  {
+    id: 'greatbath', ko: '모헨조다로 큰 욕장', local: 'موئن جو دڙو (모엔조다로)', en: 'Great Bath, Mohenjo-daro', old: '—',
+    u1: '목욕', u2: '큰 욕장', tags: ['종교(의례설)'], form: '낱 건물', region: '남아시아', place: '인더스강 · 지금 파키스탄 신드', y: -2500,
+    era: '기원전 3천 년기(인더스 문명 전성기)', climate: '덥고 건조한 강가', strength: '학설',
+    remain: ['확인됨', '터 · 벽돌 못이 남음(발굴 1920년대)'], restore: ['원래대로', '발굴 뒤 지킴 공사 · 다시 쌓지 않음'],
+    material: ['구운 벽돌', '석고 회반죽', '역청(검은 기름 흙)'], structure: ['쌓기'], heat: '없음', cool: '물', water: '우물 · 하수(도시 하수 길과 이어짐)',
+    size: '못 약 12 × 7 m · 깊이 약 2.4 m(자료에 따라 약 14.5 × 7 m)', nowUse: '유적 · 관광', builder: '도시 공동체(누가 다스렸는지는 모름)', cost: '모름',
+    rebuild: '없음', risk: '유적 훼손(염분 · 물)', roof: '모름', mat0: '구운 벽돌',
+    plan: 'greatbath', sec: 'greatbath',
+    rooms: '가운데 못 · 양 끝 내려가는 계단 · 둘레 기둥 복도와 작은 방(쓰임 짐작)',
+    history: [['옛 생각', '도시 사람 모두의 목욕탕'], ['새 근거', '방 둘레 · 계단 꼴이 의례를 떠올리게 함'], ['지금', '씻기 · 의례 두 학설 나란히 — 쓰임 학설 갈림']],
+    myths: [], techs: ['aqueduct'], links: ['태초부터 지도(인더스 유적 점)'], src: ['wkBath', 'unMoen'],
+    words: '인더스 모헨조다로 큰 욕장 목욕 의례 great bath', events: [[-2500, null, '큰 욕장 지음(대략)'], [1980, null, '모헨조다로 세계유산 지정']]
+  },
+  {
+    id: 'banya', ko: '반야', local: 'баня', en: 'Banya (Russian steam bath)', old: '목욕 집',
+    u1: '목욕', u2: '증기 목욕', tags: ['사는 집(집 옆 딴채)'], form: '갈래 꼴', region: '북유럽 · 러시아', place: '러시아 · 우크라이나 · 벨라루스 · 북유럽', y: 1100,
+    era: '12세기 초 옛 연대기에 노브고로드 둘레 나무 목욕 집이 나옴(자작 가지 · 찬물) · 마을 집마다 딴채로 지음 · 지금도 씀', climate: '긴 겨울 · 추운 대륙 기후', strength: '관찰됨',
+    remain: ['확인됨', '옛 꼴 · 새 꼴 모두 많음'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['나무'], structure: ['짜기'], heat: '큰 난로(돌을 얹은 화덕)', cool: '찬물 · 눈 · 강', water: '강 · 우물',
+    size: '작은 딴채(방 둘~셋)', nowUse: '그대로 씀', builder: '집 · 마을', cost: '확인 전',
+    rebuild: '없음', risk: '불(나무 집) · 데임', roof: '박공', mat0: '나무',
+    plan: 'banya', sec: 'steam',
+    rooms: '바깥 문 → 탈의 방 → 씻는 방 → 땀 내는 방(돌 화덕 · 높은 단)',
+    history: [['옛 생각', '반야는 씻는 곳일 뿐'], ['새 근거', '아이 낳기 · 병 다스림 · 의례 자리로도 썼다는 기록'], ['지금', '아이 낳는 곳으로 썼다는 말은 확인 전']],
+    myths: [], techs: ['steam', 'pechka'], links: ['기후 · 날씨 · 바다 도감(추운 땅)'], src: ['wkBanya', 'chronicle'],
+    words: '러시아 증기 목욕 반야 사우나 자작나무 banya', events: []
+  },
+  {
+    id: 'temazcal', ko: '테마스칼', local: 'temazcalli (나와틀 말)', en: 'Temazcal', old: '「열의 집」 뜻',
+    u1: '목욕', u2: '증기 목욕', tags: ['종교(의례)'], form: '갈래 꼴', region: '메소아메리카', place: '멕시코 · 과테말라 · 마야 · 아스텍 땅', y: 600,
+    era: '스페인 사람이 오기 전부터 · 마야 옛 도시 피에드라스 네그라스에 고전기 증기욕 터 여럿(수는 확인 전) · 지금도 씀', climate: '더운 땅 · 고원', strength: '관찰됨',
+    remain: ['확인됨', '옛 터 · 지금 쓰는 곳 모두 있음'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['돌', '말린 벽돌'], structure: ['돔', '쌓기'], heat: '바깥 불 칸이 돌벽을 데움', cool: '—', water: '물 붓기(증기)',
+    size: '사람 몇이 들어가는 작은 둥근 방', nowUse: '그대로 씀 · 관광', builder: '공동체', cost: '확인 전',
+    rebuild: '없음', risk: '데임 · 숨 막힘', roof: '돔', mat0: '돌',
+    plan: 'temazcal', sec: 'temazcal',
+    rooms: '낮은 문 · 둥근 방 · 벽에 붙은 불 칸',
+    history: [['옛 생각', '스페인 사람들은 이를 막으려 함(풍기 · 종교 까닭)'], ['새 근거', '아이 낳은 뒤 몸조리 · 의례에 쓴 기록'], ['지금', '전통 의례와 관광 증기욕 둘로 씀']],
+    myths: [], techs: ['steam'], links: ['종교 건물 갈래(믿는 사람의 말 · 학계의 말)'], src: ['wkTemaz'],
+    words: '멕시코 마야 아스텍 증기 목욕 테마스칼 temazcal', events: []
+  },
+  {
+    id: 'onyang', ko: '온양 온천 행궁', local: '온양행궁(溫陽行宮)', en: 'Onyang Hot Spring Detached Palace', old: '온궁(溫宮)',
+    u1: '목욕', u2: '온천 행궁', tags: ['다스림(행궁)'], form: '낱 건물', region: '동아시아', place: '충청남도 아산 온양', y: 1433,
+    era: '1433년 세종 때 지음 · 임진 · 정유 전쟁에 무너지고 1665년 현종이 다시 지음 · 세종 · 세조 · 현종 · 숙종 · 영조와 사도세자가 머묾 · 1900년대 초 사라짐', climate: '온대 계절풍', strength: '관찰됨',
+    remain: ['없음', '행궁 건물은 사라짐 · 영괴대(충남 문화유산자료 · 번호 확인 전) · 신정비 같은 돌 기념물이 남음'], restore: ['그림 · 모형만', '옛 배치 그림(온양별궁전도)이 남음'],
+    material: ['나무', '돌'], structure: ['짜기'], heat: '바닥 밑 불길(온돌 방)', cool: '대청 마루', water: '온천',
+    size: '확인 전', nowUse: '터 — 1967년 관광 호텔이 들어섬', builder: '나라', cost: '확인 전',
+    rebuild: '없음', risk: '—', roof: '팔작 · 기와', mat0: '나무',
+    plan: 'onyang', sec: 'hotspring',
+    rooms: '왕이 머문 전각 · 온천 탕실 · 신하 머무는 곳 · 담장(옛 배치 그림 대조 전)',
+    history: [['옛 생각', '행궁은 놀러 간 곳'], ['새 근거', '눈병 · 피부병을 다스리러 갔다는 실록 기록'], ['지금', '옛 기록은 기록으로만 · 효능 단정 없음']],
+    myths: ['nobath', 'huaqing'], techs: ['ondol'], links: ['고을 지도(아산)', '궁정 예법 사전(행차)'], src: ['wkOnyang', 'segyeOnyang', 'encyOnyang'],
+    words: '온양 온천 행궁 조선 왕 온천 아산 hot spring palace', events: [[1433, 1, '온양 행궁 다 지음'], [1464, null, '세조 머묾 · 신정 솟음'], [1665, null, '현종 다시 지음'], [1750, null, '영조 머묾'], [1760, null, '사도세자 머묾 · 활 쏜 자리'], [1795, null, '정조가 영괴대 세움(사도세자 기림 · 정조는 오지 않음)'], [1967, null, '행궁 터에 관광 호텔']]
+  },
+  {
+    id: 'caracalla', ko: '카라칼라 욕장', local: 'Thermae Antoninianae', en: 'Baths of Caracalla', old: '안토니누스 욕장',
+    u1: '목욕', u2: '공중 목욕탕', tags: ['모임(도서관 · 운동장 겹)'], form: '낱 건물', region: '유럽', place: '이탈리아 로마', y: 212,
+    era: '212년(또는 211년) 짓기 시작 · 216년 열음 · 바깥 구역은 235년 무렵 마침 · 6세기 물길이 끊겨 멈춤 · 지금은 폐허 · 공연장으로도 씀', climate: '지중해 기후', strength: '관찰됨',
+    remain: ['확인됨', '큰 벽 · 아치 · 바닥 모자이크 일부 남음'], restore: ['원래대로', '무너진 채 지킴 · 일부 바닥 옮겨 지킴'],
+    material: ['구운 벽돌', '로마 콘크리트', '대리석'], structure: ['아치', '돔', '쌓기'], heat: '바닥 밑 불길(하이포코스트) · 벽 속 관', cool: '찬물 방 · 큰 수영 못', water: '물길(전용 물길) · 저수조 · 하수',
+    size: '바깥 구역 약 330 m 네모 · 큰 건물 약 214 × 110 m(확인 전)', nowUse: '폐허 · 관광 · 여름 공연', builder: '황제 · 나라 일꾼', cost: '모름',
+    rebuild: '없음', risk: '무너짐(유적)', roof: '돔 · 둥근 천장(사라짐)', mat0: '구운 벽돌',
+    plan: 'caracalla', sec: 'hypocaust',
+    rooms: '큰 수영 못 → 찬물 방 → 미지근한 방 → 뜨거운 방(둥근 돔) · 양옆 운동장 · 도서관',
+    history: [['옛 생각', '욕장은 씻는 곳'], ['새 근거', '운동 · 책 읽기 · 만남이 한데 있음'], ['지금', '도시 모임 시설로 봄']],
+    myths: ['medievalbath'], techs: ['hypocaust', 'aqueduct'], links: ['물가 대비 도감(그때 값)', '크기도감(넓이 자)'], src: ['wkCara'],
+    words: '로마 목욕탕 욕장 로마욕장 카라칼라 테르마이 baths of caracalla thermae', events: [[212, null, '짓기 시작'], [216, null, '열음'], [235, null, '바깥 구역 마침(대략)']]
+  },
+  {
+    id: 'pubbath', ko: '대중목욕탕', local: '목욕탕 · 공중목욕탕', en: 'Korean public bathhouse (mogyoktang)', old: '공중욕장',
+    u1: '목욕', u2: '공중 목욕탕', tags: [], form: '갈래 꼴', region: '동아시아', place: '한국', y: 1921,
+    era: '1921년 무렵 평양 부가 직접 연 공중목욕탕을 첫 곳으로 꼽음(그 앞에 1907년 YMCA 회원 목욕탕 · 1923년 인천 바닷물 조탕) · 서울은 1925년 · 1970~90년대 동네마다 · 지금은 줄어듦', climate: '온대 계절풍', strength: '관찰됨',
+    remain: ['확인됨', '지금 쓰는 곳 많음 · 닫는 곳 늘어남'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['콘크리트', '타일'], structure: ['틀 + 채움'], heat: '보일러(기름 · 가스) · 물 데움', cool: '—', water: '상수도 · 지하수 · 하수',
+    size: '동네 건물 한두 층', nowUse: '그대로 씀 · 다른 쓰임(문 닫은 뒤)', builder: '가게 주인', cost: '확인 전',
+    rebuild: '없음', risk: '미끄러짐 · 데임 · 레지오넬라 같은 물 관리', roof: '평지붕', mat0: '콘크리트',
+    plan: 'pubbath', sec: 'pubbath',
+    rooms: '계산대 → 남 · 여 탈의실 → 욕실(온탕 · 열탕 · 냉탕 · 씻는 자리 · 때 미는 자리) · 뒤 보일러실',
+    history: [['옛 생각', '우리나라엔 공중 목욕이 근대에 처음 들어옴'], ['새 근거', '옛 절의 큰 목욕 시설 · 왕실 온천 행차 기록'], ['지금', '「옛 목욕 문화가 없었다」는 틀림']],
+    myths: ['nobath', 'italytowel'], techs: [], links: ['고을 지도(동네 목욕탕)', '매장 공사비(지금 공사)'], src: ['encyPub', 'wkPubKo', 'ktItaly'],
+    words: '목욕탕 대중탕 동네 목욕탕 때밀이 public bath', events: [[1907, null, 'YMCA 회원 목욕탕'], [1921, null, '평양 공중목욕탕(첫 곳으로 꼽음 · 대략)'], [1925, null, '서울 첫 공중목욕탕'], [1962, null, '이태리타월 특허(부산)']]
+  },
+  {
+    id: 'jjimjil', ko: '찜질방', local: '찜질방', en: 'Jjimjilbang', old: '한증막(옛 꼴)',
+    u1: '목욕', u2: '찜질방', tags: ['모임(쉼터 · 밤 지냄)'], form: '갈래 꼴', region: '동아시아', place: '한국', y: 1995,
+    era: '1990년대 초 생겨 1993년 무렵 새 업종이 됨 · 옛 한증막(돌 · 흙 가마에 불 때 땀 내기)을 이음', climate: '온대 계절풍', strength: '관찰됨',
+    remain: ['확인됨', '지금 많음'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['콘크리트', '황토', '돌'], structure: ['돔', '틀 + 채움'], heat: '불가마(장작) · 바닥 난방 · 전기', cool: '얼음방', water: '상수도 · 목욕탕',
+    size: '큰 건물 여러 층', nowUse: '그대로 씀', builder: '가게 주인', cost: '확인 전',
+    rebuild: '없음', risk: '데임 · 탈수 · 불', roof: '평지붕', mat0: '콘크리트',
+    plan: 'jjimjil', sec: 'jjimjil',
+    rooms: '계산대 → 남 · 여 목욕탕 → 찜질복 → 큰 쉼 마루 · 불가마 · 소금방 · 얼음방 · 먹는 곳',
+    history: [['옛 생각', '찜질방은 1990년대 새 것'], ['새 근거', '옛 한증막 · 불가마 땀 내기를 이음'], ['지금', '목욕 + 쉼 + 밤 지냄이 한데 묶인 꼴']],
+    myths: ['sulfur'], techs: ['ondol', 'steam'], links: ['매장 공사비(지금 공사)'], src: ['wkJjim'],
+    words: '찜질방 불가마 한증막 사우나 황토 jjimjilbang', events: [[1993, null, '찜질방 새 업종(대략)']]
+  },
+  {
+    id: 'hanok', ko: '온돌 한옥', local: '한옥(온돌방 · 대청)', en: 'Hanok with ondol rooms', old: '살림집',
+    u1: '사는 집', u2: '나무 짜기 집', tags: [], form: '갈래 꼴', region: '동아시아', place: '한반도', y: 1400,
+    era: '조선 때 온돌방 + 대청 마루 꼴이 널리 퍼짐 · 지금도 지음', climate: '온대 계절풍(덥고 추움)', strength: '관찰됨',
+    remain: ['확인됨', '옛집 · 새 한옥 많음'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['나무', '흙', '돌', '기와 · 짚'], structure: ['짜기'], heat: '바닥 밑 불길(온돌)', cool: '대청 마루 · 바람길 · 처마 그늘', water: '우물',
+    size: '집마다 다름(칸으로 셈)', nowUse: '그대로 씀 · 관광 · 숙소', builder: '목수 · 집주인', cost: '확인 전',
+    rebuild: '있음 — 옛집 다시 짓기 · 고쳐 짓기 보고 많음(세 값: 확인 전)', risk: '불(나무 집) · 연기', roof: '팔작 · 맞배 · 기와 · 짚', mat0: '나무',
+    plan: 'hanok', sec: 'ondol',
+    rooms: '부엌(아궁이 · 솥) → 안방(온돌) → 대청(마루) → 건넌방(온돌)',
+    history: [['옛 생각', '온돌만 있는 집'], ['새 근거', '더위엔 마루 · 추위엔 온돌 — 둘을 한 집에'], ['지금', '난방 + 식힘을 함께 다룬 꼴로 봄']],
+    myths: [], techs: ['ondol'], links: ['수납 모듈 짜기(붙박이 수납)', '거대 블록 설계(본보기 집)'], src: ['wkHanok', 'encyOndol'],
+    words: '한옥 온돌방 대청 마루 기와집 초가 hanok', events: []
+  },
+  {
+    id: 'longhouse', ko: '가운데 화덕 긴 집', local: 'langhús', en: 'Viking-age longhouse', old: '긴 집',
+    u1: '사는 집', u2: '긴 집', tags: ['일터(가축 칸)'], form: '갈래 꼴', region: '북유럽 · 러시아', place: '스칸디나비아 · 아이슬란드 · 북해 둘레', y: 800,
+    era: '8~11세기(바이킹 시대) · 그보다 앞선 긴 집도 많음', climate: '서늘한 바닷가 · 추운 땅', strength: '관찰됨',
+    remain: ['확인됨', '기둥 구멍 · 벽 자리 터만 남음 — 나무 · 뗏장은 사라짐'], restore: ['새로 지음', '박물관 · 실험으로 다시 지은 집 여럿'],
+    material: ['나무', '뗏장(풀흙)', '돌'], structure: ['짜기'], heat: '가운데 화덕', cool: '—', water: '우물 · 냇물',
+    size: '길이 20~50 m 안팎(집마다 다름)', nowUse: '터 · 다시 지은 집(박물관)', builder: '집 · 마을', cost: '모름',
+    rebuild: '있음 — 다시 지어 살아 본 실험 고고학 보고(확인 전)', risk: '불 · 연기', roof: '박공(배 바닥 꼴로 휨)', mat0: '나무',
+    plan: 'longhouse', sec: 'hearth',
+    rooms: '긴 방 가운데 화덕 · 양옆 마루(잠 · 일) · 한쪽 끝 가축 칸',
+    history: [['옛 생각', '바이킹 집은 어둡고 지저분함'], ['새 근거', '다시 지은 집에서 연기 · 빛 · 열을 재 봄'], ['지금', '연기가 지붕 나무를 지키고 벌레를 쫓았다는 풀이도 있음(학설)']],
+    myths: [], techs: ['hearth'], links: ['태초부터 지도(북유럽 유적)'], src: ['wkLong'],
+    words: '바이킹 긴 집 롱하우스 가운데 화덕 뗏장 longhouse', events: []
+  },
+  {
+    id: 'izba', ko: '이즈바', local: 'изба', en: 'Izba (Russian log house)', old: '통나무 집',
+    u1: '사는 집', u2: '나무 짜기 집', tags: [], form: '갈래 꼴', region: '북유럽 · 러시아', place: '러시아 · 동유럽 숲 땅', y: 1400,
+    era: '중세부터 20세기까지 시골집 기본 꼴', climate: '긴 겨울 · 추운 대륙 기후', strength: '관찰됨',
+    remain: ['확인됨', '옛집 · 박물관 마을에 많음'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['나무(통나무)', '이끼(틈 메움)'], structure: ['짜기'], heat: '큰 난로(페치카)', cool: '—', water: '우물',
+    size: '방 하나 ~ 여럿', nowUse: '그대로 씀 · 박물관', builder: '목수 · 마을', cost: '모름',
+    rebuild: '없음', risk: '불(나무 집)', roof: '박공', mat0: '나무',
+    plan: 'izba', sec: 'pechka',
+    rooms: '문 옆 모퉁이 큰 난로 · 맞은편 모퉁이 성화 자리 · 벽 따라 긴 의자 · 천장 밑 잠 선반',
+    history: [['옛 생각', '굴뚝 달린 집'], ['새 근거', '굴뚝 없는 「검은 이즈바」가 오래 남음'], ['지금', '연기 빠지는 꼴이 시대마다 다름']],
+    myths: [], techs: ['pechka'], links: ['기후 · 날씨 · 바다 도감(추운 땅)'], src: ['wkIzba', 'wkStove'],
+    words: '러시아 통나무집 이즈바 페치카 izba log house', events: []
+  },
+  {
+    id: 'gangnyeong', ko: '경복궁 강녕전', local: '강녕전(康寧殿)', en: 'Gangnyeongjeon Hall, Gyeongbokgung', old: '연침',
+    u1: '다스림', u2: '궁궐', tags: ['사는 집(왕의 잠자는 전각)'], form: '낱 건물', region: '동아시아', place: '서울 경복궁', y: 1395,
+    era: '1395년 지음 · 1433 고쳐 지음 · 1553 불탐 · 1554 다시 지음 · 1592 불탐 · 1865~1867 다시 지음 · 1920 헐어 창덕궁 내전 짓는 데 씀 · 1994년 12월 다시 지음', climate: '온대 계절풍', strength: '관찰됨',
+    remain: ['확인됨', '지금 건물은 다시 지은 것'], restore: ['새로 지음', '1920년 헐린 뒤 1990~95년 침전 권역 복원 때 옛 자리에 다시 지음'],
+    material: ['나무', '돌', '기와'], structure: ['짜기'], heat: '바닥 밑 불길(온돌 · 함실 아궁이)', cool: '가운데 대청 마루', water: '—',
+    size: '정면 11칸 · 옆면 5칸(확인 전)', nowUse: '관광(궁궐)', builder: '나라 · 장인', cost: '확인 전',
+    rebuild: '없음', risk: '불(옛 큰불 여러 번)', roof: '팔작 · 기와(용마루 없음)', mat0: '나무',
+    plan: 'gangnyeong', sec: 'palace',
+    rooms: '가운데 대청 · 양쪽 온돌방(우물 정 자 꼴로 나눔 · 학설) · 둘레 툇간 · 앞 월대',
+    history: [['옛 생각', '지금 건물이 옛 그대로'], ['새 근거', '헐려 다른 궁 전각을 짓는 데 옮겨 씀'], ['지금', '지금 건물은 다시 지은 것 — 복원 가름 「새로 지음」']],
+    myths: [], techs: ['ondol'], links: ['궁정 예법 사전(전각 쓰임 · 동선)', '고을 지도(서울 종로)'], src: ['encyGang', 'wkGang', 'royal'],
+    words: '경복궁 강녕전 왕 침전 궁궐 온돌 gyeongbokgung', events: [[1395, null, '강녕전 처음 지음'], [1553, null, '강녕전 불탐'], [1554, null, '강녕전 다시 지음'], [1592, null, '강녕전 불탐(임진 전쟁)'], [1867, null, '강녕전 다시 지음(대략)'], [1920, null, '강녕전 헐어 창덕궁 내전에 씀'], [1994, 12, '강녕전 다시 지음 마침']]
+  },
+  {
+    id: 'sento', ko: '센토', local: '銭湯 (せんとう)', en: 'Sentō (Japanese public bath)', old: '유야(湯屋)',
+    u1: '목욕', u2: '공중 목욕탕', tags: [], form: '갈래 꼴', region: '동아시아', place: '일본 도시', y: 1600,
+    era: '에도 시대 도시에 넓게 퍼짐(때 · 첫 곳은 확인 전) · 지금은 줄어듦', climate: '습한 바닷가 기후', strength: '모름',
+    remain: ['확인됨', '지금 쓰는 곳 있음'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['나무', '타일'], structure: ['짜기', '틀 + 채움'], heat: '물 데움(솥 → 보일러)', cool: '—', water: '우물 → 상수도',
+    size: '확인 전', nowUse: '그대로 씀', builder: '가게 주인', cost: '확인 전',
+    rebuild: '없음', risk: '데임 · 미끄러짐', roof: '박공', mat0: '나무',
+    plan: null, sec: null, rooms: '확인 전',
+    history: [['옛 생각', '확인 전'], ['새 근거', '확인 전'], ['지금', '확인 전 표제어 — 이름 · 갈래 · 출처만']],
+    myths: [], techs: [], links: ['대중목욕탕과 견줌'], src: ['wkSento'], words: '일본 목욕탕 센토 대중탕 sento', events: []
+  },
+  {
+    id: 'mikveh', ko: '미크베', local: 'מקווה', en: 'Mikveh (Jewish ritual bath)', old: '—',
+    u1: '목욕', u2: '의례 목욕 시설', tags: ['종교(의례)'], form: '갈래 꼴', region: '서아시아 · 북아프리카', place: '유대 공동체가 있는 곳', y: -100,
+    era: '옛 유적은 기원전 1세기 무렵부터 많음(대략 · 확인 전) · 지금도 씀', climate: '—', strength: '모름',
+    remain: ['확인됨', '옛 유적 · 지금 쓰는 곳 모두 있음'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['돌'], structure: ['쌓기'], heat: '없음', cool: '—', water: '빗물 · 샘물',
+    size: '확인 전', nowUse: '그대로 씀 · 유적', builder: '공동체', cost: '확인 전',
+    rebuild: '없음', risk: '—', roof: '모름', mat0: '돌',
+    plan: null, sec: null, rooms: '계단으로 내려가는 못(확인 전)',
+    history: [['옛 생각', '확인 전'], ['새 근거', '확인 전'], ['지금', '확인 전 표제어 — 이름 · 갈래 · 출처만']],
+    myths: [], techs: [], links: ['종교 건물 갈래'], src: ['wkMikveh'], words: '유대 의례 목욕 의례목욕시설 미크베 mikveh', events: []
+  },
+  {
+    id: 'stepwell', ko: '계단 우물', local: 'बावड़ी (바오리) · vav', en: 'Stepwell', old: '—',
+    u1: '물', u2: '우물', tags: ['목욕(씻는 자리)', '종교'], form: '갈래 꼴', region: '남아시아', place: '인도 서부(구자라트 · 라자스탄)', y: 1050,
+    era: '라니 키 바브(파탄)는 11세기 · 2014년 세계유산(확인 전)', climate: '건조 · 계절풍(마른 철이 김)', strength: '모름',
+    remain: ['확인됨', '여럿 남음'], restore: ['고쳐 지음', '곳마다 다름'],
+    material: ['돌'], structure: ['쌓기'], heat: '없음', cool: '땅속(시원함)', water: '우물 · 물 저장',
+    size: '확인 전', nowUse: '관광 · 유적', builder: '나라 · 기부', cost: '확인 전',
+    rebuild: '없음', risk: '떨어짐', roof: '모름', mat0: '돌',
+    plan: null, sec: null, rooms: '여러 층 계단으로 물가까지 내려감',
+    history: [['옛 생각', '확인 전'], ['새 근거', '확인 전'], ['지금', '확인 전 표제어 — 이름 · 갈래 · 출처만']],
+    myths: [], techs: [], links: ['물 갈래(우물 · 물 저장)'], src: ['wkStepwell', 'unRani'], words: '계단 우물 바오리 바브 stepwell', events: [[2014, null, '라니 키 바브 세계유산(확인 전)']]
+  }
+];
+
+/* 흔한 오해 표(7절) — 말 · 통설 · 판정 */
+const MYTHS = [
+  { id: 'mosque', s: '모스크는 늘 돔과 첨탑의 아랍식 건물이다', f: '나무 짜기 · 겹지붕처럼 그 땅 건축으로 지은 곳이 많음', v: '틀림', src: 'wkMosque' },
+  { id: 'medievalbath', s: '중세 유럽 사람들은 목욕을 거의 안 했다', f: '도시마다 공중목욕탕이 흔했고 16세기에 빠르게 줄어듦 — 역병 · 매독 공포 · 성매매와 엮임 · 땔감 부족 등 까닭이 여럿', v: '반쯤 맞음', src: 'medBath' },
+  { id: 'nobath', s: '우리나라에는 옛 목욕 문화가 없었다', f: '자주 씻었다는 옛 사신 기록 · 왕의 온천 행차가 있음', v: '틀림', src: 'wkOnyang' },
+  { id: 'doctor', s: '옛 의사의 가르침 때문에 목욕을 피했다', f: '물이 몸에 병을 들인다는 생각은 큰 역병 뒤 퍼짐 · 옛 의서는 목욕을 권함', v: '반쯤 맞음', src: 'wkStews' },
+  { id: 'italytowel', s: '때밀이 수건은 로마 목욕 도구에서 왔다', f: '이름은 이탈리아에서 들여온 비스코스 레이온 옷감에서 옴(1962년 부산 특허)', v: '틀림', src: 'ktItaly' },
+  { id: 'turkishname', s: '증기 목욕탕을 부르던 우리 업소 이름 = 그 나라 목욕탕', f: '그 나라 목욕탕은 하맘 · 우리 업소 이름은 항의로 바뀜(낮잡는 뜻 꼬리표)', v: '반쯤 맞음', src: 'wkHammam' },
+  { id: 'sulfur', s: '유황 온천은 독성이 있어 피부병을 고친다', f: '독성이 고친다는 근거 없음 · 몸 일은 의사와 상의', v: '틀림', src: 'wkSulfur' },
+  { id: 'milk', s: '옛 여왕은 쉰 우유로 목욕했다', f: '뒷날 전설 · 기록이 뚜렷한 사람은 따로 있음', v: '학설 갈림', src: null },
+  { id: 'huaqing', s: '옛 왕의 온천 탕 이름은 더 옛 왕조 것이다', f: '온천 터는 더 옛 왕조부터 썼지만 발굴된 탕(이름 붙은 탕)은 뒤 왕조(당) 왕의 탕', v: '틀림', src: 'wkHuaqing' },
+  { id: 'dirty', s: '어느 나라 사람은 원래 덜 씻는다', f: '물 · 기후 · 상수 시설 차이로 봐야 함 · 「천성」 탓은 편견', v: '틀림', src: null },
+  { id: 'bones', s: '건물 터에 묻힌 이는 죄인이었다', f: '폭력 흔적 없이 영양 상태가 좋은 이가 많음(세부 싣지 않음)', v: '틀림', src: null },
+  { id: 'carpenter', s: '옛 「목수」는 나무만 다뤘다', f: '옛 낱말은 돌 · 나무 · 건축을 두루 하는 장인', v: '반쯤 맞음', src: null },
+  { id: 'wallspace', s: '긴 성벽은 우주에서 맨눈으로 보인다', f: '낮은 궤도에서도 맨눈으로 가려 보기 어렵다는 우주인 증언이 많음', v: '틀림', src: 'wkWall' }
+];
+
+/* 난방 · 식힘 견줌 판(15절 1) */
+const COMPARE = [
+  { k: '온돌', id: 'ondol', at: '방바닥 전체', fuel: '나무 · 짚 · 잎', keep: '김(구들장이 품음)', fire: '연기 새어 듦', where: '한반도', band: '추운 대륙' },
+  { k: '하이포코스트', id: 'hypocaust', at: '바닥 · 벽', fuel: '나무 · 숯', keep: '중간', fire: '연기 · 불', where: '로마 세계', band: '지중해 ~ 서늘한 바닷가' },
+  { k: '글로리아', id: 'gloria', at: '바닥', fuel: '짚 · 잎 · 가축 똥', keep: '김(뜸 들이듯 태움)', fire: '연기', where: '카스티야', band: '건조한 고원' },
+  { k: '페치카', id: 'pechka', at: '난로 덩이 · 위 잠자리', fuel: '나무', keep: '김(하루 넘게)', fire: '불 · 연기', where: '러시아 · 동유럽', band: '아주 추운 대륙' },
+  { k: '벽난로', id: 'fireplace', at: '불 앞(복사열)', fuel: '나무 · 석탄', keep: '짧음', fire: '굴뚝 불', where: '서유럽', band: '서늘한 바닷가' },
+  { k: '가운데 화덕', id: 'hearth', at: '방 가운데', fuel: '나무 · 이탄 · 똥', keep: '짧음', fire: '집 안 연기', where: '세계 곳곳', band: '거의 모든 기후' },
+  { k: '상 밑 열(고타쓰)', id: 'kotatsu', at: '상 밑 · 다리', fuel: '숯 → 전기', keep: '이불이 가둠', fire: '숯 연기 · 불', where: '일본', band: '습한 바닷가' },
+  { k: '벽에 건 두꺼운 천', id: null, at: '벽 찬 기운 막음', fuel: '—', keep: '—', fire: '—', where: '유럽 성 · 큰 집', band: '서늘한 땅' },
+  { k: '침대 덮개 · 바닥 깔개', id: null, at: '잠자리 · 바닥', fuel: '—', keep: '—', fire: '—', where: '세계 곳곳', band: '추운 땅' },
+  { k: '두꺼운 벽 · 작은 창', id: null, at: '(식힘) 낮 열 막음', fuel: '—', keep: '벽이 열을 늦게 넘김', fire: '—', where: '사막 · 건조한 땅', band: '덥고 건조' },
+  { k: '가운데 뜰', id: null, at: '(식힘) 그늘 · 바람', fuel: '—', keep: '—', fire: '—', where: '서아시아 · 지중해 · 중국 북부', band: '덥고 건조 ~ 온대' },
+  { k: '바람 탑 · 바람길', id: null, at: '(식힘) 바람 끌어들임', fuel: '—', keep: '—', fire: '—', where: '페르시아 · 걸프', band: '덥고 건조' },
+  { k: '대청 마루', id: 'hanok', at: '(식힘) 바닥 띄워 바람', fuel: '—', keep: '—', fire: '—', where: '한반도', band: '덥고 습한 여름' }
+];
+
+/* 씻는 법은 물에 따라(15절 2) */
+const WASH = [
+  { water: '물이 모자람', how: '증기 · 적은 물 · 모래 · 기름 바르고 긁기', ex: ['hammam', 'temazcal'], note: '증기는 물을 적게 씀' },
+  { water: '비가 많음 · 강 · 못', how: '강 · 못에 들어가 씻기 · 물 붓기', ex: ['greatbath'], note: '큰 욕장은 우물 · 하수와 이어짐' },
+  { water: '온천이 많음', how: '솟는 더운물에 몸 담그기', ex: ['onyang'], note: '효능은 기록으로만' },
+  { water: '추운 초원 · 숲', how: '달군 돌에 물 붓기(증기) · 땀 낸 뒤 찬물 · 눈', ex: ['banya'], note: '불 땔 나무가 많은 땅' },
+  { water: '물길이 도시로 들어옴', how: '큰 공중 욕장(찬 · 미지근 · 뜨거운 방 차례) · 기름 · 긁개', ex: ['caracalla'], note: '물길 · 저수조 · 하수가 함께' },
+  { water: '상수도 · 보일러', how: '동네 목욕탕 · 찜질방 · 집 욕실', ex: ['pubbath', 'jjimjil'], note: '지금 꼴' }
+];
+
+/* 이름 대입표(13절) */
+const SUBST = [
+  { k: '바닥 난방', v: ['온돌 · 구들(한반도)', '하이포코스트(로마)', '글로리아(카스티야)', '불 데운 침상(이웃 땅 북쪽)', '하맘 바닥 밑 난방(이슬람 세계)'] },
+  { k: '증기 목욕', v: ['하맘(이슬람 세계)', '로마 뜨거운 방', '반야(러시아)', '사우나(핀란드)', '테마스칼(메소아메리카)', '찜질방 · 한증막(한국)'] },
+  { k: '큰 난로', v: ['페치카(러시아)', '타일 난로(중부 유럽)', '벽난로(서유럽)'] },
+  { k: '집 가운데 불', v: ['화덕 · 노(한반도)', '이로리(일본)', '가운데 화덕(긴 집)', '천막 가운데 난로(초원)'] },
+  { k: '짓는 사람', v: ['목수 · 석수 · 와공(한반도)', '옛 낱말 「목수」 = 돌 · 나무를 두루 하는 장인', '마스터 메이슨(유럽 석공)'] }
+];
+
+/* 길이 · 넓이 단위 대입(13절) — 값은 대략 · 시대마다 다름 */
+const UNITS = [
+  { u: '자(영조척 · 조선)', m: 0.309, note: '대략 · 시대 · 자마다 다름' },
+  { u: '자(주척)', m: 0.207, note: '대략' },
+  { u: '칸(한옥 기둥 사이)', m: 2.7, note: '일정하지 않음 · 대략 2.4 ~ 3.6 m' },
+  { u: '로마 발(pes)', m: 0.296, note: '대략' },
+  { u: '팔꿈치 자(큐빗)', m: 0.45, note: '땅 · 때마다 0.44 ~ 0.53 m' },
+  { u: '발(foot · 지금)', m: 0.3048, note: '정해진 값' }
+];
+const PYEONG = 400 / 121; /* 1평 = 400/121 m² */
+
+/* 단계 손잡이(14절) */
+const DIALS = [
+  ['그림 요청 글 일괄 만들기(복원 · 단면 · 평면)', '내부 시험', '요청 글을 만들어 복사 — 그림 앱은 사장님 손으로'],
+  ['공개 자료 받기(키 드는 곳)', '꺼짐', '사장님이 켜시면 됩니다'],
+  ['내부용 도면 내보내기(그림 → 도면 꼴)', '내부 시험', '단면 · 평면 SVG 글 복사'],
+  ['3D 단면(돌려 보기 · 층 벗기기)', '꺼짐', '사장님이 켜시면 됩니다'],
+  ['Claude 부르기(사진으로 「이 건물 뭐야」)', '꺼짐', '쓰는 사람 Claude 계정 필요 · 쓰는 양은 쓰는 사람 요금제'],
+  ['손님 공개 판', '꺼짐', '공개 여부는 사장님이 정합니다']
+];
+
+/* 잣대 목록 맞댐(덮기 · 없는 이름 수) — 시범 갈래(난방 · 목욕)에서 이름만 셈 */
+const REF_NAMES = {
+  '목욕': ['하맘', '큰 욕장(모헨조다로)', '반야', '테마스칼', '사우나', '온천 행궁', '공중목욕탕', '찜질방', '센토(일본)', '로마 욕장', '그리스 욕장', '땀 집(북아메리카)', '한증막', '의례 목욕 시설(미크베 등)', '계단 우물(인도)'],
+  '난방': ['온돌', '하이포코스트', '글로리아', '페치카', '벽난로', '가운데 화덕', '고타쓰', '불 데운 침상(캉)', '타일 난로', '화로', '이로리', '브라세로']
+};
+
+/* 단면 · 평면 그림 — 짓는 도면 아님 · 비례는 대략 · 점선 = 짐작 */
+const T = (x, y, s, a = 'middle', c = 'd-tx') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const L = (x1, y1, x2, y2, c = 'd-ln') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+const R = (x, y, w, h, c = 'd-wall') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"/>`;
+const P = (d, c = 'd-ln') => `<path d="${d}" class="${c}"/>`;
+const C = (x, y, r, c = 'd-ln') => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+const FL = (x, y, s = 1) => `<path class="d-flame" d="M${x} ${y}c${-7 * s} ${-6 * s} ${-6 * s} ${-14 * s} 0 ${-22 * s}c${1 * s} ${7 * s} ${6 * s} ${8 * s} ${5 * s} ${14 * s}c${3 * s} ${-3 * s} ${3 * s} ${-6 * s} ${2 * s} ${-9 * s}c${5 * s} ${6 * s} ${4 * s} ${13 * s} ${-7 * s} ${17 * s}z"/>`;
+const GROUND = (y = 160) => R(0, y, 320, 200 - y, 'd-earth') + L(0, y, 320, y);
+const STEAM = (x, y) => P(`M${x} ${y}c-6 -8 6 -12 0 -20c-6 -8 6 -12 0 -20`, 'd-steam');
+const DIM = (x1, y1, x2, y2, s, tx, ty) => L(x1, y1, x2, y2, 'd-dim') + T(tx, ty, s, 'middle', 'd-txs');
+
+const DRAW = {
+  /* ── 기술 단면 ── */
+  ondol: () => GROUND(150) +
+    R(30, 120, 50, 40, 'd-air') + P('M30 120h50v40H30z') + FL(55, 152, 0.9) + P('M40 120a15 9 0 0 1 30 0', 'd-ln') + T(55, 112, '솥') + T(55, 178, '아궁이 · 부엌', 'middle', 'd-txs') +
+    R(80, 108, 172, 8) + T(166, 103, '구들장(얇은 돌) · 흙 · 장판', 'middle', 'd-txs') +
+    [96, 124, 152, 180, 208, 236].map(x => R(x, 116, 6, 32, 'd-wall2')).join('') +
+    P('M78 140C120 132 150 140 250 132', 'd-fire') + T(166, 145, '고래(불길)', 'middle', 'd-txw') +
+    R(252, 116, 18, 42, 'd-air') + P('M252 116v42h18v-42') + T(261, 178, '개자리', 'middle', 'd-txs') +
+    R(272, 30, 16, 128) + P('M280 120V40', 'd-smk') + T(296, 36, '굴뚝', 'start') +
+    L(80, 108, 80, 40) + L(252, 108, 252, 40) + P('M70 44L166 14L262 44', 'd-ln') + T(166, 70, '방(따뜻한 바닥)') ,
+
+  hypocaust: () => GROUND(160) +
+    R(20, 112, 44, 48, 'd-air') + P('M20 112h44v48H20z') + FL(42, 154, 0.9) + T(42, 180, '바깥 아궁이', 'middle', 'd-txs') +
+    R(64, 98, 210, 12) + T(170, 93, '띄운 바닥(서스펜수라)', 'middle', 'd-txs') +
+    [76, 100, 124, 148, 172, 196, 220, 244].map(x => R(x, 110, 9, 50, 'd-wall2')).join('') + T(170, 178, '벽돌 기둥(필라이)', 'middle', 'd-txs') +
+    P('M60 140C120 130 200 140 266 128', 'd-fire') +
+    R(274, 30, 18, 130) + P('M283 130V44', 'd-fire') + T(300, 60, '벽 속 관', 'start', 'd-txs') + T(300, 72, '(투불리)', 'start', 'd-txs') +
+    L(64, 98, 64, 40) + P('M58 44Q170 0 280 30', 'd-ln') + T(170, 70, '뜨거운 방'),
+
+  gloria: () => GROUND(140) +
+    R(12, 118, 34, 30, 'd-air') + P('M12 118h34v30H12z') + FL(29, 146, 0.7) + T(29, 112, '바깥 아궁이', 'middle', 'd-txs') +
+    R(46, 124, 230, 8) + T(160, 120, '흙 바닥', 'middle', 'd-txs') +
+    P('M46 132v22h230v-22', 'd-ln') + P('M44 146C110 150 200 146 272 142', 'd-fire') + T(160, 168, '땅속 불길(천천히 탐)', 'middle', 'd-txs') +
+    R(276, 40, 14, 116) + P('M283 138V52', 'd-smk') + T(292, 36, '굴뚝', 'start') +
+    L(60, 124, 60, 60) + L(276, 124, 276, 60) + P('M50 62L168 26L286 62', 'd-ln') + T(168, 90, '방') + T(60, 190, '연료: 짚 · 마른 잎 · 솔방울', 'start', 'd-txs'),
+
+  pechka: () => GROUND(170) +
+    L(20, 170, 20, 30) + L(20, 30, 300, 30) + T(40, 24, '천장', 'start', 'd-txs') +
+    R(120, 70, 120, 100) + T(250, 120, '벽돌 · 흙 덩이', 'start', 'd-txs') + T(250, 132, '(열을 품음)', 'start', 'd-txs') +
+    P('M138 170v-34a22 22 0 0 1 44 0v34', 'd-air2') + FL(160, 166, 0.9) + T(160, 188, '화실', 'middle', 'd-txs') +
+    P('M186 140h40v-14h-90v-14h90v-14h-60', 'd-smk2') + R(150, 30, 20, 40) + P('M160 82V34', 'd-smk') + T(176, 46, '굴뚝', 'start', 'd-txs') +
+    R(120, 62, 120, 8, 'd-cloth') + T(180, 56, '위 잠자리', 'middle') + T(60, 120, '방', 'middle') + T(70, 186, '굽은 연기길로 덩이를 데움', 'middle', 'd-txs'),
+
+  fireplace: () => GROUND(170) +
+    R(170, 20, 70, 150) + R(182, 110, 46, 60, 'd-air') + P('M182 170v-60h46v60', 'd-ln') + FL(205, 166, 1) + T(205, 188, '화로 자리', 'middle', 'd-txs') +
+    R(196, 20, 18, 90, 'd-air') + P('M205 106V30', 'd-smk') + T(246, 40, '굴뚝', 'start') +
+    P('M176 140q-10 -6 0 -12q10 -6 0 -12', 'd-rad') + P('M160 146q-10 -6 0 -12q10 -6 0 -12', 'd-rad') + T(110, 130, '복사열', 'middle') +
+    P('M40 160H172', 'd-coldl') + T(90, 152, '찬 공기 빨려 듦', 'middle', 'd-txs') + T(250, 100, '더운 공기 대부분', 'start', 'd-txs') + T(250, 112, '굴뚝으로 나감', 'start', 'd-txs'),
+
+  hearth: () => GROUND(160) +
+    P('M30 160V112L160 32L290 112V160', 'd-ln') + P('M150 38h20', 'd-gap') + T(160, 26, '연기 구멍') +
+    R(42, 140, 70, 20, 'd-wood') + R(208, 140, 70, 20, 'd-wood') + T(77, 136, '잠 · 일 마루', 'middle', 'd-txs') + T(243, 136, '잠 · 일 마루', 'middle', 'd-txs') +
+    R(140, 154, 40, 6, 'd-wall2') + FL(160, 154, 0.9) +
+    P('M160 128c-14 -14 10 -24 -4 -40c-8 -12 12 -24 4 -40', 'd-smk') + P('M150 100c-30 -6 -40 10 -70 14', 'd-smk') + T(100, 96, '연기가 방 안에 머묾', 'middle', 'd-txs') + T(160, 182, '가운데 화덕', 'middle'),
+
+  kotatsu: () => GROUND(140) +
+    R(110, 140, 100, 34, 'd-air') + P('M110 140v34h100v-34', 'd-ln') + R(146, 162, 28, 10, 'd-wall2') + FL(160, 164, 0.5) + T(160, 192, '열원(숯 → 전기)', 'middle', 'd-txs') + T(230, 172, '발 넣는 구덩이', 'start', 'd-txs') +
+    R(100, 90, 120, 6, 'd-wood') + P('M96 98c-4 16 -6 30 -12 42M224 98c4 16 6 30 12 42', 'd-cloth2') + P('M96 98h128', 'd-cloth2') + T(160, 84, '상판') + T(54, 120, '이불(후톤)', 'middle', 'd-txs') +
+    P('M160 158v-30', 'd-fire') + T(160, 118, '열을 이불이 가둠', 'middle', 'd-txs'),
+
+  steam: () => GROUND(170) +
+    R(30, 110, 70, 60) + P('M46 170v-30h38v30', 'd-air2') + FL(65, 168, 0.7) + T(65, 188, '불 칸', 'middle', 'd-txs') +
+    [[44, 104], [58, 100], [72, 104], [86, 102], [52, 92], [66, 90], [80, 92]].map(([x, y]) => C(x, y, 7, 'd-stone')).join('') + T(65, 76, '달군 돌') +
+    P('M118 60l-24 22', 'd-ln') + P('M92 84q-4 6 0 8', 'd-watl') + T(132, 58, '물 붓기', 'start', 'd-txs') +
+    STEAM(76, 70) + STEAM(94, 66) +
+    P('M180 170V150H220V130H260V110H300V170', 'd-wood2') + T(240, 100, '높은 단일수록 더 뜨거움', 'middle', 'd-txs') +
+    P('M100 56C160 40 220 60 280 80', 'd-fire') + T(200, 40, '뜨거운 증기는 위로', 'middle', 'd-txs'),
+
+  aqueduct: () => GROUND(170) +
+    R(10, 40, 200, 12) + P('M14 46H206', 'd-watl') + T(110, 32, '물길(아주 완만한 기울기)', 'middle', 'd-txs') +
+    [20, 70, 120, 170].map(x => P(`M${x} 52v118h10v-60a20 20 0 0 1 30 0v60h10V52`, 'd-wall')).join('') +
+    R(214, 40, 50, 50, 'd-wat') + P('M214 40h50v50h-50z') + T(239, 104, '저수조', 'middle', 'd-txs') +
+    P('M264 76C284 76 286 120 296 130', 'd-watl') + R(270, 130, 44, 40, 'd-wat') + P('M270 130v40h44v-40') + T(292, 186, '욕장', 'middle', 'd-txs'),
+
+  /* ── 건물 단면 ── */
+  hammam: () => GROUND(160) +
+    P('M20 160V90h80V160', 'd-ln') + P('M20 90a40 34 0 0 1 80 0', 'd-ln') + T(60, 130, '쉬는 방') +
+    P('M100 160V104h44V160', 'd-ln') + P('M100 104a22 18 0 0 1 44 0', 'd-ln') + T(122, 134, '미지근', 'middle', 'd-txs') +
+    P('M144 160V84h120V160', 'd-ln') + P('M144 84a60 48 0 0 1 120 0', 'd-ln') + [176, 204, 232].map(x => C(x, 52, 3, 'd-light')).join('') + T(204, 30, '돔의 작은 빛 구멍', 'middle', 'd-txs') +
+    R(182, 140, 44, 10, 'd-stoneslab') + T(204, 134, '배꼽 돌', 'middle', 'd-txs') + P('M150 156H262', 'd-fire') +
+    R(264, 120, 44, 40, 'd-air') + P('M264 120h44v40h-44') + FL(286, 156, 0.7) + T(286, 114, '아궁이 · 물 솥', 'middle', 'd-txs') + STEAM(176, 128) + STEAM(234, 128),
+
+  greatbath: () => R(0, 70, 320, 130, 'd-earth') + L(0, 70, 320, 70) +
+    P('M40 70V152H280V70', 'd-bitumen') + P('M46 70V146H274V70', 'd-wall') + R(52, 90, 216, 56, 'd-wat') + L(52, 90, 268, 90, 'd-watline') +
+    P('M52 70v10h10v12h10v12h10v12h8', 'd-ln') + P('M268 70v10h-10v12h-10v12h-10v12h-8', 'd-ln') +
+    T(160, 124, '못') + T(160, 172, '구운 벽돌 · 석고 회반죽 · 뒤에 역청 켜', 'middle', 'd-txs') +
+    DIM(52, 52, 268, 52, '약 12 m(자료에 따라 약 14.5 m)', 160, 46) + DIM(300, 70, 300, 146, '', 0, 0) + T(306, 112, '약 2.4 m', 'start', 'd-txs') + T(62, 64, '계단', 'middle', 'd-txs') + T(258, 64, '계단', 'middle', 'd-txs'),
+
+  hotspring: () => GROUND(140) +
+    P('M40 140V80L160 40L280 80V140', 'd-ln-gs') + T(160, 34, '탕실 지붕(짐작)', 'middle', 'd-txs') +
+    R(90, 120, 140, 30, 'd-wall') + R(98, 124, 124, 22, 'd-wat') + T(160, 114, '돌 탕', 'middle') +
+    P('M160 196C160 180 150 170 160 150', 'd-watl') + T(178, 186, '솟는 더운물', 'start', 'd-txs') + STEAM(130, 116) + STEAM(190, 116) +
+    T(160, 70, '점선 = 짐작 · 옛 배치 그림 대조 전', 'middle', 'd-txs'),
+
+  pubbath: () => GROUND(170) +
+    R(30, 60, 260, 110, 'd-air') + P('M30 170V60h260v110', 'd-ln') + R(40, 20, 50, 40, 'd-wat') + P('M40 20h50v40H40z') + T(65, 14, '물탱크', 'middle', 'd-txs') +
+    R(240, 120, 50, 50, 'd-wall') + FL(265, 164, 0.7) + T(265, 114, '보일러', 'middle', 'd-txs') +
+    P('M240 140H180V150', 'd-watlh') + P('M65 60V100', 'd-watl') +
+    R(100, 140, 70, 30, 'd-wat') + T(135, 158, '온탕', 'middle', 'd-txs') + R(40, 140, 50, 30, 'd-wat2') + T(65, 158, '냉탕', 'middle', 'd-txs') +
+    T(190, 100, '욕실', 'middle') + P('M30 168H300', 'd-drain'),
+
+  jjimjil: () => GROUND(160) +
+    P('M30 160V110a50 50 0 0 1 100 0V160', 'd-wall') + R(40, 140, 80, 20, 'd-air') + FL(80, 158, 0.9) + T(80, 96, '불가마(황토 · 돌)', 'middle', 'd-txs') +
+    P('M180 160V80h120V160', 'd-ln') + R(180, 150, 120, 10, 'd-wall2') + P('M186 156H296', 'd-fire') + T(240, 120, '쉼 마루') + T(240, 176, '바닥 난방', 'middle', 'd-txs') +
+    T(80, 182, '장작 불을 땐 뒤 들어감', 'middle', 'd-txs'),
+
+  palace: () => GROUND(150) +
+    R(20, 136, 280, 14, 'd-stoneslab') + T(160, 168, '기단 · 월대', 'middle', 'd-txs') +
+    R(30, 118, 34, 18, 'd-air') + P('M30 118h34v18', 'd-ln') + FL(46, 134, 0.55) + T(47, 112, '함실 아궁이', 'middle', 'd-txs') +
+    R(64, 104, 192, 10) + [80, 104, 128].map(x => R(x, 114, 5, 22, 'd-wall2')).join('') + P('M62 128C100 122 130 128 150 122', 'd-fire') + T(110, 98, '온돌방', 'middle') +
+    R(150, 104, 70, 10, 'd-wood') + T(185, 98, '대청 마루', 'middle', 'd-txs') +
+    L(64, 104, 64, 50) + L(256, 104, 256, 50) + P('M40 54Q160 2 280 54', 'd-ln') + T(160, 40, '팔작 기와 지붕 · 용마루 없음', 'middle', 'd-txs') +
+    T(270, 128, '밥 짓지 않고', 'start', 'd-txs') + T(270, 140, '불만 땜', 'start', 'd-txs')
+};
+
+const PLAN = {
+  hammam: () =>
+    R(20, 40, 100, 120, 'd-floor') + C(70, 100, 40, 'd-dome') + T(70, 104, '탈의 · 쉬는 방') +
+    R(120, 76, 56, 48, 'd-floor') + T(148, 104, '미지근', 'middle', 'd-txs') +
+    R(176, 40, 110, 120, 'd-floor') + C(231, 100, 46, 'd-dome') + P('M218 87h26l9 9v8l-9 9h-26l-9 -9v-8z', 'd-stoneslab') + T(231, 104, '배꼽 돌', 'middle', 'd-txs') +
+    [[176, 40], [262, 40], [176, 136], [262, 136]].map(([x, y]) => R(x, y, 24, 24, 'd-floor2')).join('') + T(231, 56, '구석 작은 방', 'middle', 'd-txs') +
+    R(286, 70, 26, 60, 'd-wall') + T(299, 146, '아궁이', 'middle', 'd-txs') + P('M70 176V160', 'd-ln') + T(70, 190, '들어감', 'middle', 'd-txs') +
+    P('M110 104h12M168 104h12', 'd-path'),
+
+  greatbath: () =>
+    R(20, 20, 280, 160, 'd-floor-gs') + T(160, 34, '둘레 방 · 복도(짐작)', 'middle', 'd-txs') +
+    R(50, 44, 220, 112, 'd-floor2') + R(90, 70, 140, 82, 'd-wat') + T(160, 114, '못') +
+    [0, 1, 2, 3].map(i => L(90 + i * 6, 92, 90 + i * 6, 130, 'd-ln')).join('') + [0, 1, 2, 3].map(i => L(230 - i * 6, 92, 230 - i * 6, 130, 'd-ln')).join('') +
+    T(70, 112, '계단', 'middle', 'd-txs') + T(250, 112, '계단', 'middle', 'd-txs') + C(226, 148, 3, 'd-drain2') + T(214, 166, '물 빼는 구멍', 'end', 'd-txs') +
+    DIM(90, 62, 230, 62, '약 12 m', 160, 58) + DIM(282, 70, 282, 152, '', 0, 0) + T(290, 114, '약 7 m', 'start', 'd-txs'),
+
+  caracalla: () =>
+    R(10, 10, 300, 180, 'd-floor-gs') +
+    R(110, 20, 100, 30, 'd-wat') + T(160, 40, '큰 수영 못', 'middle', 'd-txs') +
+    R(100, 54, 120, 42, 'd-floor') + T(160, 80, '찬물 방') +
+    R(136, 98, 48, 22, 'd-floor') + T(160, 113, '미지근', 'middle', 'd-txs') +
+    C(160, 150, 32, 'd-dome') + T(160, 154, '뜨거운 방') + P('M160 182v6', 'd-ln') +
+    R(30, 54, 62, 70, 'd-floor2') + T(61, 92, '운동장', 'middle', 'd-txs') + R(228, 54, 62, 70, 'd-floor2') + T(259, 92, '운동장', 'middle', 'd-txs') +
+    L(160, 14, 160, 186, 'd-axis') + T(300, 186, '가운데 축 대칭 · 대략', 'end', 'd-txs'),
+
+  banya: () =>
+    R(40, 60, 90, 90, 'd-floor') + T(85, 108, '탈의 방') + R(130, 60, 80, 90, 'd-floor') + T(170, 108, '씻는 방') +
+    R(210, 60, 80, 90, 'd-floor') + T(250, 76, '땀 내는 방', 'middle') + R(214, 118, 28, 28, 'd-wall') + T(228, 112, '돌 화덕', 'middle', 'd-txs') +
+    P('M246 146v-14h20v-14h20', 'd-wood2') + T(272, 140, '높은 단', 'middle', 'd-txs') +
+    P('M60 150v16', 'd-ln') + T(60, 180, '들어감', 'middle', 'd-txs') + P('M8 40c10 20 -10 40 0 60s-10 40 0 60', 'd-watl0') + T(14, 30, '물가', 'start', 'd-txs') +
+    P('M120 104h20M200 104h20', 'd-path'),
+
+  temazcal: () =>
+    C(140, 100, 60, 'd-floor') + C(140, 100, 60, 'd-dome') + T(140, 96, '둥근 방') + T(140, 110, '(돌 · 말린 벽돌 돔)', 'middle', 'd-txs') +
+    R(126, 156, 28, 14, 'd-air') + T(140, 186, '낮은 문', 'middle', 'd-txs') +
+    R(200, 80, 50, 40, 'd-wall') + FL(225, 114, 0.7) + T(268, 100, '불 칸', 'start', 'd-txs') + T(268, 112, '(벽 돌을 데움)', 'start', 'd-txs') +
+    P('M96 86a50 50 0 0 1 0 30', 'd-wood2') + T(70, 100, '앉는 자리', 'end', 'd-txs'),
+
+  onyang: () =>
+    R(30, 30, 260, 140, 'd-floor-gs') + T(160, 100, '평면 — 옛 배치 그림(온양별궁전도) 원문 대조 전', 'middle', 'd-txs') + T(160, 116, '자리 · 크기를 짐작으로 그리지 않음', 'middle', 'd-txs'),
+
+  pubbath: () =>
+    R(20, 140, 60, 40, 'd-floor2') + T(50, 164, '계산대', 'middle', 'd-txs') +
+    R(80, 110, 100, 70, 'd-floor') + T(130, 148, '남 탈의실', 'middle', 'd-txs') + R(180, 110, 100, 70, 'd-floor') + T(230, 148, '여 탈의실', 'middle', 'd-txs') +
+    R(80, 20, 100, 90, 'd-floor') + R(180, 20, 100, 90, 'd-floor') +
+    [[90, 30, '온탕'], [190, 30, '온탕'], [136, 30, '열탕'], [236, 30, '열탕']].map(([x, y, s]) => R(x, y, 38, 24, 'd-wat') + T(x + 19, y + 16, s, 'middle', 'd-txs')).join('') +
+    R(90, 60, 30, 18, 'd-wat2') + T(105, 73, '냉탕', 'middle', 'd-txs') + R(190, 60, 30, 18, 'd-wat2') + T(205, 73, '냉탕', 'middle', 'd-txs') +
+    L(130, 86, 172, 86, 'd-wood2') + T(150, 100, '씻는 자리', 'middle', 'd-txs') + L(230, 86, 272, 86, 'd-wood2') + T(250, 100, '씻는 자리', 'middle', 'd-txs') +
+    R(280, 20, 30, 90, 'd-wall') + T(295, 120, '보일러', 'middle', 'd-txs') + L(180, 20, 180, 180, 'd-wallline'),
+
+  jjimjil: () =>
+    R(10, 130, 70, 50, 'd-floor2') + T(45, 160, '계산대', 'middle', 'd-txs') +
+    R(80, 130, 110, 50, 'd-floor') + T(135, 152, '남 · 여 목욕탕', 'middle', 'd-txs') + T(135, 166, '(따로)', 'middle', 'd-txs') +
+    R(10, 20, 180, 110, 'd-floor') + T(100, 80, '큰 쉼 마루(같이 씀)') +
+    C(230, 50, 30, 'd-dome') + T(230, 54, '불가마', 'middle', 'd-txs') + R(200, 90, 60, 36, 'd-floor2') + T(230, 112, '소금방', 'middle', 'd-txs') +
+    R(262, 90, 50, 36, 'd-wat2') + T(287, 112, '얼음방', 'middle', 'd-txs') + R(200, 130, 112, 50, 'd-floor2') + T(256, 160, '먹는 곳', 'middle', 'd-txs'),
+
+  hanok: () =>
+    R(20, 60, 64, 80, 'd-floor2') + T(52, 84, '부엌', 'middle') + R(28, 120, 22, 14, 'd-wall') + FL(39, 132, 0.4) + T(52, 154, '아궁이 · 솥', 'middle', 'd-txs') +
+    R(84, 60, 72, 80, 'd-ondol') + T(120, 104, '안방') + T(120, 118, '(온돌)', 'middle', 'd-txs') +
+    R(156, 60, 80, 80, 'd-maru') + [0, 1, 2, 3, 4, 5, 6].map(i => L(156, 70 + i * 10, 236, 70 + i * 10, 'd-maruline')).join('') + T(196, 104, '대청(마루)') +
+    R(236, 60, 64, 80, 'd-ondol') + T(268, 104, '건넌방') + T(268, 118, '(온돌)', 'middle', 'd-txs') + R(276, 140, 16, 10, 'd-wall') + T(284, 164, '아궁이', 'middle', 'd-txs') +
+    P('M50 128H96', 'd-fire') + P('M196 36v18M196 166v-18', 'd-coldl') + T(196, 30, '여름 바람길', 'middle', 'd-txs') +
+    R(84, 140, 152, 14, 'd-wood') + T(160, 186, '툇마루', 'middle', 'd-txs'),
+
+  longhouse: () =>
+    P('M20 100C20 60 80 46 160 46S300 60 300 100S240 154 160 154S20 140 20 100z', 'd-floor') +
+    R(70, 92, 140, 16, 'd-wall2') + FL(140, 104, 0.5) + T(140, 86, '가운데 화덕', 'middle') +
+    R(60, 60, 160, 18, 'd-wood') + R(60, 122, 160, 18, 'd-wood') + T(140, 72, '마루(잠 · 일)', 'middle', 'd-txs') + T(140, 134, '마루(잠 · 일)', 'middle', 'd-txs') +
+    L(226, 50, 226, 150, 'd-wallline') + T(262, 104, '가축 칸', 'middle', 'd-txs') +
+    R(110, 150, 20, 10, 'd-air') + R(110, 40, 20, 10, 'd-air') + T(120, 174, '문', 'middle', 'd-txs') + T(160, 192, '길이 20 ~ 50 m 안팎 · 비례 대략', 'middle', 'd-txs'),
+
+  izba: () =>
+    R(40, 30, 220, 150, 'd-floor') + R(40, 120, 70, 60, 'd-wall') + T(75, 154, '큰 난로') + R(110, 120, 30, 60, 'd-air') + T(125, 194, '문 옆', 'middle', 'd-txs') +
+    P('M258 32l-24 0l24 24z', 'd-icon') + T(244, 70, '성화 모퉁이', 'end', 'd-txs') +
+    R(150, 32, 84, 10, 'd-wood') + R(250, 60, 8, 110, 'd-wood') + T(196, 56, '벽 따라 긴 의자', 'middle', 'd-txs') +
+    R(40, 30, 100, 30, 'd-wood-gs') + T(90, 50, '천장 밑 잠 선반', 'middle', 'd-txs') + L(110, 140, 220, 30, 'd-diag') + T(160, 108, '난로 ↔ 성화 모퉁이 대각선 배치', 'middle', 'd-txs'),
+
+  gangnyeong: () => {
+    let s = R(10, 30, 300, 120, 'd-floor-gs') + T(160, 24, '둘레 툇간', 'middle', 'd-txs');
+    const cell = (x, y, c) => R(x, y, 28, 30, c);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+      s += cell(24 + i * 28, 45 + j * 30, i === 1 && j === 1 ? 'd-ondol2' : 'd-ondol');
+      s += cell(212 + i * 28, 45 + j * 30, i === 1 && j === 1 ? 'd-ondol2' : 'd-ondol');
+    }
+    s += R(108, 45, 104, 90, 'd-maru') + [0, 1, 2, 3, 4, 5, 6, 7].map(i => L(108, 55 + i * 10, 212, 55 + i * 10, 'd-maruline')).join('') + T(160, 94, '대청');
+    s += T(66, 94, '왕', 'middle', 'd-txs') + T(254, 94, '방', 'middle', 'd-txs') + T(66, 172, '온돌방 · 우물 정 자 꼴(학설)', 'middle', 'd-txs') + T(254, 172, '온돌방', 'middle', 'd-txs');
+    s += R(90, 152, 140, 20, 'd-stoneslab') + T(160, 192, '앞 월대 · 정면 11칸 · 옆면 5칸(확인 전)', 'middle', 'd-txs');
+    return s;
+  }
+};
+
+const svgWrap = (body, label) => `<svg viewBox="0 0 320 200" role="img" aria-label="${label}">${body}</svg>`;
+
+{
+/* ───────── 바탕 ───────── */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s || '').toLowerCase().replace(/[\s·\-()「」.,]/g, '');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('jsg:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('jsg:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem('jsg:' + k); } catch (e) { } },
+  keys() { try { return Object.keys(localStorage).filter(k => k.startsWith('jsg:')); } catch (e) { return []; } }
+};
+const yearText = y => y == null ? '확인 전' : y < 0 ? `기원전 ${-y}` : `${y}`;
+const ALL = [...BUILDINGS.map(b => ({ ...b, kind: 'b' })), ...TECHS.map(t => ({ ...t, kind: 't' }))];
+const byId = Object.fromEntries(ALL.map(e => [e.id, e]));
+const AXES = { use: { name: '쓰임', tree: USE_AXIS, list: ALL.filter(e => e.kind === 'b'), k1: 'u1', k2: 'u2' }, tech: { name: '기술', tree: TECH_AXIS, list: ALL.filter(e => e.kind === 't'), k1: 't1', k2: 't2' } };
+const l1Of = e => e.kind === 'b' ? e.u1 : e.t1, l2Of = e => e.kind === 'b' ? e.u2 : e.t2;
+const remainOf = e => e.kind === 'b' ? e.remain[0] : '해당 없음';
+const restoreOf = e => e.kind === 'b' ? e.restore[0] : '해당 없음';
+
+/* ───────── 상태 ───────── */
+const DEF = { axis: 'use', l1: '목욕', l2: null, id: null, q: '', f: { remain: '', restore: '', region: '', era: '' }, sort: 'ko', view: 'four', panel: null };
+let S = JSON.parse(JSON.stringify(DEF));
+const saved = store.get('state', null);
+let resumed = false;
+if (saved && saved.id && byId[saved.id]) { S = { ...S, ...saved, panel: null, q: '' }; resumed = true; }
+const cfg = Object.assign({ size: 16, contrast: false, theme: '' }, store.get('cfg', {}));
+
+/* ───────── 거르기 ───────── */
+const passF = (e, skip) => {
+  const f = S.f;
+  if (skip !== 'remain' && f.remain && remainOf(e) !== f.remain) return false;
+  if (skip !== 'restore' && f.restore && restoreOf(e) !== f.restore) return false;
+  if (skip !== 'region' && f.region && e.region !== f.region) return false;
+  if (skip !== 'era' && f.era && eraOf(e.y) !== f.era) return false;
+  return true;
+};
+const hay = e => norm([e.ko, e.local, e.en, e.old, e.words, e.place, e.other, e.era, (e.principle || []).join(' '), e.rooms, e.heat, l1Of(e), l2Of(e)].join(' '));
+const HAY = Object.fromEntries(ALL.map(e => [e.id, hay(e)]));
+const passQ = e => !S.q || norm(S.q).split(/\s+/).every(w => HAY[e.id].includes(w)) || norm(S.q).length > 0 && HAY[e.id].includes(norm(S.q));
+const inAxis = ax => AXES[ax].list.filter(e => passQ(e) && passF(e));
+const sorters = {
+  ko: (a, b) => a.ko.localeCompare(b.ko, 'ko'),
+  year: (a, b) => (a.y ?? 1e9) - (b.y ?? 1e9),
+  region: (a, b) => REGIONS.indexOf(a.region) - REGIONS.indexOf(b.region) || a.ko.localeCompare(b.ko, 'ko')
+};
+const listNow = () => inAxis(S.axis).filter(e => (!S.l1 || l1Of(e) === S.l1) && (!S.l2 || l2Of(e) === S.l2)).sort(sorters[S.sort]);
+
+const fixState = () => {
+  const L = listNow();
+  if (!S.id || !byId[S.id] || !L.find(e => e.id === S.id)) {
+    if (L.length) S.id = L[0].id;
+  }
+};
+
+/* ───────── 길(처음 · 이전 · 주소 꼬리) ───────── */
+const snaps = {};
+const hashOf = () => S.panel ? 'p-' + S.panel : 'e-' + (S.id || 'none');
+const save = () => { store.set('state', { axis: S.axis, l1: S.l1, l2: S.l2, id: S.id, f: S.f, sort: S.sort, view: S.view }); };
+const go = (patch, push = true) => {
+  Object.assign(S, patch);
+  if (!patch.panel && !('panel' in patch)) S.panel = S.panel;
+  fixState();
+  const h = hashOf();
+  snaps[h] = JSON.parse(JSON.stringify(S));
+  if (push && location.hash.slice(1) !== h) { try { location.hash = h; } catch (e) { } }
+  render(); save();
+};
+const openEntry = id => { const e = byId[id]; if (!e) return; go({ axis: e.kind === 'b' ? 'use' : 'tech', l1: l1Of(e), l2: null, id, panel: null }); };
+window.addEventListener('hashchange', () => {
+  const h = location.hash.slice(1);
+  if (snaps[h]) { S = JSON.parse(JSON.stringify(snaps[h])); render(); save(); return; }
+  if (h.startsWith('e-') && byId[h.slice(2)]) { const e = byId[h.slice(2)]; Object.assign(S, { axis: e.kind === 'b' ? 'use' : 'tech', l1: l1Of(e), l2: null, id: e.id, panel: null }); render(); }
+  else if (h.startsWith('p-') && PANELS[h.slice(2)]) { S.panel = h.slice(2); render(); }
+  else if (!h) { S.panel = null; render(); }
+});
+
+/* ───────── 머리 줄 ───────── */
+const applyCfg = () => {
+  const r = document.documentElement;
+  r.style.fontSize = cfg.size + 'px';
+  r.dataset.contrast = cfg.contrast ? 'high' : '';
+  if (cfg.theme) r.dataset.theme = cfg.theme; else r.removeAttribute('data-theme');
+  $('#sz').textContent = { 14: '작게', 16: '보통', 18: '크게', 20: '아주 크게' }[cfg.size];
+  $('#hc').setAttribute('aria-pressed', cfg.contrast); $('#hc').classList.toggle('on', cfg.contrast);
+  $('#th').value = cfg.theme;
+  store.set('cfg', cfg);
+};
+
+/* ───────── 세로 칸 ───────── */
+const countBy = (arr, fn) => arr.reduce((m, e) => (m[fn(e)] = (m[fn(e)] || 0) + 1, m), {});
+const renderCols = () => {
+  const ax = AXES[S.axis], base = inAxis(S.axis), c1 = countBy(base, l1Of);
+  const other = S.axis === 'use' ? 'tech' : 'use', otherN = inAxis(other).length;
+  $('#axis').innerHTML = ['use', 'tech'].map(a => `<button class="chip ${S.axis === a ? 'on' : ''}" data-axis="${a}" aria-pressed="${S.axis === a}">${AXES[a].name} 축 <b>${inAxis(a).length}</b></button>`).join('');
+  $('#c1').innerHTML = `<h3>${ax.name} · 1층</h3><button class="row ${!S.l1 ? 'on' : ''}" data-l1=""><span>전체</span><b>${base.length}</b></button>` +
+    ax.tree.map(([n]) => `<button class="row ${S.l1 === n ? 'on' : ''} ${c1[n] ? '' : 'zero'}" data-l1="${esc(n)}"><span>${esc(n)}</span><b>${c1[n] || 0}</b></button>`).join('');
+  const sub = S.l1 ? (ax.tree.find(t => t[0] === S.l1) || [0, []])[1] : [...new Set(base.map(l2Of))];
+  const in1 = base.filter(e => !S.l1 || l1Of(e) === S.l1), c2 = countBy(in1, l2Of);
+  $('#c2').innerHTML = `<h3>${S.l1 ? esc(S.l1) + ' · 2층' : '2층'}</h3><button class="row ${!S.l2 ? 'on' : ''}" data-l2=""><span>전체</span><b>${in1.length}</b></button>` +
+    sub.map(n => `<button class="row ${S.l2 === n ? 'on' : ''} ${c2[n] ? '' : 'zero'}" data-l2="${esc(n)}"><span>${esc(n)}</span><b>${c2[n] || 0}</b></button>`).join('');
+  const L = listNow();
+  const hint = S.q && !L.length && otherN ? `<button class="chip" data-axis="${other}">${AXES[other].name} 축에 찾은 것 ${otherN}개 보기</button>` : '';
+  const panelHits = S.q ? Object.entries(PANELS).filter(([k, p]) => norm(p.t + ' ' + (p.k || '')).includes(norm(S.q))) : [];
+  $('#c3').innerHTML = `<div class="c3h"><h3>표제어</h3><span class="cnt">${L.length}개 중 ${L.length ? '1–' + L.length : '0'}</span>
+      <label class="mini">정렬 <select id="sort"><option value="ko">가나다</option><option value="year">시대 순</option><option value="region">땅 순</option></select></label></div>` +
+    (panelHits.length ? `<div class="hits">기능 ${panelHits.map(([k, p]) => `<button class="chip" data-panel="${k}">${esc(p.t)}</button>`).join('')}</div>` : '') +
+    (L.length ? L.map(e => `<button class="item ${S.id === e.id ? 'on' : ''}" data-id="${e.id}"><span class="nm">${esc(e.ko)}</span><span class="sub">${esc(l2Of(e))} · ${esc(e.region)} · ${esc(eraOf(e.y))}</span>${e.kind === 'b' ? `<span class="v3 v-${esc(remainOf(e))}">${esc(remainOf(e))}</span>` : ''}</button>`).join('')
+      : `<div class="empty"><b>찾은 것 0</b><p>다른 이름(그 땅 이름 · 영어 이름)으로 찾거나 거르기를 푸세요. 실린 갈래: 난방 · 목욕(쓰임 · 기술 두 축).</p>${hint}<button class="chip" id="clr">찾기 · 거르기 모두 풀기</button></div>`);
+  $('#sort').value = S.sort;
+  /* 위 거르기 드롭다운 — 값마다 수 */
+  const fdef = [['remain', '남아 있음', ['확인됨', '확인 전', '없음', '해당 없음'], remainOf], ['restore', '복원', ['원래대로', '고쳐 지음', '새로 지음', '그림 · 모형만', '해당 없음', '모름'], restoreOf], ['region', '큰 땅', REGIONS, e => e.region], ['era', '시대', ERAS.map(e => e[0]), e => eraOf(e.y)]];
+  $('#filters').innerHTML = fdef.map(([k, lab, vals, fn]) => {
+    const pool = AXES[S.axis].list.filter(e => passQ(e) && passF(e, k)), c = countBy(pool, fn);
+    return `<label class="flt ${S.f[k] ? 'set' : ''}">${lab}<select data-f="${k}"><option value="">모두 (${pool.length})</option>${vals.map(v => `<option value="${esc(v)}" ${S.f[k] === v ? 'selected' : ''} ${c[v] ? '' : 'class="z"'}>${esc(v)} (${c[v] || 0})</option>`).join('')}</select></label>`;
+  }).join('') + (Object.values(S.f).some(Boolean) ? '<button class="chip" id="fclr">거르기 풀기</button>' : '');
+  $('#path').innerHTML = [`<button data-crumb="axis">${ax.name}</button>`, S.l1 ? `<button data-crumb="l1">${esc(S.l1)}</button>` : '', S.l2 ? `<button data-crumb="l2">${esc(S.l2)}</button>` : '', S.id ? `<span>${esc(byId[S.id].ko)}</span>` : ''].filter(Boolean).join('<i>›</i>');
+};
+
+/* ───────── 한 장 ───────── */
+const srcLine = k => { const s = SRC[k]; return s ? `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a> · <span class="m">${esc(s.c)} · 받은 날 ${GOT}</span></li>` : ''; };
+const tagV = (v) => `<span class="v3 v-${esc(v)}">${esc(v)}</span>`;
+const field = (k, v) => v ? `<div class="f"><dt>${k}</dt><dd>${esc(v)}</dd></div>` : '';
+const fieldH = (k, v) => v ? `<div class="f"><dt>${k}</dt><dd>${v}</dd></div>` : '';
+const histHTML = h => `<ol class="hist">${h.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>`;
+const mythHTML = ids => ids.length ? `<table class="myth"><thead><tr><th>말</th><th>통설</th><th>판정</th></tr></thead><tbody>${ids.map(i => MYTHS.find(m => m.id === i)).filter(Boolean).map(m => `<tr><td>${esc(m.s)}</td><td>${esc(m.f)}</td><td>${verdict(m.v)}</td></tr>`).join('')}</tbody></table>` : '<p class="m">이 표제어에 걸린 흔한 오해 없음</p>';
+const verdict = v => `<span class="vd vd-${v === '틀림' ? 'x' : v === '반쯤 맞음' ? 'h' : 's'}">${esc(v)}</span>`;
+const figCap = '짓는 도면 아님 · 비례 대략 · 점선 = 짐작';
+const commons = e => `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(e.en.replace(/\(.*?\)/g, ''))}&title=Special:MediaSearch&type=image`;
+
+const imgSlot = e => {
+  const im = store.get('img:' + e.id, null);
+  return im ? `<figure class="fig"><img src="${im.d}" alt="${esc(e.ko)} 복원 그림"><figcaption>복원 그림 · ${im.ai ? 'AI로 만든 그림' : '올린 그림'} · <button class="lnk" data-rmimg="${e.id}">지우기</button></figcaption></figure>`
+    : `<figure class="fig none"><div class="ph"><b>복원 그림 없음</b><span>요청 글을 그림 앱에 붙여 만든 뒤 올리세요</span><button class="chip" data-copyprompt="${e.id}:복원">요청 글 복사</button><label class="chip">그림 올리기<input type="file" accept="image/*" data-up="${e.id}" hidden></label></div><figcaption>복원 그림 · 근거 · 짐작 가름은 그림 밑 한 줄로</figcaption></figure>`;
+};
+const photoSlot = e => `<figure class="fig none"><div class="ph"><b>사진 없음</b><span>공개 사진은 이용 조건과 함께 바깥에서 봅니다</span><a class="chip" href="${commons(e)}" target="_blank" rel="noopener">공개 사진 찾기 ↗</a></div><figcaption>사진 · 위키미디어 공용(이용 조건 사진마다 다름)</figcaption></figure>`;
+const svgFig = (fn, cap, e) => fn ? `<figure class="fig"><div class="svgbox">${svgWrap(fn(), e.ko + ' ' + cap)}</div><figcaption>${cap} · ${figCap}</figcaption></figure>` : `<figure class="fig none"><div class="ph"><b>${cap} 없음</b></div></figure>`;
+
+const renderCard = () => {
+  const e = byId[S.id];
+  if (!e) { $('#card').innerHTML = '<div class="empty"><b>고른 표제어 없음</b><p>왼쪽 칸이나 찾기 칸에서 고르세요.</p></div>'; return; }
+  const ax = e.kind === 'b' ? '쓰임' : '기술';
+  const head = `<div class="ch"><p class="crumb">${ax} › ${esc(l1Of(e))} › ${esc(l2Of(e))} › <b>${esc(e.ko)}</b></p>
+    <h2>${esc(e.ko)}</h2><p class="names"><span title="그 땅 이름">${esc(e.local)}</span> · <span title="영어 이름">${esc(e.en)}</span>${e.old && e.old !== '—' ? ` · <span title="옛 이름 · 다른 이름">${esc(e.old)}</span>` : ''}</p>
+    <div class="badges">${e.kind === 'b' ? `<span class="bd">남아 있음 ${tagV(e.remain[0])}</span><span class="bd">복원 <b>${esc(e.restore[0])}</b></span><span class="bd">${esc(e.form)}</span>` : `<span class="bd">무엇을 해결: <b>${esc(e.solves)}</b></span>`}
+    <span class="bd">설명 세기 <b>${esc(e.strength)}</b></span>${(e.tags || []).map(t => `<span class="bd tag">걸친 쓰임 · ${esc(t)}</span>`).join('')}</div>
+    ${e.kind === 'b' ? `<p class="note">${esc(e.remain[1])} / 복원: ${esc(e.restore[1])}</p>` : ''}</div>`;
+  let figs;
+  if (e.kind === 'b') {
+    const views = [['four', '넷 나란히'], ['photo', '사진'], ['recon', '복원 그림'], ['plan', '평면'], ['sec', '단면']];
+    const parts = { photo: photoSlot(e), recon: imgSlot(e), plan: svgFig(PLAN[e.plan], '평면', e), sec: svgFig(DRAW[e.sec], '단면', e) };
+    figs = `<div class="vchips" role="group" aria-label="그림 결">${views.map(([k, n]) => `<button class="chip ${S.view === k ? 'on' : ''}" data-view="${k}" aria-pressed="${S.view === k}">${n}</button>`).join('')}</div>
+      <div class="figs ${S.view === 'four' ? 'four' : 'one'}">${S.view === 'four' ? parts.photo + parts.recon + parts.plan + parts.sec : parts[S.view]}</div>`;
+  } else {
+    figs = `<div class="figs tech">${svgFig(DRAW[e.sec], '원리 단면', e)}<ol class="prin">${e.principle.map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>`;
+  }
+  const rest = e.kind === 'b' ? `<dl class="fields">
+      ${field('재료', e.material.join(' · '))}${field('짜임', e.structure.join(' · '))}${field('난방', e.heat)}${field('식힘', e.cool)}${field('물', e.water)}
+      ${field('땅', `${e.place} (${e.region})`)}${field('시대', `${e.era}`)}${field('기후 띠', e.climate)}${field('크기', e.size)}${field('방 차례', e.rooms)}
+      ${field('지금 쓰임', e.nowUse)}${field('지은 사람', e.builder)}${field('지은 값', e.cost === '확인 전' || e.cost === '모름' ? e.cost + ' · 「그때 값 → 지금 값」은 물가 대비 도감 열쇠로' : e.cost)}
+      ${field('다시 지어 본 기록', e.rebuild)}${fieldH('위험', esc(e.risk) + (e.risk && e.risk !== '—' ? ' · <span class="m">그때 할 일은 재난 대처 길잡이</span>' : ''))}
+      ${fieldH('쓴 기술', e.techs.length ? e.techs.map(t => `<button class="chip" data-id="${t}">${esc(byId[t].ko)}</button>`).join('') : '—')}</dl>`
+    : `<dl class="fields">${field('쓴 땅', `${e.place} (${e.region})`)}${field('시대', e.era)}${field('기후 띠', e.climate)}${field('같은 일 다른 땅', e.other)}
+      ${fieldH('쓴 건물', e.usedIn.length ? e.usedIn.map(b => `<button class="chip" data-id="${b}">${esc(byId[b].ko)}</button>`).join('') : '— (건물 표제어 아직 없음)')}
+      ${field('연료', e.fuel)}${fieldH('위험', esc(e.risk) + ' · <span class="m">그때 할 일은 재난 대처 길잡이</span>')}${field('식힘 짝', e.cool)}</dl>`;
+  const ev = (e.events || []).length ? `<ul class="ev">${e.events.map(([y, m, t]) => `<li><b>${yearText(y)}${m ? '년 ' + m + '월' : '년'}</b> ${esc(t)}</li>`).join('')}</ul>` : '<p class="m">해가 적힌 일 없음 · 시대 칸만</p>';
+  const memo = store.get('memo:' + e.id, '');
+  $('#card').innerHTML = head + figs + rest +
+    `<section><h4>고친 이력 <span class="m">옛 생각 → 새 근거 → 지금</span></h4>${histHTML(e.history)}</section>
+     <section><h4>흔한 오해</h4>${mythHTML(e.myths)}</section>
+     <section><h4>해 · 때</h4>${ev}</section>
+     <section><h4>고리 <span class="m">다른 도구 열쇠</span></h4><p class="links">${e.links.map(l => `<span class="lk">${esc(l)}</span>`).join('')}</p></section>
+     <section><h4>출처 줄</h4><ul class="src">${e.src.map(srcLine).join('')}</ul></section>
+     <section><h4>내 메모 <span class="m">이 기기에만 저장</span></h4><textarea id="memo" rows="3" placeholder="예: 답사 때 볼 것 · 배경 그림에 쓸 칸">${esc(memo)}</textarea></section>
+     <p class="m tagline">「짓는 도면 아님」 — 단면 · 평면 · 치수로 짓지 않습니다. 지금 건축 법 · 구조 계산은 전문가 · 관청 원문을 보세요.</p>`;
+};
+
+/* ───────── 판(패널) ───────── */
+const tbl = (head, rows, cls = '') => `<div class="scroll"><table class="${cls}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const eBtn = id => id && byId[id] ? `<button class="chip" data-id="${id}">${esc(byId[id].ko)}</button>` : '';
+
+const covReport = () => {
+  const out = {};
+  for (const [a, ax] of Object.entries(AXES)) {
+    const miss = ax.list.filter(e => { const t = ax.tree.find(x => x[0] === l1Of(e)); return !t || !t[1].includes(l2Of(e)); });
+    const c2 = countBy(ax.list, e => l1Of(e) + '/' + l2Of(e)), c1 = countBy(ax.list, l1Of);
+    out[a] = { n: ax.list.length, miss: miss.map(e => e.ko), unk: ax.list.filter(e => l1Of(e) === '확인 전').length, over20: Object.values(c2).filter(v => v > 20).length + Object.values(c1).filter(v => v > 20 && !ax.tree.find(t => t[0])).length };
+  }
+  const side = { 재료: 'material', 짜임: 'structure', 난방: 'heat', 식힘: 'cool', 물: 'water', 크기: 'size', '지은 값': 'cost', '지금 쓰임': 'nowUse' };
+  out.sideMissing = Object.fromEntries(Object.entries(side).map(([k, f]) => [k, AXES.use.list.filter(e => { const v = e[f]; return !v || v === '모름' || v === '확인 전' || v === '—' || (Array.isArray(v) && !v.length); }).length]));
+  const names = ALL.map(e => norm(e.ko + e.local + e.en + e.old + e.words + e.other));
+  out.ref = Object.fromEntries(Object.entries(REF_NAMES).map(([k, arr]) => { const miss = arr.filter(n => { const key = norm(n.replace(/\(.*?\)/g, '')); return !names.some(h => h.includes(key)); }); return [k, { total: arr.length, miss }]; }));
+  out.boundary = [['쓰임이 학설로 갈림', 'greatbath'], ['쓰임이 학설로 갈림', 'temazcal'], ['건물인가 살림 기구인가', 'kotatsu'], ['한 건물인가 여럿인가', 'caracalla'], ['지은 것인가 고쳐 지은 것인가', 'gangnyeong'], ['목욕 + 다스림 겹침', 'onyang']];
+  out.remain = countBy(AXES.use.list, remainOf); out.restore = countBy(AXES.use.list, restoreOf);
+  return out;
+};
+window.__cov = covReport;
+
+const crossTab = (list, tree, f1, f2) => {
+  const cols = [...ERAS.map(e => e[0]), '확인 전'];
+  const colTot = Object.fromEntries(cols.map(c => [c, 0]));
+  const rows = [];
+  for (const [l1, subs] of tree) {
+    const in1 = list.filter(e => f1(e) === l1);
+    const r = cols.map(c => in1.filter(e => eraOf(e.y) === c).length);
+    rows.push(`<tr class="${in1.length ? 'l1' : 'l1 zero'}"><th>${esc(l1)}</th>${r.map(v => `<td>${v || ''}</td>`).join('')}<td><b>${in1.length}</b></td></tr>`);
+    for (const l2 of subs) {
+      const in2 = in1.filter(e => f2(e) === l2); if (!in2.length) continue;
+      rows.push(`<tr class="l2"><th>└ ${esc(l2)}</th>${cols.map(c => `<td>${in2.filter(e => eraOf(e.y) === c).length || ''}</td>`).join('')}<td>${in2.length}</td></tr>`);
+    }
+    cols.forEach((c, i) => colTot[c] += r[i]);
+  }
+  rows.push(`<tr class="tot"><th>열 소계 · 합계</th>${cols.map(c => `<td>${colTot[c]}</td>`).join('')}<td><b>${list.length}</b></td></tr>`);
+  return tbl(['', ...cols, '행 소계'], rows, 'xt');
+};
+
+/* 해 · 달 고르기 */
+const EVENTS = ALL.flatMap(e => (e.events || []).map(([y, m, t]) => ({ y, m, t, id: e.id }))).sort((a, b) => a.y - b.y || (a.m || 0) - (b.m || 0));
+const YEARS = [...new Set(EVENTS.map(v => v.y))];
+const TODAY = new Date();
+let cal = store.get('cal', { y: 1433, m: 0 });
+const parseYear = s => { s = String(s).trim(); const bc = /기원전|bc|b\.c|^-/i.test(s); const n = parseInt(s.replace(/[^0-9]/g, ''), 10); return isNaN(n) ? null : bc ? -n : n; };
+
+const PROMPT_EN = {
+  hammam: 'a traditional Ottoman-style hammam bathhouse: a domed warm marble hall with small star-shaped skylights in the dome, a raised octagonal heated marble platform in the centre, side washing niches with basins, soft steam in the air',
+  greatbath: 'the Great Bath of the Indus city of Mohenjo-daro around 2500 BCE: a sunken rectangular pool of fine fired brick with stairs down at both ends, a colonnaded brick courtyard around it, flat-roofed brick rooms behind',
+  banya: 'a traditional wooden Russian log bathhouse (banya) beside a river in winter: small log cabin with a pitched roof, smoke from a short chimney, birch trees and snow, a wooden changing porch',
+  temazcal: 'a Mesoamerican stone sweat-bath (temazcal): a low domed structure of stone and adobe with a small low doorway, a fire chamber built against its side, tropical plants around',
+  onyang: 'a Joseon-dynasty royal hot-spring palace compound in Korea: wooden halls with curved tiled hip-and-gable roofs inside a low stone wall, a small bath pavilion over a hot spring with rising steam, pine trees',
+  caracalla: 'the Baths of Caracalla in ancient Rome around 216 CE: vast brick-and-concrete halls with huge vaulted ceilings and domes, marble columns, a large open-air swimming pool, mosaic floors',
+  pubbath: 'a 1980s Korean neighbourhood public bathhouse building: a small two-storey concrete building with a tall boiler chimney and a hot-spring symbol sign shape without letters, on a quiet street',
+  jjimjil: 'the interior of a Korean jjimjilbang: a wide warm heated-floor rest hall, a dome-shaped yellow-clay kiln sauna with a small arched doorway, wooden pillows and mats',
+  hanok: 'a traditional Korean hanok house in winter: wooden frame, white plaster walls, curved tiled roof, an open wooden-floored central hall (daecheong) between two heated ondol rooms, a kitchen with a stoked firebox',
+  longhouse: 'a Viking-age Scandinavian longhouse around 900 CE: long timber hall with gently curved walls, a turf-covered roof, smoke rising from a roof opening, interior with a long central hearth and raised side benches',
+  izba: 'a traditional Russian wooden izba log house in winter: horizontal logs, carved window frames, a steep pitched roof, inside a large whitewashed masonry stove in the corner with a sleeping shelf on top',
+  gangnyeong: 'the king’s sleeping hall Gangnyeongjeon in Gyeongbokgung palace, Seoul: a long wooden hall on a raised stone platform, a tiled hip-and-gable roof without a ridge, a central open wooden hall flanked by heated ondol rooms',
+  ondol: 'a traditional Korean ondol floor heating system',
+  hypocaust: 'a Roman hypocaust underfloor heating system',
+  gloria: 'a Castilian gloria underfloor heating system',
+  pechka: 'a traditional Russian masonry stove (pechka)',
+  fireplace: 'a medieval European wall fireplace with a chimney',
+  hearth: 'a central open hearth in a prehistoric or Viking-age house',
+  kotatsu: 'a traditional Japanese kotatsu heated table',
+  steam: 'a steam bath stove with heated stones and a water ladle',
+  aqueduct: 'a Roman aqueduct supplying water to a public bath'
+};
+const STYLE = { 복원: 'Style: architectural reconstruction illustration, watercolour washes with fine ink lines, soft overcast daylight, plain off-white paper background.', 단면: 'Style: clean architectural cutaway cross-section drawing, fine black ink lines with flat muted colour fills, even flat lighting, plain white background.', 평면: 'Style: top-down architectural floor plan drawing, fine black ink lines with flat muted colour fills, even flat lighting, plain white background.' };
+const buildPrompt = (id, kind) => {
+  const e = byId[id], body = PROMPT_EN[id] || e.en;
+  const what = kind === '복원' ? `A reconstruction view of ${body}.` : kind === '단면' ? `A cutaway cross-section showing how ${body} works, with heat, smoke and water paths shown by simple arrows.` : `A floor plan of ${body}, showing the order of rooms.`;
+  return `${what} ${STYLE[kind]} The scene shows only the building and its setting, with no people. All areas are left without lettering, numbers or logos so that the tool can add its own labels later. Aspect ratio 4:3, landscape.`;
+};
+const FIXES = ['글자가 나옴 → Remove all lettering, numbers and signs from the image.', '사람이 나옴 → Remove all people and figures from the image.', '꼴이 다름 → Make the building shape match the description more closely.', '너무 복잡함 → Simplify the drawing and reduce small details.', '색이 진함 → Make the colours lighter and more muted.', '비율이 틀림 → Recompose the image in a 4:3 landscape frame.'].map(s => s + ' Keep everything else exactly the same.');
+
+const PANELS = {
+  compare: { t: '난방 · 식힘 견줌 판', k: '난방 견줌 식힘 비교', r: () => `<p class="lede">데우는 자리 · 연료 · 열을 품는 시간 · 불 · 연기를 한 판에 견줍니다. 식힘 줄은 더운 땅의 꼴입니다.</p>` +
+      tbl(['방식', '데우는 자리', '연료', '열 품음', '불 · 연기', '쓴 땅', '기후 띠'], COMPARE.map(c => `<tr><th>${c.id ? `<button class="lnk" data-id="${c.id}">${esc(c.k)}</button>` : esc(c.k)}</th><td>${esc(c.at)}</td><td>${esc(c.fuel)}</td><td>${esc(c.keep)}</td><td>${esc(c.fire)}</td><td>${esc(c.where)}</td><td>${esc(c.band)}</td></tr>`), 'stack') +
+      `<p class="m">함께 나타남만 적음 — 「기후 때문에 이 꼴」 단정 없음(기후 · 재료 · 기술 · 돈 · 믿음이 함께).</p>` },
+  wash: { t: '씻는 법은 물에 따라', k: '목욕 물 사정 대입표', r: () => `<p class="lede">물 사정 × 씻는 꼴 · 건물. 칸마다 건물 수를 셉니다.</p>` +
+      tbl(['물 사정', '씻는 꼴', '건물', '수', '덧붙임'], WASH.map(w => `<tr><th>${esc(w.water)}</th><td>${esc(w.how)}</td><td>${w.ex.map(eBtn).join('')}</td><td>${w.ex.length}</td><td>${esc(w.note)}</td></tr>`), 'stack') },
+  myths: { t: '흔한 오해 표', k: '오해 틀림 반쯤 맞음 학설', r: () => {
+      const c = countBy(MYTHS, m => m.v);
+      return `<p class="lede">말 · 통설 · 판정 세 줄. 틀림 ${c['틀림'] || 0} · 반쯤 맞음 ${c['반쯤 맞음'] || 0} · 학설 갈림 ${c['학설 갈림'] || 0}.</p>` +
+        tbl(['말', '통설', '판정', '걸린 표제어', '출처'], MYTHS.map(m => { const hit = ALL.filter(e => (e.myths || []).includes(m.id)); return `<tr><td>${esc(m.s)}</td><td>${esc(m.f)}</td><td>${verdict(m.v)}</td><td>${hit.map(e => eBtn(e.id)).join('') || '—'}</td><td>${m.src && SRC[m.src] ? `<a href="${esc(SRC[m.src].u)}" target="_blank" rel="noopener">${esc(SRC[m.src].t)}</a>` : '원문 확인 전'}</td></tr>`; }), 'stack');
+    } },
+  timeline: { t: '땅 × 시대 판', k: '지도 시대 연표 목욕 지도 땅', r: () => {
+      const W = ERAS.length, xOf = y => { const i = ERAS.findIndex(e => y >= e[1] && y < e[2]); const [, a, b] = ERAS[i]; const lo = Math.max(a, -12000), hi = Math.min(b, 2030); return (i + Math.min(1, Math.max(0, (y - lo) / (hi - lo)))) / W * 100; };
+      const wide = innerWidth > 760, per = wide ? 1.15 : 3.4;
+      const rows = REGIONS.map(r => {
+        const es = ALL.filter(e => e.region === r && e.y != null).sort((a, b) => a.y - b.y), ends = [];
+        const lanes = es.map(e => { const x = xOf(e.y), w = e.ko.length * per + 3; let l = ends.findIndex(v => v <= x); if (l < 0) { l = ends.length; ends.push(0); } ends[l] = x + w; return [e, x, l]; });
+        return `<div class="tl-row"><span class="tl-k">${esc(r)} <b>${es.length}</b></span><div class="tl-track" style="min-height:${Math.max(1, ends.length) * 26 + 22}px">${ERAS.map(() => '<i></i>').join('')}${lanes.map(([e, x, l]) => `<button class="tl-dot ${e.kind}" style="left:${x.toFixed(1)}%;top:${20 + l * 26}px" data-id="${e.id}" title="${esc(e.ko)} · ${yearText(e.y)}">${esc(e.ko)}</button>`).join('')}</div></div>`;
+      }).join('');
+      return `<p class="lede">큰 땅마다 건물(●) · 기술(◆)이 처음 나타난 때. 시대 칸은 너비가 같고 칸 안에서만 해 비례입니다.</p><div class="tl"><div class="tl-row head"><span class="tl-k"></span><div class="tl-track">${ERAS.map(e => `<i>${e[0]}</i>`).join('')}</div></div>${rows}</div><p class="m">지도 겹(태초부터 지도 열쇠: 자리 · 시대 코드)은 단계 손잡이 「꺼짐」 — 이 판은 땅 × 시대로 대신 보입니다.</p>`;
+    } },
+  year: { t: '해로 찾기(해 · 달 고르기)', k: '달력 해 달 연도 년도 날짜', r: () => {
+      const y = cal.y, m = cal.m;
+      const hit = EVENTS.filter(v => v.y === y && (!m || v.m === m));
+      const near = EVENTS.filter(v => Math.abs(v.y - y) <= 100 && v.y !== y);
+      const prev = [...YEARS].reverse().find(v => v < y), next = YEARS.find(v => v > y);
+      return `<div class="cal"><div class="calh"><button class="ib" data-cal="y-1" aria-label="지난해" title="지난해">«</button><button class="ib" data-cal="m-1" aria-label="지난달" title="지난달">‹</button>
+        <select id="calY" aria-label="해">${[...new Set([...YEARS, y, TODAY.getFullYear()])].sort((a, b) => a - b).map(v => `<option value="${v}" ${v === y ? 'selected' : ''}>${yearText(v)}년</option>`).join('')}</select>
+        <select id="calM" aria-label="달"><option value="0">모든 달</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${m === i + 1 ? 'selected' : ''}>${i + 1}월</option>`).join('')}</select>
+        <button class="ib" data-cal="m+1" aria-label="다음 달" title="다음 달">›</button><button class="ib" data-cal="y+1" aria-label="다음 해" title="다음 해">»</button><button class="chip" data-cal="today">오늘</button></div>
+        <div class="calh"><label class="mini">해 넣기 <input id="calT" inputmode="text" placeholder="예: 1433 · 기원전 2500" value=""></label><button class="chip" data-cal="go">가기</button>
+        ${prev != null ? `<button class="chip" data-cal="prev">◀ 앞 일 ${yearText(prev)}</button>` : ''}${next != null ? `<button class="chip" data-cal="next">다음 일 ${yearText(next)} ▶</button>` : ''}</div><p class="m" id="calMsg">아주 먼 때(선사)는 해 대신 시대 칸으로 셉니다. 일이 적힌 해 ${YEARS.length}개.</p></div>
+        <h4>${yearText(y)}년${m ? ' ' + m + '월' : ''} — ${hit.length}건</h4>${hit.length ? `<ul class="ev">${hit.map(v => `<li><b>${yearText(v.y)}${v.m ? '. ' + v.m + '월' : ''}</b> ${esc(v.t)} ${eBtn(v.id)}</li>`).join('')}</ul>` : '<p class="m">이 해에 적힌 일 없음</p>'}
+        <h4>앞뒤 100년</h4>${near.length ? `<ul class="ev">${near.map(v => `<li><b>${yearText(v.y)}</b> ${esc(v.t)} ${eBtn(v.id)}</li>`).join('')}</ul>` : '<p class="m">없음</p>'}`;
+    } },
+  tables: { t: '표 · 소계 · 합계', k: '교차표 가로 세로 통계 소계 합계', r: () => {
+      const b = AXES.use.list, t = AXES.tech.list;
+      const tagCells = b.reduce((n, e) => n + 1 + (e.tags || []).length, 0);
+      const rem = ['확인됨', '확인 전', '없음'], cols = [...ERAS.map(e => e[0]), '확인 전'];
+      const remRows = rem.map(r => `<tr><th>${r}</th>${cols.map(c => `<td>${b.filter(e => remainOf(e) === r && eraOf(e.y) === c).length || ''}</td>`).join('')}<td><b>${b.filter(e => remainOf(e) === r).length}</b></td></tr>`);
+      const mats = [...new Set(b.flatMap(e => e.material))];
+      const matCells = b.reduce((n, e) => n + e.material.length, 0);
+      return `<h4>쓰임(1 · 2층) × 시대 <span class="m">합계 = 건물 표제어 ${b.length}</span></h4>${crossTab(b, USE_AXIS, l1Of, l2Of)}
+        <p class="m">걸친 쓰임 꼬리표까지 세면 칸 합 ${tagCells} · 건 수 ${b.length}</p>
+        <h4>기술(1 · 2층) × 시대 <span class="m">합계 = 기술 표제어 ${t.length}</span></h4>${crossTab(t, TECH_AXIS, l1Of, l2Of)}
+        <h4>남아 있음 세 값 × 시대 <span class="m">사라진 몫 셈 — 남은 것만 보는 치우침 막기</span></h4>${tbl(['', ...cols, '행 소계'], remRows, 'xt')}
+        <h4>쓰임 × 재료 <span class="m">재료 여럿 — 칸 합 ${matCells} · 건 수 ${b.length}</span></h4>${tbl(['재료', '수', '건물'], mats.map(m => { const es = b.filter(e => e.material.includes(m)); return `<tr><th>${esc(m)}</th><td>${es.length}</td><td>${es.map(e => eBtn(e.id)).join('')}</td></tr>`; }), 'stack')}`;
+    } },
+  subst: { t: '이름 · 단위 대입표', k: '대입 이름 단위 자 척 칸 평 변환', r: () => `<p class="lede">같은 것을 땅 · 시대마다 다른 이름으로 부릅니다.</p>` +
+      tbl(['갈래', '이름들'], SUBST.map(s => `<tr><th>${esc(s.k)}</th><td>${s.v.map(v => `<span class="lk">${esc(v)}</span>`).join('')}</td></tr>`)) +
+      `<h4>길이 · 넓이 바꾸기</h4><div class="conv"><input id="cvN" type="number" inputmode="decimal" value="10" aria-label="값"><select id="cvU">${UNITS.map((u, i) => `<option value="${i}">${esc(u.u)}</option>`).join('')}<option value="p">평(넓이)</option></select><output id="cvO"></output></div>
+      ${tbl(['단위', '1단위 = m', '덧붙임'], UNITS.map(u => `<tr><th>${esc(u.u)}</th><td>${u.m}</td><td>${esc(u.note)}</td></tr>`).concat([`<tr><th>평</th><td>${PYEONG.toFixed(4)} m²</td><td>1평 = 400/121 m²</td></tr>`]))}` },
+  narrow: { t: '이 건물 갈래 좁히기', k: '좁히기 무슨 양식 이 건물 뭐야 지붕 재료', r: () => {
+      const sel = store.get('narrow', { roof: [], mat: [], region: [] });
+      const keys = [['roof', '지붕 꼴', e => (e.roof || '모름').split(' · ')[0]], ['mat', '바탕 재료', e => e.mat0 || '모름'], ['region', '큰 땅', e => e.region]];
+      const b = AXES.use.list, pass = (e, skip) => keys.every(([k, , fn]) => k === skip || !sel[k].length || sel[k].includes(fn(e)));
+      const res = b.filter(e => pass(e));
+      return `<p class="lede">본 건물의 지붕 · 재료 · 땅 칩을 고르면 후보가 바로 줄어듭니다. 칩을 안 고르면 모두 후보입니다.</p>` +
+        keys.map(([k, n, fn]) => { const c = countBy(b.filter(e => pass(e, k)), fn); const vals = [...new Set(b.map(fn))]; return `<div class="nrow"><span class="nk">${n}</span>${vals.map(v => `<button class="chip ${sel[k].includes(v) ? 'on' : ''} ${c[v] ? '' : 'zero'}" data-nar="${k}|${esc(v)}" aria-pressed="${sel[k].includes(v)}">${esc(v)} <b>${c[v] || 0}</b></button>`).join('')}</div>`; }).join('') +
+        `<h4>후보 ${res.length}</h4><div class="cands">${res.map(e => `<button class="item" data-id="${e.id}"><span class="nm">${esc(e.ko)}</span><span class="sub">${esc(e.u2)} · ${esc(e.place)}</span></button>`).join('')}</div><button class="chip" data-nar="clear">칩 모두 풀기</button>
+        <p class="m">사진 한 장으로 바로 맞히기(Claude 부르기)는 단계 손잡이 「꺼짐」.</p>`;
+    } },
+  prompts: { t: '그림 요청 글 묶음', k: '그림 프롬프트 이미지 요청 글 복원 단면 평면', r: () => `<p class="lede">건물마다 복원 그림 · 단면 · 평면, 기술마다 원리 단면 요청 글. 그림 앱에 붙여 만든 뒤 한 장의 「복원 그림」 칸에 올리세요.</p>
+      <ul class="notes"><li>앱의 가로세로 비율 칸에서 <b>4:3</b>을 고르세요.</li><li>같은 대화에서 이어 그리면 앞 그림을 닮습니다. 다른 꼴을 원하면 새 대화에서 그리세요.</li><li>Gemini 앱 그림에는 오른쪽 아래 ✦ 표시가 붙을 수 있습니다 · 요청 글로는 막을 수 없습니다. 숨은 표시(SynthID)는 늘 남습니다.</li><li>요청 글 본문은 영어 · 뜻 풀이는 아래 한국어 줄.</li></ul>
+      <button class="chip" data-copyall="1">모든 요청 글 한꺼번에 복사</button>
+      ${ALL.map(e => { const kinds = e.kind === 'b' ? ['복원', '단면', '평면'] : ['단면']; return `<details class="pr"><summary>${esc(e.ko)} <span class="m">${kinds.join(' · ')}</span></summary>${kinds.map(k => `<div class="prk"><b>${k}</b><pre>${esc(buildPrompt(e.id, k))}</pre><p class="m">뜻: ${esc(e.ko)} ${k === '복원' ? '복원 그림' : k} · 사람 없음 · 글자 없음 · 4:3 가로</p><button class="chip" data-copyprompt="${e.id}:${k}">복사</button></div>`).join('')}</details>`; }).join('')}
+      <h4>그림이 이렇게 나왔으면 <span class="m">같은 대화에 붙임</span></h4>${FIXES.map(f => `<div class="fix"><span>${esc(f)}</span><button class="chip" data-copytext="${esc(f.split(' → ')[1])}">복사</button></div>`).join('')}` },
+  checks: { t: '덮기 시험 · 단계 손잡이', k: '시험 덮기 단계 손잡이 설정 기능', r: () => {
+      const c = covReport();
+      const ok = v => v === 0 ? '<span class="ok">0 ✓</span>' : `<span class="bad">${v}</span>`;
+      return `<h4>두 첫 축 덮기</h4>${tbl(['축', '표제어', '축에 안 든 것', '확인 전', '20 넘는 칸'], ['use', 'tech'].map(a => `<tr><th>${AXES[a].name}</th><td>${c[a].n}</td><td>${ok(c[a].miss.length)}</td><td>${c[a].unk}</td><td>${ok(c[a].over20)}</td></tr>`))}
+        <h4>곁 축 「값 없음 · 모름 · 확인 전」 수(건물 ${c.use.n})</h4>${tbl(['곁 축', '수'], Object.entries(c.sideMissing).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`))}
+        <h4>잣대 목록 맞댐 — 없는 이름 수</h4>${tbl(['갈래', '잣대 이름', '없는 수', '없는 이름'], Object.entries(c.ref).map(([k, v]) => `<tr><th>${k}</th><td>${v.total}</td><td>${v.miss.length}</td><td>${v.miss.map(esc).join(' · ')}</td></tr>`), 'stack')}
+        <p class="m">잣대: 시범 갈래 이름 줄(세계유산 · 나라 문화유산 · 건축 용어집 맞댐은 공개 자료 받기 단계에서).</p>
+        <h4>경계 사례</h4><ul class="notes">${c.boundary.map(([k, id]) => `<li>${esc(k)} — ${eBtn(id)}</li>`).join('')}</ul>
+        <h4>남아 있음 · 복원 가름 셈</h4><p>남아 있음: ${Object.entries(c.remain).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}<br>복원: ${Object.entries(c.restore).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}</p>
+        <h4>단계 손잡이</h4>${tbl(['기능', '지금 단계', '덧붙임'], DIALS.map(([a, b, d]) => `<tr><th>${esc(a)}</th><td><span class="dial d-${b === '꺼짐' ? 0 : 1}">${esc(b)}</span></td><td>${esc(d)}</td></tr>`), 'stack')}`;
+    } },
+  sources: { t: '출처 모음', k: '출처 자료 근거 이용 조건', r: () => { const use = {}; ALL.forEach(e => e.src.forEach(s => (use[s] = use[s] || []).push(e.id))); MYTHS.forEach(m => m.src && (use[m.src] = use[m.src] || [])); return `<p class="lede">기록마다 출처 · 이용 조건 · 받은 날. 공개로 바꿀 때 이용 조건을 다시 셉니다.</p>` + tbl(['출처', '이용 조건', '쓴 표제어'], Object.keys(use).map(k => `<tr><td><a href="${esc(SRC[k].u)}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a></td><td>${esc(SRC[k].c)} · ${GOT}</td><td>${[...new Set(use[k])].map(eBtn).join('') || '흔한 오해 표'}</td></tr>`), 'stack'); } },
+  device: { t: '이 기기 · 새로 시작', k: '새로 시작 초기화 처음부터 지우기 비우기 메모', r: () => {
+      const n = store.keys().length, memos = store.keys().filter(k => k.startsWith('jsg:memo:')).length, imgs = store.keys().filter(k => k.startsWith('jsg:img:')).length;
+      return `<p class="lede">이 기기(브라우저)에만 남는 것: 메모 ${memos} · 올린 그림 ${imgs} · 보기 설정 · 마지막 본 자리. 다른 기기 · 다른 사람에게는 가지 않습니다.</p>
+        <div class="acts"><button class="btn" data-dev="fresh">새로 시작(처음 화면 · 거르기 풀기)</button><span class="m">메모 · 그림은 그대로 둠</span></div>
+        <div class="acts"><button class="btn" data-dev="memo">이 표제어 메모 비우기</button><span class="m">비운 뒤 되돌리기 가능</span></div>
+        <div class="acts"><button class="btn" data-dev="export">남은 것 모두 글로 복사(.json 글)</button><button class="btn warn" data-dev="wipe">이 기기에 남은 것 모두 지우기 (${n})</button></div>
+        <div id="devConfirm"></div>`;
+    } }
+};
+
+/* ───────── 그리기 ───────── */
+const render = () => {
+  renderCols(); renderCard();
+  const p = S.panel && PANELS[S.panel];
+  $('#sheet').hidden = !p;
+  if (p) { $('#sheetT').textContent = p.t; $('#sheetB').innerHTML = p.r(); if (S.panel === 'subst') conv(); }
+  document.querySelectorAll('#tools [data-panel]').forEach(b => b.classList.toggle('on', b.dataset.panel === S.panel));
+  $('#q').value !== S.q && ($('#q').value = S.q);
+};
+const conv = () => { const n = parseFloat($('#cvN').value) || 0, u = $('#cvU').value; $('#cvO').textContent = u === 'p' ? `= ${(n * PYEONG).toFixed(2)} m²` : `= ${(n * UNITS[+u].m).toFixed(2)} m · ${UNITS[+u].note}`; };
+
+/* 알림 띠 */
+let toastT;
+const toast = (msg, undo) => {
+  const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button class="chip" id="undo">되돌리기</button>' : ''}`; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, undo ? 15000 : 3500);
+  if (undo) $('#undo').onclick = () => { undo(); t.hidden = true; render(); };
+};
+const copy = async txt => { try { await navigator.clipboard.writeText(txt); toast('복사했습니다'); } catch (e) { const ta = $('#copyBox'); ta.hidden = false; ta.value = txt; ta.select(); toast('복사가 막혔습니다. 아래 칸 글을 길게 눌러 복사하세요'); } };
+
+/* 그림 올리기 · 자르기 틀 */
+let crop = null;
+const openCrop = (id, file) => {
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    crop = { id, img, z: 1, x: 50, y: 50 };
+    $('#cropDlg').hidden = false; $('#cropInfo').textContent = `그림 ${img.naturalWidth}×${img.naturalHeight} · 쓰는 크기 960×720${img.naturalWidth < 960 ? ' — 작음' : ''}`;
+    ['cz', 'cx', 'cy'].forEach(k => $('#' + k).value = k === 'cz' ? 1 : 50); drawCrop();
+  };
+  img.src = url;
+};
+const drawCrop = () => {
+  if (!crop) return;
+  const cv = $('#cropCv'), g = cv.getContext('2d'), { img } = crop;
+  const z = +$('#cz').value, fx = +$('#cx').value / 100, fy = +$('#cy').value / 100;
+  const base = Math.max(960 / img.naturalWidth, 720 / img.naturalHeight) * z;
+  const w = img.naturalWidth * base, h = img.naturalHeight * base;
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 960, 720);
+  g.drawImage(img, -(w - 960) * fx, -(h - 720) * fy, w, h);
+};
+
+/* ───────── 누름 ───────── */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button, [data-crumb]'); if (!b) return;
+  const d = b.dataset;
+  if (d.axis) go({ axis: d.axis, l1: null, l2: null, id: null });
+  else if ('l1' in d) go({ l1: d.l1 || null, l2: null, id: null });
+  else if ('l2' in d) go({ l2: d.l2 || null, id: null });
+  else if (d.id) openEntry(d.id);
+  else if (d.view) go({ view: d.view });
+  else if (d.panel) go({ panel: S.panel === d.panel ? null : d.panel });
+  else if (d.crumb) go(d.crumb === 'axis' ? { l1: null, l2: null } : d.crumb === 'l1' ? { l2: null } : {});
+  else if (d.copyprompt) { const [id, k] = d.copyprompt.split(':'); copy(buildPrompt(id, k)); }
+  else if (d.copyall) copy(ALL.flatMap(e => (e.kind === 'b' ? ['복원', '단면', '평면'] : ['단면']).map(k => `[${e.ko} · ${k}]\n${buildPrompt(e.id, k)}`)).join('\n\n'));
+  else if (d.copytext) copy(d.copytext);
+  else if (d.rmimg) { const old = store.get('img:' + d.rmimg); store.del('img:' + d.rmimg); render(); toast('그림을 지웠습니다', () => store.set('img:' + d.rmimg, old)); }
+  else if (d.nar) {
+    const sel = store.get('narrow', { roof: [], mat: [], region: [] });
+    if (d.nar === 'clear') { sel.roof = []; sel.mat = []; sel.region = []; }
+    else { const [k, v] = d.nar.split('|'); sel[k] = sel[k].includes(v) ? sel[k].filter(x => x !== v) : [...sel[k], v]; }
+    store.set('narrow', sel); render();
+  }
+  else if (d.cal) {
+    if (d.cal === 'y-1') cal.y--; else if (d.cal === 'y+1') cal.y++;
+    else if (d.cal === 'm-1') { if (!cal.m) cal.y--; else if (cal.m === 1) { cal.m = 12; cal.y--; } else cal.m--; }
+    else if (d.cal === 'm+1') { if (!cal.m) cal.y++; else if (cal.m === 12) { cal.m = 1; cal.y++; } else cal.m++; }
+    else if (d.cal === 'today') { cal.y = TODAY.getFullYear(); cal.m = TODAY.getMonth() + 1; }
+    else if (d.cal === 'prev') cal.y = [...YEARS].reverse().find(v => v < cal.y);
+    else if (d.cal === 'next') cal.y = YEARS.find(v => v > cal.y);
+    else if (d.cal === 'go') { const y = parseYear($('#calT').value); if (y == null) { $('#calMsg').textContent = '해를 못 읽었습니다. 예: 1433 · 기원전 2500 · -2500'; return; } cal.y = y; }
+    if (cal.y === 0) cal.y = d.cal.includes('-') ? -1 : 1;
+    store.set('cal', cal); render();
+  }
+  else if (d.dev) {
+    if (d.dev === 'fresh') { go({ ...JSON.parse(JSON.stringify(DEF)) }); toast('처음 화면으로 왔습니다'); }
+    else if (d.dev === 'memo') { const k = 'memo:' + S.id, old = store.get(k, ''); store.del(k); render(); toast('메모를 비웠습니다', () => store.set(k, old)); }
+    else if (d.dev === 'export') { const o = {}; store.keys().forEach(k => o[k] = localStorage.getItem(k)); copy(JSON.stringify(o, null, 1)); }
+    else if (d.dev === 'wipe') $('#devConfirm').innerHTML = `<div class="confirm"><p>이 기기의 메모 · 그림 · 설정을 모두 지웁니다. 먼저 「글로 복사」로 남겨 둘 수 있습니다.</p><button class="btn warn" data-dev="wipe2">모두 지우기</button><button class="btn" data-dev="cancel">그만두기</button></div>`;
+    else if (d.dev === 'cancel') $('#devConfirm').innerHTML = '';
+    else if (d.dev === 'wipe2') { const o = {}; store.keys().forEach(k => { o[k] = localStorage.getItem(k); try { localStorage.removeItem(k); } catch (e) { } }); render(); toast('모두 지웠습니다', () => Object.entries(o).forEach(([k, v]) => { try { localStorage.setItem(k, v); } catch (e) { } })); }
+  }
+  else if (b.id === 'home') { go({ ...JSON.parse(JSON.stringify(DEF)) }); }
+  else if (b.id === 'back') { if (history.length > 1) history.back(); }
+  else if (b.id === 'szm' || b.id === 'szp') { const sz = [14, 16, 18, 20], i = sz.indexOf(cfg.size) + (b.id === 'szp' ? 1 : -1); cfg.size = sz[Math.max(0, Math.min(3, i))]; applyCfg(); }
+  else if (b.id === 'hc') { cfg.contrast = !cfg.contrast; applyCfg(); }
+  else if (b.id === 'clr') go({ q: '', f: { remain: '', restore: '', region: '', era: '' } });
+  else if (b.id === 'fclr') go({ f: { remain: '', restore: '', region: '', era: '' } });
+  else if (b.id === 'sheetX') go({ panel: null });
+  else if (b.id === 'resumeHome') { $('#resume').hidden = true; go({ ...JSON.parse(JSON.stringify(DEF)) }); }
+  else if (b.id === 'resumeX') $('#resume').hidden = true;
+  else if (b.id === 'cropOk') {
+    const d2 = $('#cropCv').toDataURL('image/jpeg', 0.82), ai = $('#cropAi').checked;
+    if (!store.set('img:' + crop.id, { d: d2, ai })) toast('이 기기 저장 칸이 찼습니다. 다른 그림을 지우고 다시 올리세요');
+    $('#cropDlg').hidden = true; crop = null; render();
+  }
+  else if (b.id === 'cropX') { $('#cropDlg').hidden = true; crop = null; }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.id === 'q') { S.q = t.value; S.id = null; if (S.q) { S.l1 = null; S.l2 = null; const o = S.axis === 'use' ? 'tech' : 'use'; if (!inAxis(S.axis).length && inAxis(o).length) S.axis = o; } fixState(); renderCols(); renderCard(); }
+  else if (t.id === 'memo') store.set('memo:' + S.id, t.value);
+  else if (t.id === 'cvN') conv();
+  else if (['cz', 'cx', 'cy'].includes(t.id)) drawCrop();
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.dataset.f) go({ f: { ...S.f, [t.dataset.f]: t.value }, id: null });
+  else if (t.id === 'sort') go({ sort: t.value });
+  else if (t.id === 'th') { cfg.theme = t.value; applyCfg(); }
+  else if (t.id === 'calY') { cal.y = +t.value; store.set('cal', cal); render(); }
+  else if (t.id === 'calM') { cal.m = +t.value; store.set('cal', cal); render(); }
+  else if (t.id === 'cvU') conv();
+  else if (t.dataset.up && t.files[0]) openCrop(t.dataset.up, t.files[0]);
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && S.panel) go({ panel: null }); if (ev.key === 'Enter' && ev.target.id === 'q') { const L = listNow(); if (L[0]) openEntry(L[0].id); } });
+
+/* ───────── 시작 ───────── */
+applyCfg();
+const h0 = location.hash.slice(1);
+if (h0.startsWith('e-') && byId[h0.slice(2)]) { const e = byId[h0.slice(2)]; Object.assign(S, { axis: e.kind === 'b' ? 'use' : 'tech', l1: l1Of(e), l2: null, id: e.id }); resumed = false; }
+else if (h0.startsWith('p-') && PANELS[h0.slice(2)]) S.panel = h0.slice(2);
+fixState();
+snaps[hashOf()] = JSON.parse(JSON.stringify(S));
+$('#tools').innerHTML = Object.entries(PANELS).map(([k, p]) => `<button class="tool" data-panel="${k}">${esc(p.t)}</button>`).join('');
+if (resumed) { $('#resume').hidden = false; $('#resumeT').textContent = `지난번 본 「${byId[S.id].ko}」에서 이어서 엽니다`; }
+render();
+}
+
+</script>
+</body>
+</html>

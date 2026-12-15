@@ -65,7 +65,7 @@ option.z{color:#999}
 .row.zero{opacity:.45}
 .c3h{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:4px 6px}
 .cnt{font-size:.8rem;color:var(--muted);margin-inline-end:auto}
-.mini{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.mini{white-space:nowrap;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:4px}
 .mini select,.mini input{min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
 .item{display:grid;grid-template-columns:1fr auto;gap:0 6px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;padding:8px;min-height:48px}
 .item .nm{font-weight:700}.item .sub{grid-column:1;font-size:.8rem;color:var(--muted)}.item .v3{grid-row:1/3;grid-column:2;align-self:center}
@@ -125,7 +125,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;b
 .sheetIn{background:var(--bg);border-radius:14px;max-width:1100px;width:100%;padding:0 18px 24px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .sheetH{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);z-index:1}
 .sheetH h2{font:700 1.4rem/1.2 "Noto Serif KR",serif;margin-inline-end:auto}
-.btn{min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:0 14px}
+.btn{white-space:nowrap;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:0 14px}
 .btn.warn{border-color:var(--bad);color:var(--bad)}
 #sheetB h4{margin:18px 0 6px}
 .lede{font-size:1.02rem;margin:12px 0}
@@ -133,14 +133,13 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;b
 .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
 .dial{font-size:.8rem;border-radius:4px;padding:1px 6px;font-weight:700}.d-0{background:var(--panel);color:var(--muted)}.d-1{background:var(--fire-soft);color:var(--fire)}
 .tl{display:grid;gap:6px;margin-top:8px}
-.tl-row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px;align-items:center}
+.tl-row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center}
 .tl-k{font-size:.85rem}
 .tl-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);min-height:64px;background:var(--panel);border-radius:8px}
 .tl-track i{border-inline-start:1px solid var(--line);font-style:normal;font-size:.78rem;color:var(--muted);padding:2px 4px}
 .tl-row.head .tl-track{min-height:0;background:none}
 .tl-dot{position:absolute;top:22px;transform:translateX(-4px);border:0;background:none;font-size:.72rem;padding:0;white-space:nowrap;min-height:28px;text-align:start}
 .tl-dot::before{content:"●";color:var(--fire);margin-inline-end:2px}.tl-dot.t::before{content:"◆";color:var(--water)}
-.tl-dot:nth-of-type(even){top:40px}
 .cal{background:var(--panel);border-radius:10px;padding:10px;margin-top:12px}
 .calh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
 .calh .ib{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;font-size:1.1rem}
@@ -319,6 +318,10 @@ const SRC = {
   chronicle: { t: '옛 연대기(12세기 초) 사도 안드레아 이야기 원문', u: 'https://azbyka.ru/otechnik/prochee/izbornik-sbornik-proizvedenij-literatury-drevnej-rusi/1_3', c: '옛 원전 · 이용 조건 확인 전' },
   ktItaly: { t: 'Korea Times 2008-02-17 이태리타월 기사', u: 'https://www.koreatimes.co.kr/business/companies/20080217/italy-towel-enjoys-decades-of-boom', c: '언론 기사 · 인용만' },
   medBath: { t: 'Medievalists.net 「Did people in the Middle Ages take baths?」', u: 'https://www.medievalists.net/2013/04/did-people-in-the-middle-ages-take-baths/', c: '이용 조건 확인 전' },
+  wkSento: { t: 'Wikipedia "Sentō"', u: 'https://en.wikipedia.org/wiki/Sent%C5%8D', c: WIKI },
+  wkMikveh: { t: 'Wikipedia "Mikveh"', u: 'https://en.wikipedia.org/wiki/Mikveh', c: WIKI },
+  wkStepwell: { t: 'Wikipedia "Stepwell"', u: 'https://en.wikipedia.org/wiki/Stepwell', c: WIKI },
+  unRani: { t: 'UNESCO 세계유산 「Rani-ki-Vav」', u: 'https://whc.unesco.org/en/list/922', c: 'UNESCO · CC BY-SA 3.0 IGO' },
   wkOndol: { t: '위키백과 「온돌」', u: 'https://ko.wikipedia.org/wiki/%EC%98%A8%EB%8F%8C', c: WIKI },
   wkHypo: { t: 'Wikipedia "Hypocaust"', u: 'https://en.wikipedia.org/wiki/Hypocaust', c: WIKI },
   vitru: { t: 'Vitruvius, De architectura 5권 10장(욕장)', u: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/5*.html', c: '옛 원전 · 번역문 이용 조건 확인 전' },
@@ -552,7 +555,7 @@ const BUILDINGS = [
     rooms: '큰 수영 못 → 찬물 방 → 미지근한 방 → 뜨거운 방(둥근 돔) · 양옆 운동장 · 도서관',
     history: [['옛 생각', '욕장은 씻는 곳'], ['새 근거', '운동 · 책 읽기 · 만남이 한데 있음'], ['지금', '도시 모임 시설로 봄']],
     myths: ['medievalbath'], techs: ['hypocaust', 'aqueduct'], links: ['물가 대비 도감(그때 값)', '크기도감(넓이 자)'], src: ['wkCara'],
-    words: '로마 목욕탕 욕장 카라칼라 테르마이 baths of caracalla thermae', events: [[212, null, '짓기 시작'], [216, null, '열음'], [235, null, '바깥 구역 마침(대략)']]
+    words: '로마 목욕탕 욕장 로마욕장 카라칼라 테르마이 baths of caracalla thermae', events: [[212, null, '짓기 시작'], [216, null, '열음'], [235, null, '바깥 구역 마침(대략)']]
   },
   {
     id: 'pubbath', ko: '대중목욕탕', local: '목욕탕 · 공중목욕탕', en: 'Korean public bathhouse (mogyoktang)', old: '공중욕장',
@@ -637,6 +640,42 @@ const BUILDINGS = [
     history: [['옛 생각', '지금 건물이 옛 그대로'], ['새 근거', '헐려 다른 궁 전각을 짓는 데 옮겨 씀'], ['지금', '지금 건물은 다시 지은 것 — 복원 가름 「새로 지음」']],
     myths: [], techs: ['ondol'], links: ['궁정 예법 사전(전각 쓰임 · 동선)', '고을 지도(서울 종로)'], src: ['encyGang', 'wkGang', 'royal'],
     words: '경복궁 강녕전 왕 침전 궁궐 온돌 gyeongbokgung', events: [[1395, null, '강녕전 처음 지음'], [1553, null, '강녕전 불탐'], [1554, null, '강녕전 다시 지음'], [1592, null, '강녕전 불탐(임진 전쟁)'], [1867, null, '강녕전 다시 지음(대략)'], [1920, null, '강녕전 헐어 창덕궁 내전에 씀'], [1994, 12, '강녕전 다시 지음 마침']]
+  },
+  {
+    id: 'sento', ko: '센토', local: '銭湯 (せんとう)', en: 'Sentō (Japanese public bath)', old: '유야(湯屋)',
+    u1: '목욕', u2: '공중 목욕탕', tags: [], form: '갈래 꼴', region: '동아시아', place: '일본 도시', y: 1600,
+    era: '에도 시대 도시에 넓게 퍼짐(때 · 첫 곳은 확인 전) · 지금은 줄어듦', climate: '습한 바닷가 기후', strength: '모름',
+    remain: ['확인됨', '지금 쓰는 곳 있음'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['나무', '타일'], structure: ['짜기', '틀 + 채움'], heat: '물 데움(솥 → 보일러)', cool: '—', water: '우물 → 상수도',
+    size: '확인 전', nowUse: '그대로 씀', builder: '가게 주인', cost: '확인 전',
+    rebuild: '없음', risk: '데임 · 미끄러짐', roof: '박공', mat0: '나무',
+    plan: null, sec: null, rooms: '확인 전',
+    history: [['옛 생각', '확인 전'], ['새 근거', '확인 전'], ['지금', '확인 전 표제어 — 이름 · 갈래 · 출처만']],
+    myths: [], techs: [], links: ['대중목욕탕과 견줌'], src: ['wkSento'], words: '일본 목욕탕 센토 대중탕 sento', events: []
+  },
+  {
+    id: 'mikveh', ko: '미크베', local: 'מקווה', en: 'Mikveh (Jewish ritual bath)', old: '—',
+    u1: '목욕', u2: '의례 목욕 시설', tags: ['종교(의례)'], form: '갈래 꼴', region: '서아시아 · 북아프리카', place: '유대 공동체가 있는 곳', y: -100,
+    era: '옛 유적은 기원전 1세기 무렵부터 많음(대략 · 확인 전) · 지금도 씀', climate: '—', strength: '모름',
+    remain: ['확인됨', '옛 유적 · 지금 쓰는 곳 모두 있음'], restore: ['해당 없음', '갈래 꼴'],
+    material: ['돌'], structure: ['쌓기'], heat: '없음', cool: '—', water: '빗물 · 샘물',
+    size: '확인 전', nowUse: '그대로 씀 · 유적', builder: '공동체', cost: '확인 전',
+    rebuild: '없음', risk: '—', roof: '모름', mat0: '돌',
+    plan: null, sec: null, rooms: '계단으로 내려가는 못(확인 전)',
+    history: [['옛 생각', '확인 전'], ['새 근거', '확인 전'], ['지금', '확인 전 표제어 — 이름 · 갈래 · 출처만']],
+    myths: [], techs: [], links: ['종교 건물 갈래'], src: ['wkMikveh'], words: '유대 의례 목욕 의례목욕시설 미크베 mikveh', events: []
+  },
+  {
+    id: 'stepwell', ko: '계단 우물', local: 'बावड़ी (바오리) · vav', en: 'Stepwell', old: '—',
+    u1: '물', u2: '우물', tags: ['목욕(씻는 자리)', '종교'], form: '갈래 꼴', region: '남아시아', place: '인도 서부(구자라트 · 라자스탄)', y: 1050,
+    era: '라니 키 바브(파탄)는 11세기 · 2014년 세계유산(확인 전)', climate: '건조 · 계절풍(마른 철이 김)', strength: '모름',
+    remain: ['확인됨', '여럿 남음'], restore: ['고쳐 지음', '곳마다 다름'],
+    material: ['돌'], structure: ['쌓기'], heat: '없음', cool: '땅속(시원함)', water: '우물 · 물 저장',
+    size: '확인 전', nowUse: '관광 · 유적', builder: '나라 · 기부', cost: '확인 전',
+    rebuild: '없음', risk: '떨어짐', roof: '모름', mat0: '돌',
+    plan: null, sec: null, rooms: '여러 층 계단으로 물가까지 내려감',
+    history: [['옛 생각', '확인 전'], ['새 근거', '확인 전'], ['지금', '확인 전 표제어 — 이름 · 갈래 · 출처만']],
+    myths: [], techs: [], links: ['물 갈래(우물 · 물 저장)'], src: ['wkStepwell', 'unRani'], words: '계단 우물 바오리 바브 stepwell', events: [[2014, null, '라니 키 바브 세계유산(확인 전)']]
   }
 ];
 
@@ -1196,7 +1235,12 @@ const PANELS = {
     } },
   timeline: { t: '땅 × 시대 판', k: '지도 시대 연표 목욕 지도 땅', r: () => {
       const W = ERAS.length, xOf = y => { const i = ERAS.findIndex(e => y >= e[1] && y < e[2]); const [, a, b] = ERAS[i]; const lo = Math.max(a, -12000), hi = Math.min(b, 2030); return (i + Math.min(1, Math.max(0, (y - lo) / (hi - lo)))) / W * 100; };
-      const rows = REGIONS.map(r => { const es = ALL.filter(e => e.region === r && e.y != null); return `<div class="tl-row"><span class="tl-k">${esc(r)} <b>${es.length}</b></span><div class="tl-track">${ERAS.map(() => '<i></i>').join('')}${es.map(e => `<button class="tl-dot ${e.kind}" style="left:${xOf(e.y).toFixed(1)}%" data-id="${e.id}" title="${esc(e.ko)} · ${yearText(e.y)}">${esc(e.ko)}</button>`).join('')}</div></div>`; }).join('');
+      const wide = innerWidth > 760, per = wide ? 1.15 : 3.4;
+      const rows = REGIONS.map(r => {
+        const es = ALL.filter(e => e.region === r && e.y != null).sort((a, b) => a.y - b.y), ends = [];
+        const lanes = es.map(e => { const x = xOf(e.y), w = e.ko.length * per + 3; let l = ends.findIndex(v => v <= x); if (l < 0) { l = ends.length; ends.push(0); } ends[l] = x + w; return [e, x, l]; });
+        return `<div class="tl-row"><span class="tl-k">${esc(r)} <b>${es.length}</b></span><div class="tl-track" style="min-height:${Math.max(1, ends.length) * 26 + 22}px">${ERAS.map(() => '<i></i>').join('')}${lanes.map(([e, x, l]) => `<button class="tl-dot ${e.kind}" style="left:${x.toFixed(1)}%;top:${20 + l * 26}px" data-id="${e.id}" title="${esc(e.ko)} · ${yearText(e.y)}">${esc(e.ko)}</button>`).join('')}</div></div>`;
+      }).join('');
       return `<p class="lede">큰 땅마다 건물(●) · 기술(◆)이 처음 나타난 때. 시대 칸은 너비가 같고 칸 안에서만 해 비례입니다.</p><div class="tl"><div class="tl-row head"><span class="tl-k"></span><div class="tl-track">${ERAS.map(e => `<i>${e[0]}</i>`).join('')}</div></div>${rows}</div><p class="m">지도 겹(태초부터 지도 열쇠: 자리 · 시대 코드)은 단계 손잡이 「꺼짐」 — 이 판은 땅 × 시대로 대신 보입니다.</p>`;
     } },
   year: { t: '해로 찾기(해 · 달 고르기)', k: '달력 해 달 연도 년도 날짜', r: () => {
@@ -1366,7 +1410,7 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('input', ev => {
   const t = ev.target;
-  if (t.id === 'q') { S.q = t.value; S.id = null; fixState(); renderCols(); renderCard(); }
+  if (t.id === 'q') { S.q = t.value; S.id = null; if (S.q) { S.l1 = null; S.l2 = null; const o = S.axis === 'use' ? 'tech' : 'use'; if (!inAxis(S.axis).length && inAxis(o).length) S.axis = o; } fixState(); renderCols(); renderCard(); }
   else if (t.id === 'memo') store.set('memo:' + S.id, t.value);
   else if (t.id === 'cvN') conv();
   else if (['cz', 'cx', 'cy'].includes(t.id)) drawCrop();

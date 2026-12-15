@@ -264,7 +264,12 @@ const PANELS = {
     } },
   timeline: { t: '땅 × 시대 판', k: '지도 시대 연표 목욕 지도 땅', r: () => {
       const W = ERAS.length, xOf = y => { const i = ERAS.findIndex(e => y >= e[1] && y < e[2]); const [, a, b] = ERAS[i]; const lo = Math.max(a, -12000), hi = Math.min(b, 2030); return (i + Math.min(1, Math.max(0, (y - lo) / (hi - lo)))) / W * 100; };
-      const rows = REGIONS.map(r => { const es = ALL.filter(e => e.region === r && e.y != null); return `<div class="tl-row"><span class="tl-k">${esc(r)} <b>${es.length}</b></span><div class="tl-track">${ERAS.map(() => '<i></i>').join('')}${es.map(e => `<button class="tl-dot ${e.kind}" style="left:${xOf(e.y).toFixed(1)}%" data-id="${e.id}" title="${esc(e.ko)} · ${yearText(e.y)}">${esc(e.ko)}</button>`).join('')}</div></div>`; }).join('');
+      const wide = innerWidth > 760, per = wide ? 1.15 : 3.4;
+      const rows = REGIONS.map(r => {
+        const es = ALL.filter(e => e.region === r && e.y != null).sort((a, b) => a.y - b.y), ends = [];
+        const lanes = es.map(e => { const x = xOf(e.y), w = e.ko.length * per + 3; let l = ends.findIndex(v => v <= x); if (l < 0) { l = ends.length; ends.push(0); } ends[l] = x + w; return [e, x, l]; });
+        return `<div class="tl-row"><span class="tl-k">${esc(r)} <b>${es.length}</b></span><div class="tl-track" style="min-height:${Math.max(1, ends.length) * 26 + 22}px">${ERAS.map(() => '<i></i>').join('')}${lanes.map(([e, x, l]) => `<button class="tl-dot ${e.kind}" style="left:${x.toFixed(1)}%;top:${20 + l * 26}px" data-id="${e.id}" title="${esc(e.ko)} · ${yearText(e.y)}">${esc(e.ko)}</button>`).join('')}</div></div>`;
+      }).join('');
       return `<p class="lede">큰 땅마다 건물(●) · 기술(◆)이 처음 나타난 때. 시대 칸은 너비가 같고 칸 안에서만 해 비례입니다.</p><div class="tl"><div class="tl-row head"><span class="tl-k"></span><div class="tl-track">${ERAS.map(e => `<i>${e[0]}</i>`).join('')}</div></div>${rows}</div><p class="m">지도 겹(태초부터 지도 열쇠: 자리 · 시대 코드)은 단계 손잡이 「꺼짐」 — 이 판은 땅 × 시대로 대신 보입니다.</p>`;
     } },
   year: { t: '해로 찾기(해 · 달 고르기)', k: '달력 해 달 연도 년도 날짜', r: () => {
@@ -434,7 +439,7 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('input', ev => {
   const t = ev.target;
-  if (t.id === 'q') { S.q = t.value; S.id = null; fixState(); renderCols(); renderCard(); }
+  if (t.id === 'q') { S.q = t.value; S.id = null; if (S.q) { S.l1 = null; S.l2 = null; const o = S.axis === 'use' ? 'tech' : 'use'; if (!inAxis(S.axis).length && inAxis(o).length) S.axis = o; } fixState(); renderCols(); renderCard(); }
   else if (t.id === 'memo') store.set('memo:' + S.id, t.value);
   else if (t.id === 'cvN') conv();
   else if (['cz', 'cx', 'cy'].includes(t.id)) drawCrop();
