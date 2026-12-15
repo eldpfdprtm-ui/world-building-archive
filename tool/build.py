@@ -1,0 +1,10 @@
+"""tool/src 조각을 한 파일 tool/index.html 로 묶음."""
+from pathlib import Path
+
+src = Path(__file__).parent / 'src'
+html = (src / 'shell.html').read_text(encoding='utf-8')
+for mark, name in (('/*DATA*/', 'data.js'), ('/*SVG*/', 'svg.js'), ('/*APP*/', 'app.js')):
+    html = html.replace(mark, (src / name).read_text(encoding='utf-8'))
+out = Path(__file__).parent / 'index.html'
+out.write_text(html, encoding='utf-8')
+print(out, len(html.encode('utf-8')), 'bytes')
