@@ -105,7 +105,7 @@ const renderCols = () => {
       <label class="mini">정렬 <select id="sort"><option value="ko">가나다</option><option value="year">시대 순</option><option value="region">땅 순</option></select></label></div>` +
     (panelHits.length ? `<div class="hits">기능 ${panelHits.map(([k, p]) => `<button class="chip" data-panel="${k}">${esc(p.t)}</button>`).join('')}</div>` : '') +
     (L.length ? L.map(e => `<button class="item ${S.id === e.id ? 'on' : ''}" data-id="${e.id}"><span class="nm">${esc(e.ko)}</span><span class="sub">${esc(l2Of(e))} · ${esc(e.region)} · ${esc(eraOf(e.y))}</span>${e.kind === 'b' ? `<span class="v3 v-${esc(remainOf(e))}">${esc(remainOf(e))}</span>` : ''}</button>`).join('')
-      : `<div class="empty"><b>찾은 것 0</b><p>다른 이름(그 땅 이름 · 영어 이름)으로 찾거나 거르기를 푸세요. 실린 갈래: 난방 · 목욕 · 성곽 · 도성 · 종교 · 무덤(쓰임 · 기술 두 축).</p>${hint}<button class="chip" id="clr">찾기 · 거르기 모두 풀기</button></div>`);
+      : `<div class="empty"><b>찾은 것 0</b><p>다른 이름(그 땅 이름 · 영어 이름)으로 찾거나 거르기를 푸세요. 실린 갈래: 난방 · 목욕 · 성곽 · 도성 · 종교 · 무덤 · 사는 집(쓰임 · 기술 두 축).</p>${hint}<button class="chip" id="clr">찾기 · 거르기 모두 풀기</button></div>`);
   $('#sort').value = S.sort;
   /* 위 거르기 드롭다운 — 값마다 수 */
   const fdef = [['remain', '남아 있음', ['확인됨', '확인 전', '없음', '해당 없음'], remainOf], ['restore', '복원', ['원래대로', '고쳐 지음', '새로 지음', '그림 · 모형만', '해당 없음', '모름'], restoreOf], ['region', '큰 땅', REGIONS, e => e.region], ['era', '시대', ERAS.map(e => e[0]), e => eraOf(e.y)]];
@@ -159,7 +159,7 @@ const renderCard = () => {
       ${field('땅', `${e.place} (${e.region})`)}${field('시대', `${e.era}`)}${field('기후 띠', e.climate)}${field('크기', e.size)}${field('방 차례', e.rooms)}
       ${field('지금 쓰임', e.nowUse)}${field('지은 사람', e.builder)}${field('지은 값', e.cost === '확인 전' || e.cost === '모름' ? e.cost + ' · 「그때 값 → 지금 값」은 물가 대비 도감 열쇠로' : e.cost)}
       ${e.buried ? fieldH('묻힌 사람', `${esc(e.buried)} · <span class="m">주검 · 묻은 물건은 뜻 한 줄만 · 세부 싣지 않음</span>`) : ''}${e.u1 === '무덤' && typeof DIG_LINE !== 'undefined' ? fieldH('캐 가기 0 · 알릴 곳', esc(DIG_LINE)) : ''}
-      ${field('다시 지어 본 기록', e.rebuild)}${fieldH('위험', esc(e.risk) + (e.risk && e.risk !== '—' ? ' · <span class="m">그때 할 일은 재난 대처 길잡이</span>' : ''))}
+      ${Array.isArray(e.rebuild) ? fieldH('다시 지어 본 기록', `${tagV(e.rebuild[0])} ${esc(e.rebuild[1])}`) : field('다시 지어 본 기록', e.rebuild)}${fieldH('위험', esc(e.risk) + (e.risk && e.risk !== '—' ? ' · <span class="m">그때 할 일은 재난 대처 길잡이</span>' : ''))}
       ${fieldH('쓴 기술', e.techs.length ? e.techs.map(t => `<button class="chip" data-id="${t}">${esc(byId[t].ko)}</button>`).join('') : '—')}</dl>`
     : `<dl class="fields">${field('쓴 땅', `${e.place} (${e.region})`)}${field('시대', e.era)}${field('기후 띠', e.climate)}${field('같은 일 다른 땅', e.other)}
       ${fieldH('쓴 건물', e.usedIn.length ? e.usedIn.map(b => `<button class="chip" data-id="${b}">${esc(byId[b].ko)}</button>`).join('') : '— (건물 표제어 아직 없음)')}
@@ -197,7 +197,9 @@ const covReport = () => {
   out.pairs = AXES.tech.list.filter(e => e.t1 === '지킴 부품'); out.pairMiss = out.pairs.filter(e => !e.pair).map(e => e.ko);
   out.faith = AXES.use.list.filter(e => e.u1 === '종교'); out.faithMiss = out.faith.filter(e => !e.views || !e.views[0] || !e.views[1]).map(e => e.ko);
   out.noSubst = ALL.filter(e => !SUBST.some(r => r.v.some(v => norm(v).includes(norm(e.ko)) || norm(e.ko).includes(norm(v.replace(/\(.*?\)/g, '')))))).map(e => e.ko);
-  out.boundary = [['쓰임이 학설로 갈림(무덤 · 제단 · 표지)', 'dolmenk'], ['쓰임이 학설로 갈림(무덤 · 해 · 모임)', 'stonehenge'], ['묻힌 사람이 학설로 갈림', 'janggun'], ['쓰임이 바뀜(성당 → 모스크 → 박물관 → 모스크)', 'hagiasophia'], ['건물인가 다시 짓는 솜씨인가', 'ise'], ['쓰임이 학설로 갈림', 'greatbath'], ['쓰임이 학설로 갈림', 'temazcal'], ['건물인가 살림 기구인가', 'kotatsu'], ['한 건물인가 여럿인가', 'caracalla'], ['지은 것인가 고쳐 지은 것인가', 'gangnyeong'], ['목욕 + 다스림 겹침', 'onyang']];
+  out.boundary = [['쓰임이 학설로 갈림(무덤 · 제단 · 표지)', 'dolmenk'], ['쓰임이 학설로 갈림(무덤 · 해 · 모임)', 'stonehenge'], ['묻힌 사람이 학설로 갈림', 'janggun'], ['쓰임이 바뀜(성당 → 모스크 → 박물관 → 모스크)', 'hagiasophia'], ['건물인가 다시 짓는 솜씨인가', 'ise'], ['쓰임이 학설로 갈림', 'greatbath'], ['쓰임이 학설로 갈림', 'temazcal'], ['건물인가 살림 기구인가', 'kotatsu'], ['한 건물인가 여럿인가', 'caracalla'], ['지은 것인가 고쳐 지은 것인가', 'gangnyeong'], ['목욕 + 다스림 겹침', 'onyang'], ['건물인가 땅 꼴인가(파서 만든 집)', 'cappadocia'], ['건물인가 땅 꼴인가(파서 만든 집)', 'yaodong'], ['건물인가 살림 기구인가(접어 옮김)', 'ger'], ['건물인가 살림 기구인가(접어 옮김)', 'blacktent']];
+  out.homes = AXES.use.list.filter(e => e.u1 === '사는 집'); out.rebuildMiss = out.homes.filter(e => !Array.isArray(e.rebuild) || !['확인됨', '확인 전', '없음'].includes(e.rebuild[0])).map(e => e.ko);
+  out.rebuild = countBy(out.homes.filter(e => Array.isArray(e.rebuild)), e => e.rebuild[0]);
   out.remain = countBy(AXES.use.list, remainOf); out.restore = countBy(AXES.use.list, restoreOf);
   return out;
 };
@@ -274,6 +276,7 @@ Object.assign(PROMPT_EN, {
 if (typeof MORE_PROMPT !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT);
 if (typeof MORE_PROMPT4 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT4);
 if (typeof MORE_PROMPT5 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT5);
+if (typeof MORE_PROMPT6 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT6);
 const DEFENCE = e => e.u1 === '지킴 성곽' || e.u1 === '무덤' || e.t1 === '옮기기' || ['지킴 부품', '다지기', '터 · 도시 짜기'].includes(e.t1) || e.id === 'seokchuk';
 const buildPrompt = (id, kind) => {
   const e = byId[id], body = PROMPT_EN[id] || e.en;
@@ -289,6 +292,13 @@ const PANELS = {
       return `<p class="lede">사람 이름에서 무덤으로 갑니다. 무덤 한 장의 「묻힌 사람」 칸이 반대 방향(곳 → 사람)입니다. 누구인지 갈리는 곳은 「학설」로 적습니다.</p>
         ${tbl(['묻힌 사람', '곳', '갈래', '설명 세기'], ts.map(e => `<tr><th>${esc(e.buried || '모름')}</th><td><button class="chip" data-id="${e.id}">${esc(e.ko)}</button></td><td>${esc(e.u2)}</td><td>${esc(e.strength)}</td></tr>`), 'stack')}
         <p class="m">주검 · 묻은 물건은 뜻 한 줄만 싣습니다. 유적에서 물건을 보면 캐 가지 말고 알립니다 — 무덤 한 장의 「알릴 곳」 칸.</p>`; } },
+  matclim: { t: '재료 × 기후 판', k: '재료 기후 흙 벽돌 나무 돌 얼음 털 천막 갈대 지도 띠', r: () => {
+      const bs = AXES.use.list, cols = [...CLIM_BANDS.map(b => b[0]), '모름'];
+      const cell = (m, b) => bs.filter(e => bandOf(e) === b && matsOf(e).includes(m));
+      return `<p class="lede">어느 재료가 어느 기후 띠에 함께 나타나는지 셉니다. 함께 나타남만 보여 주고 까닭은 말하지 않습니다. 한 건물이 재료 여럿이면 줄마다 셉니다.</p>
+        ${tbl(['재료', ...cols, '합계'], MAT_CLASS.map(([m]) => { const r = cols.map(b => cell(m, b)); return `<tr><th>${esc(m)}</th>${r.map(l => `<td>${l.length || ''}</td>`).join('')}<td><b>${r.reduce((a, l) => a + l.length, 0)}</b></td></tr>`; }), 'cross')}
+        <h4>칸 속 건물</h4>${MAT_CLASS.map(([m]) => `<details><summary>${esc(m)}</summary><ul class="notes">${cols.map(b => { const l = cell(m, b); return l.length ? `<li>${esc(b)} — ${l.map(e => eBtn(e.id)).join(' ')}</li>` : ''; }).join('')}</ul></details>`).join('')}
+        <p class="m">기후 띠는 한 장의 「기후」 칸 말을 묶은 것입니다(대략). 재료가 적힌 건물만 셉니다 · 건물 ${bs.length}.</p>`; } },
   castle: { t: '성 단면 판', k: '성곽 성벽 옹성 해자 치 적대 성문 단면 산성 읍성', r: () => {
       const k = store.get('castleKind', 'flat');
       const parts = AXES.tech.list.filter(e => ['지킴 부품', '다지기'].includes(e.t1) || e.id === 'seokchuk');
@@ -373,6 +383,7 @@ const PANELS = {
         <h4>잣대 목록 맞댐 — 없는 이름 수</h4>${tbl(['갈래', '잣대 이름', '없는 수', '없는 이름'], Object.entries(c.ref).map(([k, v]) => `<tr><th>${k}</th><td>${v.total}</td><td>${v.miss.length}</td><td>${v.miss.map(esc).join(' · ')}</td></tr>`), 'stack')}
         <p class="m">잣대: 난방 · 목욕은 시범 갈래 이름 줄, 지킴 성곽은 이 도감이 고른 이름 23(공개 목록 받기 전). 세계유산 · 나라 문화유산 · 건축 용어집 맞댐은 공개 자료 받기 단계에서 합니다.</p>
         <h4>종교 건물 두 견해 — 나란히 빠짐 ${ok(c.faithMiss.length)}</h4><p>종교 ${c.faith.length} · 두 견해 있음 ${c.faith.length - c.faithMiss.length}${c.faithMiss.length ? ' · 빠짐: ' + c.faithMiss.map(esc).join(' · ') : ''}</p>
+        <h4>사는 집 「다시 지어 본 기록」 세 값 — 빠짐 ${ok(c.rebuildMiss.length)}</h4><p>사는 집 ${c.homes.length} · ${Object.entries(c.rebuild).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}${c.rebuildMiss.length ? ' · 빠짐: ' + c.rebuildMiss.map(esc).join(' · ') : ''}</p>
         <h4>무기 도감 짝 — 짝 빠짐 ${ok(c.pairMiss.length)}</h4><p>지킴 부품 ${c.pairs.length} · 짝 있음 ${c.pairs.length - c.pairMiss.length}${c.pairMiss.length ? ' · 빠짐: ' + c.pairMiss.map(esc).join(' · ') : ''}</p>
         <h4>대입표에 없는 표제어 ${c.noSubst.length} / ${ALL.length}</h4><p class="m">${c.noSubst.map(esc).join(' · ')}</p>
         <h4>경계 사례</h4><ul class="notes">${c.boundary.map(([k, id]) => `<li>${esc(k)} — ${eBtn(id)}</li>`).join('')}</ul>
