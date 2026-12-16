@@ -332,3 +332,25 @@ Object.assign(PLAN, {
   greekbath: () => C(120, 100, 56, 'd-floor') + Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return R(120 + 46 * Math.cos(a) - 6, 100 + 46 * Math.sin(a) - 6, 12, 12, 'd-wat'); }).join('') + T(120, 104, '톨로스', 'middle', 'd-txs') +
     R(176, 70, 60, 60, 'd-floor2') + T(206, 104, '물 · 아궁이 칸', 'middle', 'd-txs') + R(236, 60, 70, 80, 'd-floor2') + T(271, 104, '몸 씻는 방', 'middle', 'd-txs') + T(160, 190, '대략 · 곳마다 다름', 'middle', 'd-txs')
 });
+
+/* ───────── 3판 · 성곽 더함 ───────── */
+const CONTOUR = (cx, cy, rx, ry, n, step) => Array.from({ length: n }, (_, i) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx - i * step}" ry="${ry - i * step * ry / rx}" class="d-hill"/>`).join('');
+Object.assign(PLAN, {
+  temoe: () => CONTOUR(160, 100, 140, 86, 5, 24) +
+    `<ellipse cx="160" cy="100" rx="58" ry="36" class="d-wallthick" fill="none"/>` + T(160, 104, '꼭대기', 'middle', 'd-txs') +
+    T(160, 150, '굵은 선 = 성벽: 꼭대기를 띠처럼 두름', 'middle', 'd-txs') + T(160, 196, '테뫼식 · 등고선은 대략', 'middle', 'd-txs'),
+  pogok: () => CONTOUR(80, 100, 70, 80, 3, 20) + CONTOUR(240, 100, 70, 80, 3, 20) +
+    P('M160 20C164 70 156 130 160 196', 'd-watl0') + T(166, 150, '골짜기 물길', 'start', 'd-txs') +
+    P('M40 60C70 20 120 14 160 30C200 14 250 20 280 60C300 110 270 160 220 172L160 180L100 172C50 160 20 110 40 60Z', 'd-wallthick') +
+    R(154, 174, 12, 10, 'd-wall') + T(150, 196, '수구문', 'end', 'd-txs') + T(154, 104, '안: 물 · 마을 · 창고', 'end', 'd-txs') +
+    T(80, 46, '능선', 'middle', 'd-txs') + T(240, 46, '능선', 'middle', 'd-txs') + T(300, 196, '포곡식 · 대략', 'end', 'd-txs'),
+  concentric: () => R(30, 24, 260, 152, 'd-floor-gs') + R(30, 24, 260, 152, 'd-wallthick') + R(92, 56, 136, 88, 'd-floor2') + R(92, 56, 136, 88, 'd-wallthick') +
+    [[30, 24], [290, 24], [30, 176], [290, 176], [160, 24], [30, 100], [290, 100]].map(([x, y]) => C(x, y, 9, 'd-wall')).join('') +
+    [[92, 56], [228, 56], [92, 144], [228, 144]].map(([x, y]) => C(x, y, 13, 'd-wall')).join('') +
+    T(160, 104, '안 성(더 높음)', 'middle', 'd-txs') + T(160, 44, '바깥 성 · 안 성 사이 뜰', 'middle', 'd-txs') + T(160, 194, '겹 성 · 대략', 'middle', 'd-txs'),
+  dubrovnik: () => R(0, 150, 320, 50, 'd-wat') + T(300, 190, '바다', 'end', 'd-txs') +
+    P('M30 150C30 90 60 40 120 30C190 20 260 40 290 80L292 150', 'd-floor-gs') + P('M30 150C30 90 60 40 120 30C190 20 260 40 290 80L292 150Z', 'd-wallthick') +
+    L(40, 92, 286, 92, 'd-road2') + T(160, 86, '가운데 큰길', 'middle', 'd-txs') +
+    C(116, 30, 12, 'd-wall') + T(116, 14, '높은 둥근 탑(북쪽)', 'middle', 'd-txs') + R(280, 120, 24, 20, 'd-wall') + T(276, 116, '항구 쪽 요새', 'end', 'd-txs') +
+    R(18, 96, 22, 20, 'd-wall') + T(6, 88, '서문', 'start', 'd-txs') + T(160, 130, '바다 쪽도 성벽', 'middle', 'd-txs')
+});

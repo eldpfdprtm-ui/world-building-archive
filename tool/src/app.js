@@ -267,6 +267,7 @@ Object.assign(PROMPT_EN, {
   mikveh: 'an ancient Jewish ritual immersion pool (mikveh) cut into rock: a stepped stone staircase leading down into a plaster-lined pool of still water',
   stepwell: 'the 11th-century Rani ki Vav stepwell in Gujarat, India: many levels of carved stone stairs and pillared pavilions descending deep into the ground to a well shaft'
 });
+if (typeof MORE_PROMPT !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT);
 const DEFENCE = e => e.u1 === '지킴 성곽' || ['지킴 부품', '다지기', '터 · 도시 짜기'].includes(e.t1) || e.id === 'seokchuk';
 const buildPrompt = (id, kind) => {
   const e = byId[id], body = PROMPT_EN[id] || e.en;
