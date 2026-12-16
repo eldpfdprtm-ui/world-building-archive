@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>동서고금 집 · 성곽 · 건축 도감 · 3판 · 내부</title>
-<meta name="claude:search" content="동서고금의 집 · 성곽 · 도성 · 목욕탕 · 난방 기술과 성 부품(옹성 · 해자 · 치 · 여장)을 쓰임 축과 기술 축으로 나눠 찾는 건축 도감입니다. 세로 분류 칸에서 고르거나 찾기 칸에 이름을 치면 건물 한 장에 사진 · 복원 그림 · 평면 · 단면이 나란히 나오고, 남아 있음 · 복원 여부 · 출처 줄이 붙습니다. 온돌 · 하이포코스트 · 하맘 · 반야 같은 난방 · 목욕 갈래를 견줌 판 · 대입표 · 교차표 · 연표로 볼 수 있습니다. 건축 사전, 건축사 백과, 문화유산 목록과 비슷합니다.">
+<title>동서고금 집 · 성곽 · 건축 도감 · 4판 · 내부</title>
+<meta name="claude:search" content="동서고금의 집 · 성곽 · 도성 · 목욕탕 · 난방 기술과 성 부품(옹성 · 해자 · 치 · 여장) · 절 · 탑 · 교회 · 모스크 · 신전 · 사당을 쓰임 축과 기술 축으로 나눠 찾는 건축 도감입니다. 세로 분류 칸에서 고르거나 찾기 칸에 이름을 치면 건물 한 장에 사진 · 복원 그림 · 평면 · 단면이 나란히 나오고, 남아 있음 · 복원 여부 · 출처 줄이 붙습니다. 온돌 · 하이포코스트 · 하맘 · 반야 같은 난방 · 목욕 갈래를 견줌 판 · 대입표 · 교차표 · 연표로 볼 수 있습니다. 건축 사전, 건축사 백과, 문화유산 목록과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -139,7 +139,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;b
 .tl-track i{border-inline-start:1px solid var(--line);font-style:normal;font-size:.78rem;color:var(--muted);padding:2px 4px}
 .tl-row.head .tl-track{min-height:0;background:none}
 .tl-dot{position:absolute;top:22px;transform:translateX(-4px);border:0;background:none;font-size:.72rem;padding:0;white-space:nowrap;min-height:28px;text-align:start}
-.tl-dot::before{content:"●";color:var(--fire);margin-inline-end:2px}.tl-dot.t::before{content:"◆";color:var(--water)}
+.tl-dot::before{content:"●";color:var(--fire);margin-inline-end:2px}.tl-dot.t::before{content:"◆";color:var(--water)}.tl-dot.rt{transform:translateX(calc(-100% + 4px))}.tl-dot.rt::before{content:none}.tl-dot.rt::after{content:"●";color:var(--fire);margin-inline-start:2px}.tl-dot.rt.t::after{content:"◆";color:var(--water)}
 .cal{background:var(--panel);border-radius:10px;padding:10px;margin-top:12px}
 .calh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
 .calh .ib{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;font-size:1.1rem}
@@ -187,7 +187,7 @@ footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);
 .d-wallthick{fill:none;stroke:var(--wall2);stroke-width:12}.d-gap2{stroke:var(--panel);stroke-width:14}.d-gridline{stroke:var(--line);stroke-width:1.2}.d-road{fill:var(--fire-soft);stroke:none}.d-road2{stroke:var(--fire);stroke-width:2}
 .d-hill{fill:none;stroke:var(--muted);stroke-width:1.2}.d-watband{fill:none;stroke:var(--water);stroke-width:12;opacity:.5}.d-floor2-n{fill:var(--panel)}
 .d-lbl{cursor:pointer}.d-lblbox{fill:var(--bg);stroke:var(--fire);stroke-width:1.4}.d-lbltx{font-size:11px;fill:var(--fire);font-weight:700;font-family:"IBM Plex Sans KR",sans-serif}.d-lbl:hover .d-lblbox,.d-lbl:focus .d-lblbox{fill:var(--fire-soft)}
-.board svg{width:100%;height:auto;display:block;background:var(--panel);border-radius:10px}.boardpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media (max-width:760px){.boardpair{grid-template-columns:minmax(0,1fr)}}
+.board svg{width:100%;height:auto;display:block;background:var(--panel);border-radius:10px}.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.views>div{background:var(--panel);border-radius:10px;padding:10px 12px}.views p{margin:4px 0 0}@media (max-width:760px){.views{grid-template-columns:minmax(0,1fr)}}.boardpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media (max-width:760px){.boardpair{grid-template-columns:minmax(0,1fr)}}
 .figs.tech.two{grid-template-columns:repeat(2,minmax(0,1fr))}.figs.tech.two .prin{grid-column:1/-1}
 .d-mural{stroke:var(--water);stroke-width:4;opacity:.6}
 .d-dim{stroke:var(--muted);stroke-width:1;marker-start:url(#a-dim);marker-end:url(#a-dim)}
@@ -230,7 +230,7 @@ footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);
 <marker id="a-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
 </defs></svg>
 <header class="top">
- <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 3판 · 내부</span></div>
+ <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 4판 · 내부</span></div>
  <div class="bar">
   <button class="ib" id="home" title="처음 화면" aria-label="처음 화면">⌂ 처음</button>
   <button class="ib" id="back" title="이전 화면" aria-label="이전 화면">◀ 이전</button>
@@ -1168,6 +1168,212 @@ const MORE_PROMPT = ({
   krak: 'the Crusader castle Krak des Chevaliers on a hill in Syria: an outer stone wall with round towers and a taller inner castle, sloping stone base, dry hills around'
 });
 
+/* 4판 — 종교 건물 갈래 · 두 견해 나란히 */
+REGIONS.push('동남아시아', '사하라 남쪽 아프리카');
+MYTHS.push({ id: 'kizhinail', s: '키지 변모 교회는 못 하나 없이 지었다', f: '통나무 틀엔 못이 없지만 돔 · 지붕 비늘 판(약 6만 장)엔 못 약 18만 개', v: '반쯤 맞음', src: 'wkKizhi' });
+TECH_AXIS.find(a => a[0] === '둥근 지붕')[1].push('펜던티브');
+TECH_AXIS.find(a => a[0] === '짜기')[1].push('공포');
+TECH_AXIS.push(['버팀', ['공중 버팀벽']]);
+TECH_AXIS.find(a => a[0] === '물 다루기')[1].push('진흙 다시 바르기');
+TECH_AXIS.find(a => a[0] === '짜기')[1].push('가운데 기둥 탑');
+REF_NAMES['종교'] = ['불국사', '미륵사지 석탑', '법주사 팔상전', '호류지 오층탑', '아야 소피아', '샤르트르 대성당', '키지 변모 교회', '젠네 대모스크', '시안 대청진사', '데막 대모스크', '코르도바 메스키타', '파르테논', '앙코르 와트', '종묘', '이세 신궁', '천단', '스톤헨지'];
+
+const W = (t, u) => ({ t, u, c: WIKI });
+Object.assign(SRC, {
+  wkBulguk: W('위키백과 「불국사」', 'https://ko.wikipedia.org/wiki/%EB%B6%88%EA%B5%AD%EC%82%AC'),
+  wkMireuk: W('위키백과 「익산 미륵사지 석탑」', 'https://ko.wikipedia.org/wiki/%EC%9D%B5%EC%82%B0_%EB%AF%B8%EB%A5%B5%EC%82%AC%EC%A7%80_%EC%84%9D%ED%83%91'),
+  wkPalsang: W('위키백과 「법주사 팔상전」', 'https://ko.wikipedia.org/wiki/%EB%B3%B4%EC%9D%80_%EB%B2%95%EC%A3%BC%EC%82%AC_%ED%8C%94%EC%83%81%EC%A0%84'),
+  wkHoryu: W('Wikipedia "Hōryū-ji"', 'https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji'),
+  wkHagia: W('Wikipedia "Hagia Sophia"', 'https://en.wikipedia.org/wiki/Hagia_Sophia'),
+  wkChartres: W('Wikipedia "Chartres Cathedral"', 'https://en.wikipedia.org/wiki/Chartres_Cathedral'),
+  wkKizhi: W('Wikipedia "Kizhi Pogost"', 'https://en.wikipedia.org/wiki/Kizhi_Pogost'),
+  wkDjenne: W('Wikipedia "Great Mosque of Djenné"', 'https://en.wikipedia.org/wiki/Great_Mosque_of_Djenn%C3%A9'),
+  wkXian: W('Wikipedia "Great Mosque of Xi\'an"', 'https://en.wikipedia.org/wiki/Great_Mosque_of_Xi%27an'),
+  wkDemak: W('Wikipedia "Great Mosque of Demak"', 'https://en.wikipedia.org/wiki/Great_Mosque_of_Demak'),
+  wkCordoba: W('Wikipedia "Mosque–Cathedral of Córdoba"', 'https://en.wikipedia.org/wiki/Mosque%E2%80%93Cathedral_of_C%C3%B3rdoba'),
+  wkParthenon: W('Wikipedia "Parthenon"', 'https://en.wikipedia.org/wiki/Parthenon'),
+  wkAngkor: W('Wikipedia "Angkor Wat"', 'https://en.wikipedia.org/wiki/Angkor_Wat'),
+  wkJongmyo: W('위키백과 「종묘」', 'https://ko.wikipedia.org/wiki/%EC%A2%85%EB%AC%98'),
+  wkIse: W('Wikipedia "Ise Grand Shrine"', 'https://en.wikipedia.org/wiki/Ise_Grand_Shrine'),
+  wkTiantan: W('Wikipedia "Temple of Heaven"', 'https://en.wikipedia.org/wiki/Temple_of_Heaven'),
+  wkStonehenge: W('Wikipedia "Stonehenge"', 'https://en.wikipedia.org/wiki/Stonehenge'),
+  wkPendentive: W('Wikipedia "Pendentive"', 'https://en.wikipedia.org/wiki/Pendentive'),
+  wkFlying: W('Wikipedia "Flying buttress"', 'https://en.wikipedia.org/wiki/Flying_buttress'),
+  wkDougong: W('Wikipedia "Dougong"', 'https://en.wikipedia.org/wiki/Dougong'),
+  wkPagoda: W('Wikipedia "Pagoda" (탑 짜임)', 'https://en.wikipedia.org/wiki/Pagoda')
+});
+
+const FAITH = o => Object.assign({ u1: '종교', tags: [], heat: '—', cool: '—', cost: '확인 전', rebuild: '없음', risk: '불 · 무너짐', myths: [], links: ['종교 · 신화 사전(믿음 갈래)'], events: [], form: '낱 건물', strength: '관찰됨', nowUse: '그대로 씀 · 관광' }, o);
+BUILDINGS.push(
+  FAITH({ id: 'bulguksa', ko: '불국사', local: '佛國寺', en: 'Bulguksa', old: '화엄불국사', u2: '절', region: '동아시아', place: '경북 경주', y: 751,
+    era: '751년 김대성이 크게 짓기 시작 · 774년 김대성이 죽은 뒤 나라가 마침(마친 해 기록 없음 · 약 30년) · 1593년 5월 전쟁에 불탐 · 1970~1973년 6월 크게 복원 · 1995년 석굴암과 함께 세계유산', climate: '온대 계절풍',
+    remain: ['확인됨', '돌 축대 · 돌계단 · 석가탑 · 다보탑은 옛것 · 나무 건물은 다시 지음'], restore: ['고쳐 지음', '나무 건물 대부분 다시 지음'], material: ['나무', '돌'], structure: ['짜기', '쌓기'], water: '—',
+    size: '확인 전', builder: '김대성(전함) · 나라', roof: '팔작 · 기와', mat0: '나무', plan: null, sec: 'dougong', rooms: '대웅전 · 석가탑 · 다보탑 · 청운교 · 백운교 · 극락전',
+    history: [['옛 생각', '지금 나무 건물이 신라 그대로'], ['새 근거', '전쟁에 불타고 여러 번 다시 지음'], ['지금', '돌 축대 · 탑만 신라 것 · 나무 건물은 뒤 시대']],
+    techs: ['dougong', 'seokchuk'], views: ['불교 쪽: 부처의 나라를 땅 위에 그린 절 · 지금도 예불하는 곳', '역사학 · 건축학: 신라 불교 건축과 돌 쌓기 솜씨를 보여 주는 유적 · 다시 지은 부분을 갈라 봄'],
+    src: ['wkBulguk'], words: '불국사 경주 석가탑 다보탑 김대성 bulguksa', events: [[751, null, '불국사 짓기 시작'], [1593, null, '불국사 불탐'], [1995, null, '불국사 · 석굴암 세계유산']] }),
+  FAITH({ id: 'mireuksa', ko: '미륵사지 석탑', local: '彌勒寺址 石塔', en: 'Mireuksa Stone Pagoda', old: '—', u2: '탑', region: '동아시아', place: '전북 익산', y: 639,
+    era: '639년(2009년 1월 나온 사리 봉안 글) · 처음엔 9층으로 봄 · 1915년 콘크리트로 덧바름 · 2001년 10월~2019년 4월 해체 수리 · 6층으로 다시 쌓음 · 2015년 세계유산', climate: '온대 계절풍',
+    remain: ['확인됨', '6층까지 남음(한쪽)'], restore: ['고쳐 지음', '해체 뒤 다시 쌓음 · 없는 층은 채우지 않음'], material: ['돌'], structure: ['쌓기', '짜기(나무 짜임을 돌로 본뜸)'], water: '—',
+    size: '확인 전', builder: '백제 왕실', roof: '돌 지붕돌', mat0: '돌', plan: null, sec: 'pagoda', rooms: '1층 안 십자 통로 · 사리 칸', nowUse: '유적',
+    history: [['옛 생각', '콘크리트 덧바름으로 지킴'], ['새 근거', '콘크리트가 돌을 상하게 함'], ['지금', '해체해 콘크리트를 걷고 남은 만큼만 다시 쌓음']],
+    techs: ['seokchuk', 'pagodapole'], views: ['불교 쪽: 미래에 올 미륵 부처를 기리는 절의 탑', '역사학: 나무 탑 짜임을 돌로 옮긴 초기 석탑 · 사리 봉안 글로 때가 정해짐'],
+    src: ['wkMireuk', 'unBaekje'], words: '미륵사지 석탑 익산 백제 무왕 mireuksa', events: [[639, null, '미륵사 탑 사리 봉안'], [2019, 4, '미륵사지 석탑 수리 마침']] }),
+  FAITH({ id: 'palsangjeon', ko: '법주사 팔상전', local: '法住寺 捌相殿', en: 'Palsangjeon, Beopjusa', old: '—', u2: '탑', region: '동아시아', place: '충북 보은', y: 1605,
+    era: '임진왜란에 불탄 뒤 1605~1626년 다시 지음(1624년 설도) · 한국에 남은 하나뿐인 나무 오층탑 · 국보', climate: '온대 계절풍',
+    remain: ['확인됨', '그대로 남음'], restore: ['원래대로', '여러 번 수리'], material: ['나무'], structure: ['짜기'], water: '—',
+    size: '확인 전', builder: '절 · 스님', roof: '사모 · 기와', mat0: '나무', plan: null, sec: 'pagoda', rooms: '안에 부처 일생 그림 여덟',
+    history: [['옛 생각', '나무 탑은 다 사라짐'], ['새 근거', '팔상전이 남음'], ['지금', '한국 나무 탑의 하나뿐인 보기']],
+    techs: ['pagodapole', 'dougong'], views: ['불교 쪽: 부처의 일생 여덟 장면을 모신 집', '건축학: 사라진 한국 나무 탑의 짜임을 보여 주는 남은 보기'],
+    src: ['wkPalsang'], words: '법주사 팔상전 목탑 오층 palsangjeon', events: [] }),
+  FAITH({ id: 'horyuji', ko: '호류지 오층탑', local: '法隆寺 五重塔', en: 'Five-storey Pagoda, Hōryū-ji', old: '—', u2: '탑', region: '동아시아', place: '일본 나라', y: 700,
+    era: '7세기 끝~8세기 초(711년 무렵) · 심주 나무는 594년에 벤 것(나이테) · 1993년 일본 첫 세계유산', climate: '온대 습윤',
+    remain: ['확인됨', '그대로 남음'], restore: ['원래대로', '여러 번 수리'], material: ['나무'], structure: ['짜기'], water: '—',
+    size: '확인 전', builder: '절', roof: '겹 기와 지붕', mat0: '나무', plan: null, sec: 'pagoda', rooms: '가운데 심주 · 1층 안 흙 조각',
+    history: [['옛 생각', '나무 건물은 오래 못 감'], ['새 근거', '1300년 넘게 선 나무 탑'], ['지금', '세계에서 가장 오래된 나무 건물 무리의 하나']],
+    techs: ['pagodapole', 'dougong'], views: ['불교 쪽: 부처의 사리를 모신 탑', '건축학: 땅이 흔들려도 버틴 나무 탑 짜임 연구의 대상(까닭은 여러 학설)'],
+    src: ['wkHoryu'], words: '호류지 법륭사 오층탑 심주 horyuji pagoda', events: [[1993, null, '호류지 세계유산']] }),
+  FAITH({ id: 'hagiasophia', ko: '아야 소피아', local: 'Ayasofya · Ἁγία Σοφία', en: 'Hagia Sophia', old: '성 소피아 성당', u2: '교회', tags: ['종교(모스크)'], region: '유럽', place: '튀르키예 이스탄불', y: 537,
+    era: '532~537년 유스티니아누스 때 · 558년 돔 무너지고 562년 다시 올림 · 1453년 모스크 · 1934년 결정으로 1935년 박물관 · 2020년 다시 모스크', climate: '지중해 · 흑해 사이',
+    remain: ['확인됨', '그대로 남음'], restore: ['고쳐 지음', '돔 · 버팀벽 여러 번 고침'], material: ['벽돌', '돌', '대리석'], structure: ['쌓기', '아치'], water: '—',
+    size: '확인 전', builder: '황제 · 설계 이시도로스 · 안테미오스', roof: '돔', mat0: '벽돌', plan: null, sec: 'pendentive', rooms: '큰 돔 홀 · 반쪽 돔 · 회랑',
+    history: [['옛 생각', '돔은 처음 그대로'], ['새 근거', '558년 무너져 다시 올림'], ['지금', '고치고 받쳐 가며 이어 씀']],
+    techs: ['pendentive'], views: ['기독교 쪽은 옛 대성당으로 · 이슬람 쪽은 모스크로 기림 — 두 믿음이 이어 쓴 자리', '역사학: 지은 때 본디 쓰임은 성당 · 1453년 뒤 모스크 · 쓰임이 바뀐 차례만 적고 판정하지 않음'],
+    src: ['wkHagia'], words: '아야 소피아 하기아 소피아 이스탄불 돔 hagia sophia', events: [[537, 12, '아야 소피아 봉헌'], [558, 5, '돔 무너짐'], [1453, 5, '모스크로 바뀜']] }),
+  FAITH({ id: 'chartres', ko: '샤르트르 대성당', local: 'Cathédrale de Chartres', en: 'Chartres Cathedral', old: '—', u2: '교회', region: '유럽', place: '프랑스 샤르트르', y: 1194,
+    era: '1194년 불 뒤 대부분 1194~1220년 무렵 다시 지음 · 1260년 봉헌 · 1979년 세계유산', climate: '서늘한 바닷가',
+    remain: ['확인됨', '그대로 남음'], restore: ['고쳐 지음', '여러 번 수리 · 안 벽 닦음'], material: ['돌', '유리'], structure: ['쌓기', '아치'], water: '—',
+    size: '확인 전', builder: '교구 · 장인', roof: '박공 · 돌 천장', mat0: '돌', plan: 'cruciform', sec: 'buttress', rooms: '긴 본당 · 날개 · 제단 쪽 둥근 끝 · 색유리 창 약 167(대부분 12~13세기 유리)',
+    history: [['옛 생각', '두꺼운 벽이 천장을 받침'], ['새 근거', '바깥 버팀벽이 받쳐 벽을 얇게'], ['지금', '큰 색유리 창을 단 고딕 성당의 보기']],
+    techs: ['flyingbuttress'], views: ['기독교 쪽: 성모를 기리는 순례의 성당', '건축사학: 고딕 짜임(뾰족 아치 · 버팀벽 · 색유리)의 이른 보기'],
+    src: ['wkChartres'], words: '샤르트르 대성당 고딕 버팀벽 스테인드글라스 chartres', events: [[1194, 6, '샤르트르 큰 불']] }),
+  FAITH({ id: 'kizhi', ko: '키지 변모 교회', local: 'Церковь Преображения Господня (Кижи)', en: 'Church of the Transfiguration, Kizhi', old: '—', u2: '교회', region: '북유럽 · 러시아', place: '러시아 오네가 호수 키지 섬', y: 1714,
+    era: '1714년 · 돔 22 · 1990년 세계유산(키지 포고스트)', climate: '추운 숲',
+    remain: ['확인됨', '그대로 남음 · 오래 고치는 중'], restore: ['고쳐 지음', '통나무를 갈아 끼우며 고침'], material: ['나무'], structure: ['짜기'], water: '호수',
+    size: '확인 전', builder: '마을 · 목수', roof: '나무 비늘 돔', mat0: '나무', plan: null, sec: null, rooms: '여름 교회(난방 없음)',
+    history: [['옛 생각', '못 하나 없이 지음'], ['새 근거', '통나무 틀엔 못이 없지만 지붕 비늘 판엔 못 약 18만 개'], ['지금', '「못 없음」은 반쯤 맞는 말']], myths: ['kizhinail'],
+    techs: [], views: ['정교회 쪽: 변모 축일을 기리는 여름 교회', '건축학: 통나무 짜기로 높이 올린 나무 교회의 보기'],
+    src: ['wkKizhi'], words: '키지 변모 교회 통나무 러시아 kizhi', events: [[1714, 6, '키지 변모 교회 제단 놓음'], [1990, null, '키지 포고스트 세계유산']] }),
+  FAITH({ id: 'djenne', ko: '젠네 대모스크', local: 'Grande Mosquée de Djenné', en: 'Great Mosque of Djenné', old: '—', u2: '모스크', region: '사하라 남쪽 아프리카', place: '말리 젠네', y: 1907,
+    era: '지금 건물은 1906년 시작 · 1907년 마침 · 가장 큰 흙벽돌 건물로 꼽힘 · 1988년 옛 도시 세계유산', climate: '덥고 건조 · 비 철 있음',
+    remain: ['확인됨', '그대로 씀'], restore: ['고쳐 지음', '해마다 진흙을 다시 바름'], material: ['말린 벽돌', '진흙', '야자 나무'], structure: ['쌓기'], water: '강 범람 둑 위', cool: '두꺼운 진흙 벽',
+    size: '확인 전', builder: '마을 · 미장 장인 무리', roof: '평지붕', mat0: '말린 벽돌', plan: null, sec: 'plaster', rooms: '기도 홀(기둥 숲) · 마당 · 탑 셋',
+    history: [['옛 생각', '모스크는 돌 · 돔'], ['새 근거', '진흙 벽돌로 지은 큰 모스크'], ['지금', '해마다 함께 바르며 지켜 가는 건물']], myths: ['mosque'],
+    techs: ['plaster'], views: ['이슬람 쪽: 금요 예배를 드리는 마을의 모스크', '인류학 · 건축학: 마을이 해마다 함께 바르는 일이 건물을 지키는 짜임'],
+    src: ['wkDjenne'], words: '젠네 대모스크 진흙 말리 djenne mosque', events: [[1907, null, '젠네 대모스크 지금 건물 마침'], [1988, null, '젠네 옛 도시 세계유산']] }),
+  FAITH({ id: 'xianmosque', ko: '시안 대청진사', local: '西安化觉巷清真大寺', en: "Great Mosque of Xi'an", old: '화각항 청진사', u2: '모스크', region: '동아시아', place: '중국 시안', y: 1392,
+    era: '742년 처음 지었다고 전함 · 지금 꼴은 대부분 1392년 명나라 때', climate: '대륙 건조',
+    remain: ['확인됨', '그대로 씀'], restore: ['고쳐 지음', '여러 때 고침'], material: ['나무', '벽돌', '기와'], structure: ['짜기'], water: '—',
+    size: '확인 전', builder: '무슬림 공동체', roof: '팔작 · 기와', mat0: '나무', plan: null, sec: 'dougong', rooms: '여러 겹 마당 · 팔각 3층 누각(성심루 · 첨탑 노릇 학설) · 따로 선 첨탑 없음 · 기도 홀',
+    history: [['옛 생각', '모스크는 늘 돔과 첨탑'], ['새 근거', '중국 나무 짜기 · 기와 지붕으로 지음'], ['지금', '그 땅 건축으로 지은 모스크의 보기']], myths: ['mosque'],
+    techs: ['dougong'], views: ['이슬람 쪽: 예배 방향(키블라)을 지키며 그 땅 꼴로 지은 모스크', '건축학: 중국 절 · 궁 짜임을 모스크 쓰임에 맞춘 보기'],
+    src: ['wkXian'], words: '시안 대청진사 화각항 모스크 xian mosque', events: [[742, null, '시안 청진사 처음 지음(전함)']] }),
+  FAITH({ id: 'demak', ko: '데막 대모스크', local: 'Masjid Agung Demak', en: 'Great Mosque of Demak', old: '—', u2: '모스크', region: '동남아시아', place: '인도네시아 자바 데막', y: 1479,
+    era: '1479년이 흔한 셈(사카력 1401) · 1474년 설은 약함 · 지은 때는 불확실', climate: '열대 습윤',
+    remain: ['확인됨', '그대로 씀 · 고쳐 씀'], restore: ['고쳐 지음', '여러 번 고침'], material: ['나무'], structure: ['짜기'], water: '—', cool: '높은 겹지붕 · 바람길',
+    size: '확인 전', builder: '자바 왕국 · 전하는 이야기엔 성인들', roof: '세 겹 지붕', mat0: '나무', plan: null, sec: null, rooms: '네 큰 기둥(사카 구루) — 하나는 나무 조각을 묶은 기둥(사카 타탈)이라 전함 · 기도 홀 · 앞 마루',
+    history: [['옛 생각', '모스크는 늘 돔'], ['새 근거', '자바 나무 짜기 · 세 겹 지붕'], ['지금', '동남아 모스크의 이른 보기']], myths: ['mosque'],
+    techs: [], views: ['이슬람 쪽: 자바에 이슬람을 편 성인들(왈리 송오)과 이어진 모스크로 기림', '역사학: 지은 때 · 기둥 이야기는 전승과 기록이 섞임'],
+    src: ['wkDemak'], words: '데막 대모스크 자바 겹지붕 demak mosque', events: [] }),
+  FAITH({ id: 'cordoba', ko: '코르도바 메스키타', local: 'Mezquita-Catedral de Córdoba', en: 'Mosque–Cathedral of Córdoba', old: '대모스크', u2: '모스크', tags: ['종교(교회)'], region: '유럽', place: '스페인 코르도바', y: 785,
+    era: '785~786년 짓기 시작 · 세 번 크게 넓힘 · 1236년 성당으로 · 1523년부터 성당 본당을 넣음 · 1984년 세계유산(1994 넓힘)', climate: '지중해 · 더운 여름',
+    remain: ['확인됨', '그대로 씀(성당)'], restore: ['고쳐 지음', '본당을 넣으며 일부 바뀜'], material: ['돌', '벽돌'], structure: ['쌓기', '아치'], water: '마당 우물 · 물길', cool: '기둥 숲 그늘 · 오렌지 나무 마당',
+    size: '기둥 약 850(856이라는 자료도)', builder: '우마이야 왕조 · 뒤에 교회', roof: '평지붕 · 일부 둥근 천장', mat0: '돌', plan: 'hypostyle', sec: null, rooms: '기둥 숲 기도 홀 · 미흐라브 · 오렌지 마당 · 가운데 성당 본당',
+    history: [['옛 생각', '한 때에 지은 건물'], ['새 근거', '네 차례 넘게 넓히고 성당이 더해짐'], ['지금', '여러 시대 · 두 믿음이 겹친 건물']],
+    techs: [], views: ['가톨릭 쪽은 지금 성당으로 · 무슬림 쪽은 옛 대모스크로 기림', '역사학: 지은 때 본디 쓰임은 모스크 · 1236년 뒤 성당 · 쓰임이 바뀐 차례만 적고 판정하지 않음'],
+    src: ['wkCordoba'], words: '코르도바 메스키타 대모스크 성당 기둥 숲 cordoba mezquita', events: [[785, null, '코르도바 대모스크 짓기 시작'], [1236, null, '코르도바 모스크가 성당으로']] }),
+  FAITH({ id: 'parthenon', ko: '파르테논', local: 'Παρθενών', en: 'Parthenon', old: '—', u2: '신전', region: '유럽', place: '그리스 아테네', y: -447,
+    era: '기원전 447~432년(몸체 438 · 조각 432) · 아테나 여신 · 1687년 9월 26일 포격에 안에 둔 화약이 터짐', climate: '지중해 기후',
+    remain: ['확인됨', '기둥 · 벽 일부 남음 · 지붕 없음'], restore: ['고쳐 지음', '지금도 고쳐 세우는 중'], material: ['대리석'], structure: ['기둥 · 들보'], water: '—',
+    size: '확인 전', builder: '도시 국가', roof: '없음(옛날엔 박공)', mat0: '대리석', plan: null, sec: null, rooms: '바깥 기둥 줄 · 안 방(여신상 방)', nowUse: '유적 · 관광',
+    history: [['옛 생각', '처음부터 하얀 돌'], ['새 근거', '옛날엔 색을 칠했음(흔적)'], ['지금', '칠한 신전으로 봄']],
+    techs: [], views: ['옛 믿음 쪽: 도시를 지키는 아테나 여신의 집(옛 그리스 종교)', '고고학: 신전이자 도시의 보물 창고 · 기념물 노릇도 함'],
+    src: ['wkParthenon'], words: '파르테논 아테네 아크로폴리스 아테나 parthenon', events: [[1687, 9, '파르테논 안 화약 폭발']] }),
+  FAITH({ id: 'angkorwat', ko: '앙코르 와트', local: 'អង្គរវត្ត', en: 'Angkor Wat', old: '—', u2: '신전', region: '동남아시아', place: '캄보디아 시엠레아프', y: 1120,
+    era: '12세기 초 수리야바르만 2세 때 · 비슈누 신 · 12세기 끝~16세기 사이 불교 절로 · 1992년 세계유산', climate: '열대 계절풍',
+    remain: ['확인됨', '대부분 남음'], restore: ['고쳐 지음', '나라 밖 여러 팀이 고침'], material: ['사암', '라테라이트'], structure: ['쌓기'], water: '넓은 해자 · 못',
+    size: '확인 전', builder: '왕', roof: '돌 탑 다섯', mat0: '돌', plan: null, sec: null, rooms: '해자 · 긴 회랑(돋을새김) · 계단 단 · 가운데 탑',
+    history: [['옛 생각', '숲에 묻혀 잊힘'], ['새 근거', '스님들이 내내 쓰던 절'], ['지금', '「잊힘」은 바깥 사람 눈의 말']],
+    techs: ['moat'], views: ['힌두 · 불교 쪽: 처음엔 비슈누 신의 집 · 뒤에 불교 절로 지금도 예불', '역사학 · 고고학: 왕의 사원이자 무덤 노릇 학설 · 우주 산(메루)을 본뜬 짜임으로 봄'],
+    src: ['wkAngkor'], words: '앙코르 와트 캄보디아 크메르 비슈누 angkor wat', events: [[1992, null, '앙코르 세계유산']] }),
+  FAITH({ id: 'jongmyo', ko: '종묘', local: '宗廟', en: 'Jongmyo Shrine', old: '태묘', u2: '사당', tags: ['다스림'], region: '동아시아', place: '서울', y: 1395,
+    era: '1395년 지음 · 정전은 7칸에서 1546 · 1726 · 1836년 늘려 19칸 · 1995년 세계유산 · 종묘제례 · 제례악 2001년 인류 무형유산 걸작', climate: '온대 계절풍',
+    remain: ['확인됨', '그대로 남음'], restore: ['고쳐 지음', '임진왜란 뒤 다시 지음(확인 전)'], material: ['나무', '돌'], structure: ['짜기'], water: '—',
+    size: '확인 전', builder: '나라', roof: '맞배 · 기와', mat0: '나무', plan: 'jongmyo', sec: null, rooms: '정전 · 영녕전 · 월대(돌 마당)', nowUse: '그대로 씀(제례) · 관광',
+    history: [['옛 생각', '처음부터 지금 길이'], ['새 근거', '모실 신위가 늘며 옆으로 이어 늘림'], ['지금', '옆으로 길게 늘린 꼴이 특징']],
+    techs: [], views: ['유교 제례 쪽: 왕과 왕비의 신위를 모시고 제례를 이어 가는 곳', '역사학 · 건축학: 나라 의례 공간 · 늘려 간 차례가 건물에 남음'],
+    src: ['wkJongmyo'], words: '종묘 정전 종묘제례 서울 jongmyo', events: [[1395, null, '종묘 지음'], [1995, null, '종묘 세계유산']] }),
+  FAITH({ id: 'ise', ko: '이세 신궁', local: '伊勢神宮', en: 'Ise Grand Shrine', old: '—', u2: '사당', region: '동아시아', place: '일본 미에 이세', y: 690,
+    era: '20년마다 옆 터에 똑같이 다시 짓는 식년천궁 · 처음 690년(지토 천황) · 2013년 62번째 · 다음 2033년', climate: '온대 습윤',
+    remain: ['확인됨', '지금 건물은 다시 지은 것'], restore: ['새로 지음', '20년마다 옆 터에 새로 지음'], material: ['나무', '억새'], structure: ['짜기'], water: '강(씻는 자리)',
+    size: '확인 전', builder: '신궁 · 목수', roof: '억새 박공', mat0: '나무', plan: null, sec: null, rooms: '정전 · 옆 빈 터(다음 터)',
+    history: [['옛 생각', '오래된 건물 = 옛 건물'], ['새 근거', '건물은 늘 새것 · 짓는 법이 옛것'], ['지금', '「다시 지어 이어 감」을 지킴의 한 방식으로 봄']],
+    techs: [], views: ['신도 쪽: 신을 새 집으로 옮겨 모시는 의례', '건축 · 문화재학: 건물 대신 짓는 솜씨를 이어 가는 지킴 방식'],
+    src: ['wkIse'], words: '이세 신궁 식년천궁 신도 ise shrine', events: [[690, null, '이세 신궁 첫 식년천궁'], [2013, 10, '이세 신궁 62번째 다시 짓기']] }),
+  FAITH({ id: 'tiantan', ko: '천단', local: '天坛', en: 'Temple of Heaven', old: '천지단', u2: '제단', tags: ['다스림'], region: '동아시아', place: '중국 베이징', y: 1420,
+    era: '1420년 지음 · 기년전은 1889년 벼락 불 뒤 1890~1896년 무렵 다시 지음(해는 자료마다 다름) · 1998년 세계유산', climate: '대륙 · 온대',
+    remain: ['확인됨', '그대로 남음'], restore: ['고쳐 지음', '기년전 다시 지음'], material: ['나무', '돌', '유리 기와'], structure: ['짜기', '쌓기'], water: '—',
+    size: '확인 전', builder: '나라', roof: '세 겹 둥근 지붕', mat0: '나무', plan: null, sec: 'dougong', rooms: '둥근 돌 제단(환구단) · 기년전 · 황궁우', nowUse: '공원 · 관광',
+    history: [['옛 생각', '지금 기년전이 명나라 그대로'], ['새 근거', '벼락 불 뒤 다시 지음'], ['지금', '돌 제단은 옛것 · 나무 전각은 뒤 시대']],
+    techs: ['dougong'], views: ['옛 나라 의례 쪽: 황제가 하늘에 풍년을 비는 자리', '역사학: 하늘 둥글고 땅 네모난 생각을 꼴로 옮긴 나라 제단'],
+    src: ['wkTiantan'], words: '천단 기년전 환구단 베이징 temple of heaven', events: [[1420, null, '천단 지음'], [1889, null, '기년전 벼락 불'], [1998, null, '천단 세계유산']] }),
+  FAITH({ id: 'stonehenge', ko: '스톤헨지', local: 'Stonehenge', en: 'Stonehenge', old: '—', u2: '돌 둘레', region: '유럽', place: '잉글랜드 윌트셔', y: -2500, strength: '학설',
+    era: '기원전 3100~3000년 무렵 둘레 도랑 · 기원전 2600~2400년 무렵 큰 돌 둘레 · 작은 돌(블루스톤)은 웨일스 프레셀리 언덕에서 약 230~240 km · 제단 돌은 스코틀랜드 북동쪽에서 왔다는 2024년 연구 · 1986년 세계유산', climate: '서늘한 바닷가',
+    remain: ['확인됨', '많은 돌이 남음 · 일부 넘어짐'], restore: ['고쳐 지음', '20세기에 넘어진 돌 일부 다시 세움(확인 전)'], material: ['돌'], structure: ['기둥 · 들보'], water: '—',
+    size: '확인 전', builder: '모름(신석기 사람들)', roof: '없음', mat0: '돌', plan: 'stonehenge', sec: null, rooms: '둘레 도랑 · 바깥 둥근 줄 · 안 말굽 꼴', nowUse: '유적 · 관광 · 하지 · 동지 모임',
+    history: [['옛 생각', '드루이드가 지음'], ['새 근거', '드루이드보다 훨씬 앞선 신석기'], ['지금', '쓰임은 학설로 갈림(무덤 · 해 · 모임 · 병 고침 등)']],
+    techs: [], views: ['지금 믿는 이들(드루이드 모임 등): 하지 · 동지 해맞이 의례의 자리', '고고학: 지은 사람의 쓰임은 학설로 갈림 · 하지 해돋이 · 동지 해넘이 축에 맞춘 것은 관찰됨'],
+    src: ['wkStonehenge'], words: '스톤헨지 돌 둘레 신석기 하지 stonehenge', events: [[1986, null, '스톤헨지 세계유산']] })
+);
+
+TECHS.push(
+  { id: 'pendentive', ko: '펜던티브 돔', local: 'pendentive', en: 'Pendentive dome', old: '—', t1: '둥근 지붕', t2: '펜던티브', region: '유럽', place: '비잔틴 → 이슬람 · 유럽', y: 537,
+    era: '6세기 비잔틴 · 아야 소피아가 이름난 보기', climate: '—', strength: '관찰됨', solves: '네모난 칸 위에 둥근 돔을 올림',
+    principle: ['네 기둥 위에 아치 넷', '아치 사이 귀를 굽은 세모(펜던티브)로 채움', '세모 윗선이 둥근 테가 되어 돔을 받음'],
+    other: '스퀸치(귀 아치 · 이란) · 둥근 벽 위 돔(판테온)', usedIn: ['hagiasophia'], myths: [], links: [],
+    history: [['옛 생각', '돔은 둥근 벽 위에만'], ['새 근거', '굽은 세모로 네모 칸에 올림'], ['지금', '큰 돔 건물의 흔한 짜임']], src: ['wkPendentive', 'wkHagia'], words: '펜던티브 돔 네모 칸 pendentive', events: [], plan: null, sec: 'pendentive' },
+  { id: 'flyingbuttress', ko: '공중 버팀벽', local: 'arc-boutant · flying buttress', en: 'Flying buttress', old: '부벽', t1: '버팀', t2: '공중 버팀벽', region: '유럽', place: '서유럽 고딕 성당', y: 1170,
+    era: '12세기 끝 프랑스 고딕(확인 전)', climate: '—', strength: '관찰됨', solves: '돌 천장이 벽을 바깥으로 미는 힘을 받아 벽을 얇게',
+    principle: ['돌 천장은 벽을 바깥으로 밂', '바깥 버팀벽에서 아치 다리를 건너 그 힘을 받음', '벽이 얇아져 큰 창을 낼 수 있음'],
+    other: '붙임 버팀벽(벽에 붙은 두꺼운 벽)', usedIn: ['chartres'], myths: [], links: [],
+    history: [['옛 생각', '벽이 두꺼워야 천장을 받침'], ['새 근거', '바깥 다리가 힘을 나눔'], ['지금', '고딕의 대표 짜임']], src: ['wkFlying'], words: '공중 버팀벽 플라잉 버트레스 고딕 flying buttress', events: [], plan: null, sec: 'buttress' },
+  { id: 'dougong', ko: '공포', local: '栱包 · 斗栱(두공)', en: 'Dougong (bracket set)', old: '두공', t1: '짜기', t2: '공포', region: '동아시아', place: '중국 · 한반도 · 일본', y: -400,
+    era: '아주 이른 시대부터(확인 전)', climate: '—', strength: '관찰됨', solves: '깊은 처마 무게를 기둥으로 모음',
+    principle: ['기둥 위 받침(주두)에 팔 나무(첨차 · 살미)를 엇걸어 얹음', '켜켜이 바깥으로 내밀어 처마를 멀리 뺌', '작은 받침(소로)이 무게를 나눠 내림'],
+    other: '주심포 · 다포 · 익공(한국 갈래) · 두공(중국)', usedIn: ['bulguksa', 'palsangjeon', 'horyuji', 'xianmosque', 'tiantan'], myths: [], links: ['거대 블록 설계(나무 짜임)'],
+    history: [['옛 생각', '공포는 꾸밈'], ['새 근거', '무게를 나르는 짜임'], ['지금', '시대 · 갈래를 가르는 열쇠로도 봄']], src: ['wkDougong'], words: '공포 두공 주심포 다포 첨차 dougong bracket', events: [], plan: null, sec: 'dougong' },
+  { id: 'plaster', ko: '진흙 다시 바르기', local: 'crépissage', en: 'Annual mud replastering', old: '—', t1: '물 다루기', t2: '진흙 다시 바르기', region: '사하라 남쪽 아프리카', place: '서아프리카 사헬', y: 1907,
+    era: '젠네에서 해마다 · 마른 철 끝(대개 4월) 비 철(6~9월) 앞 · 날은 어른 · 미장 장인이 정함', climate: '덥고 건조 · 비 철', strength: '관찰됨', solves: '비에 깎이는 진흙 겉을 해마다 새로 함',
+    principle: ['벽에 박힌 나무 막대(토론)를 디딤으로 씀', '물에 갠 진흙을 겉에 새로 바름', '깎인 만큼 채워 벽을 지킴'],
+    other: '흙집 겉 바르기(곳곳)', usedIn: ['djenne'], myths: [], links: [],
+    history: [['옛 생각', '흙 건물은 오래 못 감'], ['새 근거', '해마다 바르면 오래 감'], ['지금', '함께 바르는 일이 건물을 지킴']], src: ['wkDjenne'], words: '진흙 다시 바르기 크레피사주 젠네 replastering', events: [], plan: null, sec: 'plaster' },
+  { id: 'pagodapole', ko: '가운데 기둥 탑', local: '심주(心柱)', en: 'Central-pillar pagoda', old: '찰주', t1: '짜기', t2: '가운데 기둥 탑', region: '동아시아', place: '한반도 · 일본 · 중국', y: 600,
+    era: '나무 탑에서(확인 전)', climate: '—', strength: '학설', solves: '여러 층 나무 탑을 높이 세움',
+    principle: ['가운데에 긴 기둥(심주)을 세움', '층마다 틀을 따로 짜 얹음', '흔들릴 때 층들이 엇갈려 힘을 흩는다는 학설'],
+    other: '돌로 본뜬 탑(미륵사지)', usedIn: ['horyuji', 'palsangjeon', 'mireuksa'], myths: [], links: [],
+    history: [['옛 생각', '심주가 탑을 버팀'], ['새 근거', '심주가 무게를 거의 받지 않는 탑도 있음'], ['지금', '흔들림에 버티는 까닭은 학설로 갈림']], src: ['wkPagoda', 'wkHoryu'], words: '심주 찰주 목탑 오층탑 pagoda pillar', events: [], plan: null, sec: 'pagoda' }
+);
+
+const MORE_PROMPT4 = {
+  bulguksa: 'the Korean Buddhist temple Bulguksa: wooden halls with curved tiled roofs and painted bracket sets on high stone terraces, a stone stairway-bridge, two stone pagodas in a courtyard',
+  mireuksa: 'the Baekje stone pagoda of Mireuksa: a broad stone pagoda imitating timber construction, six remaining storeys on one side, wide flat stone roofs, open field around',
+  palsangjeon: 'the wooden five-storey pagoda hall Palsangjeon in Korea: a square timber tower with five stacked tiled roofs, painted brackets, set in a mountain temple courtyard',
+  horyuji: 'the 7th-century wooden five-storey pagoda of Hōryū-ji in Japan: dark timber with deep layered tiled eaves, inside a walled temple court with a covered corridor',
+  hagiasophia: 'the Byzantine church of Hagia Sophia: a huge central dome on pendentives with a ring of windows at its base, half-domes, heavy buttresses, seen as built in the 6th century without later minarets',
+  chartres: 'the Gothic Chartres Cathedral: a tall stone nave with flying buttresses, two unmatched spires on the west front, great rose window, small town around',
+  kizhi: 'the wooden Church of the Transfiguration on Kizhi island: a tall log church with many silver-grey shingled onion domes stacked in tiers, by a lake',
+  djenne: 'the Great Mosque of Djenné: a massive sun-dried mud-brick building with three tall towers, wooden poles sticking out of the smooth mud walls, a raised platform, open square in front',
+  xianmosque: "the Great Mosque of Xi'an: Chinese-style wooden halls with tiled roofs and painted brackets, a pagoda-like pavilion, stone archways in a long series of courtyards with trees",
+  demak: 'the Great Mosque of Demak in Java: a wooden hall with a three-tiered pyramidal roof, an open front pavilion, tropical trees',
+  cordoba: 'the prayer hall of the Mosque of Córdoba: a forest of columns supporting two-tier horseshoe arches with red and white striped voussoirs, soft light',
+  parthenon: 'the Parthenon on the Athenian Acropolis as built in the 5th century BCE: a Doric marble temple with painted sculpture in the pediments, bright daylight',
+  angkorwat: 'the temple of Angkor Wat: a stepped sandstone temple with five lotus-bud towers, long galleries, a wide moat and causeway in front, palms',
+  jongmyo: 'the Jongmyo royal shrine in Seoul: a very long low wooden hall with a plain gabled tiled roof and red columns, above a wide stone platform, quiet and bare',
+  ise: 'the Ise Grand Shrine in Japan: a plain unpainted cypress-wood shrine with a thick thatched gable roof and crossed roof beams, raised on posts, beside an empty gravel plot for the next rebuilding, deep forest',
+  tiantan: 'the Hall of Prayer for Good Harvests at the Temple of Heaven: a round wooden hall with three tiers of blue-tiled conical roofs on a three-level white marble terrace',
+  stonehenge: 'Stonehenge on Salisbury Plain as it may have looked around 2500 BCE: a complete ring of large stone uprights with lintels, an inner horseshoe of larger trilithons, a circular ditch and bank, grassland'
+};
+
 /* 단면 · 평면 그림 — 짓는 도면 아님 · 비례는 대략 · 점선 = 짐작 */
 const T = (x, y, s, a = 'middle', c = 'd-tx') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
 const L = (x1, y1, x2, y2, c = 'd-ln') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
@@ -1525,6 +1731,47 @@ Object.assign(PLAN, {
     R(18, 96, 22, 20, 'd-wall') + T(6, 88, '서문', 'start', 'd-txs') + T(160, 130, '바다 쪽도 성벽', 'middle', 'd-txs')
 });
 
+/* ───────── 4판 · 종교 건물 ───────── */
+Object.assign(DRAW, {
+  pendentive: () => GROUND(176) + R(40, 110, 30, 66) + R(250, 110, 30, 66) + P('M70 110A90 90 0 0 1 250 110', 'd-wallthick') +
+    P('M70 110Q72 80 100 70L100 110Z', 'd-roof') + P('M250 110Q248 80 220 70L220 110Z', 'd-roof') + T(84, 126, '펜던티브', 'middle', 'd-txs') + T(236, 126, '펜던티브', 'middle', 'd-txs') +
+    P('M100 70A62 40 0 0 1 220 70', 'd-wallthick') + T(160, 28, '둥근 지붕(돔)', 'middle', 'd-txs') +
+    [112, 132, 152, 172, 192, 208].map(x => R(x, 62, 5, 8, 'd-air')).join('') + T(160, 86, '밑동 창 띠', 'middle', 'd-txs') +
+    T(160, 150, '네모 칸 위에 둥근 돔 — 네 귀의 굽은 세모가 이어 줌', 'middle', 'd-txs') + T(160, 194, '원리 · 대략', 'middle', 'd-txs'),
+  buttress: () => GROUND(180) + R(120, 40, 18, 140) + R(182, 40, 18, 140) + P('M138 60Q160 30 182 60', 'd-wallthick') + T(160, 34, '돌 천장', 'middle', 'd-txs') +
+    R(60, 100, 22, 80) + R(238, 100, 22, 80) + P('M82 108Q100 70 120 64', 'd-wallthick') + P('M238 108Q220 70 200 64', 'd-wallthick') +
+    L(120, 70, 96, 82, 'd-dim') + L(200, 70, 224, 82, 'd-dim') + T(100, 60, '바깥으로 미는 힘', 'middle', 'd-txs') +
+    T(71, 196, '버팀벽', 'middle', 'd-txs') + T(250, 196, '버팀벽', 'middle', 'd-txs') + T(160, 154, '큰 창', 'middle', 'd-txs') +
+    R(150, 90, 20, 50, 'd-wat') + T(160, 172, '공중 다리(플라잉 버트레스)', 'middle', 'd-txs'),
+  dougong: () => R(0, 0, 320, 34, 'd-roof') + T(160, 48, '↑ 처마 · 서까래', 'middle', 'd-txs') + R(146, 120, 28, 80) + T(188, 180, '기둥', 'start', 'd-txs') +
+    R(130, 108, 60, 12, 'd-wall') + T(200, 117, '주두(받침)', 'start', 'd-txs') +
+    [[150, 96, 20], [110, 84, 100], [80, 72, 160], [50, 60, 220]].map(([x, y, w]) => R(x, y, w, 10, 'd-wall2')).join('') +
+    [[160, 96], [120, 84], [200, 84], [90, 72], [230, 72], [60, 60], [260, 60]].map(([x, y]) => R(x - 6, y - 10, 12, 10, 'd-wall')).join('') +
+    T(8, 100, '살미 · 첨차(팔)', 'start', 'd-txs') + T(312, 100, '소로(작은 받침)', 'end', 'd-txs') +
+    T(160, 150, '켜켜이 내밀어 처마 무게를 기둥으로', 'middle', 'd-txs'),
+  plaster: () => GROUND(176) + P('M60 176V70L90 60V40L104 30L118 40V60H200V40L214 30L228 40V60L260 70V176Z', 'd-wall') +
+    [80, 110, 140, 170, 200, 230].map(x => L(x, 100, x + 8, 100, 'd-ln')).join('') + T(160, 88, '나무 막대(토론) — 디딤 · 비계', 'middle', 'd-txs') +
+    P('M56 176V68L88 58V38L104 26', 'd-wat') + T(70, 118, '← 해마다 바르는 진흙 켜', 'start', 'd-txs') + T(160, 140, '말린 진흙 벽돌 벽', 'middle', 'd-txs') +
+    T(160, 194, '비에 깎인 겉을 다시 바름 · 대략', 'middle', 'd-txs'),
+  pagoda: () => GROUND(186) + R(110, 168, 100, 18, 'd-wall') + L(160, 20, 160, 186, 'd-wallthick') + T(176, 40, '심주(가운데 기둥)', 'start', 'd-txs') +
+    [[150, 168, 60], [140, 136, 52], [130, 106, 44], [120, 78, 36], [110, 52, 28]].map(([y0, y1, hw], i) => P(`M${160 - hw - 18} ${y1}L${160 + hw + 18} ${y1}L${160 + hw} ${y1 - 8}L${160 - hw} ${y1 - 8}Z`, 'd-roof') + R(160 - hw + 8, y1, 2 * hw - 16, (i ? [0, 30, 28, 26, 24][i] : 32), 'd-floor2')).join('') +
+    T(40, 120, '층마다 따로 짠 틀', 'start', 'd-txs') + T(160, 198, '오층 목탑 · 원리 · 대략', 'middle', 'd-txs')
+});
+Object.assign(PLAN, {
+  hypostyle: () => R(20, 20, 280, 160, 'd-floor-gs') + R(20, 20, 280, 160, 'd-wallthick') +
+    Array.from({ length: 9 }, (_, i) => Array.from({ length: 6 }, (_, j) => C(44 + i * 30, 44 + j * 24, 3, 'd-wall')).join('')).join('') +
+    R(150, 168, 20, 12, 'd-air') + T(160, 196, '기둥 숲(다주식) · 넓혀 간 차례는 대략', 'middle', 'd-txs') + R(110, 20, 100, 8, 'd-wat') + T(160, 16, '키블라 벽 쪽', 'middle', 'd-txs'),
+  stonehenge: () => C(160, 100, 86, 'd-hill') + T(160, 8, '둘레 도랑 · 둑', 'middle', 'd-txs') +
+    Array.from({ length: 30 }, (_, i) => { const a = i / 30 * Math.PI * 2; return R(160 + 58 * Math.cos(a) - 4, 100 + 58 * Math.sin(a) - 4, 8, 8, 'd-wall'); }).join('') +
+    [[-28, -20], [28, -20], [-34, 14], [34, 14], [0, 34]].map(([x, y]) => R(160 + x - 8, 100 + y - 5, 16, 10, 'd-wall2')).join('') +
+    L(160, 100, 300, 30, 'd-dim') + T(300, 46, '해 뜨는 쪽(하지)', 'end', 'd-txs') + T(160, 196, '바깥 둥근 줄 · 안 말굽 꼴 · 대략', 'middle', 'd-txs'),
+  jongmyo: () => R(10, 60, 300, 50, 'd-floor2') + Array.from({ length: 19 }, (_, i) => L(18 + i * 15.6, 64, 18 + i * 15.6, 106, 'd-gridline')).join('') + T(160, 50, '정전 — 옆으로 길게 이은 칸', 'middle', 'd-txs') +
+    R(10, 110, 300, 50, 'd-floor-gs') + T(160, 140, '넓은 돌 마당(월대)', 'middle', 'd-txs') + R(150, 168, 20, 12, 'd-wall') + T(160, 196, '신문 · 대략', 'middle', 'd-txs'),
+  cruciform: () => P('M130 20H190V70H290V110H190V180H130V110H30V70H130Z', 'd-floor-gs') + P('M130 20H190V70H290V110H190V180H130V110H30V70H130Z', 'd-wallthick') +
+    [40, 70, 100, 220, 250, 280].map(x => R(x - 4, 62, 8, 8, 'd-wall')).join('') + [40, 70, 100, 220, 250, 280].map(x => R(x - 4, 110, 8, 8, 'd-wall')).join('') +
+    T(160, 96, '가로 · 세로 엇갈림', 'middle', 'd-txs') + T(160, 14, '제단 쪽(동)', 'middle', 'd-txs') + T(160, 196, '입구(서) · 버팀벽 대략', 'middle', 'd-txs')
+});
+
 {
 /* ───────── 바탕 ───────── */
 const $ = s => document.querySelector(s);
@@ -1632,7 +1879,7 @@ const renderCols = () => {
       <label class="mini">정렬 <select id="sort"><option value="ko">가나다</option><option value="year">시대 순</option><option value="region">땅 순</option></select></label></div>` +
     (panelHits.length ? `<div class="hits">기능 ${panelHits.map(([k, p]) => `<button class="chip" data-panel="${k}">${esc(p.t)}</button>`).join('')}</div>` : '') +
     (L.length ? L.map(e => `<button class="item ${S.id === e.id ? 'on' : ''}" data-id="${e.id}"><span class="nm">${esc(e.ko)}</span><span class="sub">${esc(l2Of(e))} · ${esc(e.region)} · ${esc(eraOf(e.y))}</span>${e.kind === 'b' ? `<span class="v3 v-${esc(remainOf(e))}">${esc(remainOf(e))}</span>` : ''}</button>`).join('')
-      : `<div class="empty"><b>찾은 것 0</b><p>다른 이름(그 땅 이름 · 영어 이름)으로 찾거나 거르기를 푸세요. 실린 갈래: 난방 · 목욕 · 성곽 · 도성(쓰임 · 기술 두 축).</p>${hint}<button class="chip" id="clr">찾기 · 거르기 모두 풀기</button></div>`);
+      : `<div class="empty"><b>찾은 것 0</b><p>다른 이름(그 땅 이름 · 영어 이름)으로 찾거나 거르기를 푸세요. 실린 갈래: 난방 · 목욕 · 성곽 · 도성 · 종교(쓰임 · 기술 두 축).</p>${hint}<button class="chip" id="clr">찾기 · 거르기 모두 풀기</button></div>`);
   $('#sort').value = S.sort;
   /* 위 거르기 드롭다운 — 값마다 수 */
   const fdef = [['remain', '남아 있음', ['확인됨', '확인 전', '없음', '해당 없음'], remainOf], ['restore', '복원', ['원래대로', '고쳐 지음', '새로 지음', '그림 · 모형만', '해당 없음', '모름'], restoreOf], ['region', '큰 땅', REGIONS, e => e.region], ['era', '시대', ERAS.map(e => e[0]), e => eraOf(e.y)]];
@@ -1695,6 +1942,7 @@ const renderCard = () => {
   const memo = store.get('memo:' + e.id, '');
   $('#card').innerHTML = head + figs + rest +
     `<section><h4>고친 이력 <span class="m">옛 생각 → 새 근거 → 지금</span></h4>${histHTML(e.history)}</section>
+     ${e.views ? `<section><h4>두 견해 나란히 <span class="m">판정 없음 · 한쪽 편들기 없음</span></h4><div class="views"><div><b>믿는 사람의 말</b><p>${esc(e.views[0])}</p></div><div><b>학계의 말</b><p>${esc(e.views[1])}</p></div></div></section>` : ''}
      <section><h4>흔한 오해</h4>${mythHTML(e.myths)}</section>
      <section><h4>해 · 때</h4>${ev}</section>
      <section><h4>고리 <span class="m">다른 도구 열쇠</span></h4><p class="links">${e.links.map(l => `<span class="lk">${esc(l)}</span>`).join('')}</p></section>
@@ -1719,6 +1967,7 @@ const covReport = () => {
   const names = ALL.map(e => norm(e.ko + e.local + e.en + e.old + e.words + e.other));
   out.ref = Object.fromEntries(Object.entries(REF_NAMES).map(([k, arr]) => { const miss = arr.filter(n => { const key = norm(n.replace(/\(.*?\)/g, '')); return !names.some(h => h.includes(key)); }); return [k, { total: arr.length, miss }]; }));
   out.pairs = AXES.tech.list.filter(e => e.t1 === '지킴 부품'); out.pairMiss = out.pairs.filter(e => !e.pair).map(e => e.ko);
+  out.faith = AXES.use.list.filter(e => e.u1 === '종교'); out.faithMiss = out.faith.filter(e => !e.views || !e.views[0] || !e.views[1]).map(e => e.ko);
   out.noSubst = ALL.filter(e => !SUBST.some(r => r.v.some(v => norm(v).includes(norm(e.ko)) || norm(e.ko).includes(norm(v.replace(/\(.*?\)/g, '')))))).map(e => e.ko);
   out.boundary = [['쓰임이 학설로 갈림', 'greatbath'], ['쓰임이 학설로 갈림', 'temazcal'], ['건물인가 살림 기구인가', 'kotatsu'], ['한 건물인가 여럿인가', 'caracalla'], ['지은 것인가 고쳐 지은 것인가', 'gangnyeong'], ['목욕 + 다스림 겹침', 'onyang']];
   out.remain = countBy(AXES.use.list, remainOf); out.restore = countBy(AXES.use.list, restoreOf);
@@ -1795,6 +2044,7 @@ Object.assign(PROMPT_EN, {
   stepwell: 'the 11th-century Rani ki Vav stepwell in Gujarat, India: many levels of carved stone stairs and pillared pavilions descending deep into the ground to a well shaft'
 });
 if (typeof MORE_PROMPT !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT);
+if (typeof MORE_PROMPT4 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT4);
 const DEFENCE = e => e.u1 === '지킴 성곽' || ['지킴 부품', '다지기', '터 · 도시 짜기'].includes(e.t1) || e.id === 'seokchuk';
 const buildPrompt = (id, kind) => {
   const e = byId[id], body = PROMPT_EN[id] || e.en;
@@ -1830,8 +2080,8 @@ const PANELS = {
       const wide = innerWidth > 760, per = wide ? 1.15 : 3.4;
       const rows = REGIONS.map(r => {
         const es = ALL.filter(e => e.region === r && e.y != null).sort((a, b) => a.y - b.y), ends = [];
-        const lanes = es.map(e => { const x = xOf(e.y), w = e.ko.length * per + 3; let l = ends.findIndex(v => v <= x); if (l < 0) { l = ends.length; ends.push(0); } ends[l] = x + w; return [e, x, l]; });
-        return `<div class="tl-row"><span class="tl-k">${esc(r)} <b>${es.length}</b></span><div class="tl-track" style="min-height:${Math.max(1, ends.length) * 26 + 22}px">${ERAS.map(() => '<i></i>').join('')}${lanes.map(([e, x, l]) => `<button class="tl-dot ${e.kind}" style="left:${x.toFixed(1)}%;top:${20 + l * 26}px" data-id="${e.id}" title="${esc(e.ko)} · ${yearText(e.y)}">${esc(e.ko)}</button>`).join('')}</div></div>`;
+        const lanes = es.map(e => { const x = xOf(e.y), w = e.ko.length * per + 3, rt = x + w > 99, s0 = rt ? x - w : x; let l = ends.findIndex(v => v <= s0); if (l < 0) { l = ends.length; ends.push(0); } ends[l] = rt ? x + 1 : x + w; return [e, x, l, rt]; });
+        return `<div class="tl-row"><span class="tl-k">${esc(r)} <b>${es.length}</b></span><div class="tl-track" style="min-height:${Math.max(1, ends.length) * 26 + 22}px">${ERAS.map(() => '<i></i>').join('')}${lanes.map(([e, x, l, rt]) => `<button class="tl-dot ${e.kind}${rt ? ' rt' : ''}" style="left:${x.toFixed(1)}%;top:${20 + l * 26}px" data-id="${e.id}" title="${esc(e.ko)} · ${yearText(e.y)}">${esc(e.ko)}</button>`).join('')}</div></div>`;
       }).join('');
       return `<p class="lede">큰 땅마다 건물(●) · 기술(◆)이 처음 나타난 때. 시대 칸은 너비가 같고 칸 안에서만 해 비례입니다.</p><div class="tl"><div class="tl-row head"><span class="tl-k"></span><div class="tl-track">${ERAS.map(e => `<i>${e[0]}</i>`).join('')}</div></div>${rows}</div><p class="m">지도 겹(태초부터 지도 열쇠: 자리 · 시대 코드)은 단계 손잡이 「꺼짐」 — 이 판은 땅 × 시대로 대신 보입니다.</p>`;
     } },
@@ -1888,6 +2138,7 @@ const PANELS = {
         <h4>곁 축 「값 없음 · 모름 · 확인 전」 수(건물 ${c.use.n})</h4>${tbl(['곁 축', '수'], Object.entries(c.sideMissing).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`))}
         <h4>잣대 목록 맞댐 — 없는 이름 수</h4>${tbl(['갈래', '잣대 이름', '없는 수', '없는 이름'], Object.entries(c.ref).map(([k, v]) => `<tr><th>${k}</th><td>${v.total}</td><td>${v.miss.length}</td><td>${v.miss.map(esc).join(' · ')}</td></tr>`), 'stack')}
         <p class="m">잣대: 난방 · 목욕은 시범 갈래 이름 줄, 지킴 성곽은 이 도감이 고른 이름 23(공개 목록 받기 전). 세계유산 · 나라 문화유산 · 건축 용어집 맞댐은 공개 자료 받기 단계에서 합니다.</p>
+        <h4>종교 건물 두 견해 — 나란히 빠짐 ${ok(c.faithMiss.length)}</h4><p>종교 ${c.faith.length} · 두 견해 있음 ${c.faith.length - c.faithMiss.length}${c.faithMiss.length ? ' · 빠짐: ' + c.faithMiss.map(esc).join(' · ') : ''}</p>
         <h4>무기 도감 짝 — 짝 빠짐 ${ok(c.pairMiss.length)}</h4><p>지킴 부품 ${c.pairs.length} · 짝 있음 ${c.pairs.length - c.pairMiss.length}${c.pairMiss.length ? ' · 빠짐: ' + c.pairMiss.map(esc).join(' · ') : ''}</p>
         <h4>대입표에 없는 표제어 ${c.noSubst.length} / ${ALL.length}</h4><p class="m">${c.noSubst.map(esc).join(' · ')}</p>
         <h4>경계 사례</h4><ul class="notes">${c.boundary.map(([k, id]) => `<li>${esc(k)} — ${eBtn(id)}</li>`).join('')}</ul>

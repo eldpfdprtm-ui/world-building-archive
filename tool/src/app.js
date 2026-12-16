@@ -105,7 +105,7 @@ const renderCols = () => {
       <label class="mini">정렬 <select id="sort"><option value="ko">가나다</option><option value="year">시대 순</option><option value="region">땅 순</option></select></label></div>` +
     (panelHits.length ? `<div class="hits">기능 ${panelHits.map(([k, p]) => `<button class="chip" data-panel="${k}">${esc(p.t)}</button>`).join('')}</div>` : '') +
     (L.length ? L.map(e => `<button class="item ${S.id === e.id ? 'on' : ''}" data-id="${e.id}"><span class="nm">${esc(e.ko)}</span><span class="sub">${esc(l2Of(e))} · ${esc(e.region)} · ${esc(eraOf(e.y))}</span>${e.kind === 'b' ? `<span class="v3 v-${esc(remainOf(e))}">${esc(remainOf(e))}</span>` : ''}</button>`).join('')
-      : `<div class="empty"><b>찾은 것 0</b><p>다른 이름(그 땅 이름 · 영어 이름)으로 찾거나 거르기를 푸세요. 실린 갈래: 난방 · 목욕 · 성곽 · 도성(쓰임 · 기술 두 축).</p>${hint}<button class="chip" id="clr">찾기 · 거르기 모두 풀기</button></div>`);
+      : `<div class="empty"><b>찾은 것 0</b><p>다른 이름(그 땅 이름 · 영어 이름)으로 찾거나 거르기를 푸세요. 실린 갈래: 난방 · 목욕 · 성곽 · 도성 · 종교(쓰임 · 기술 두 축).</p>${hint}<button class="chip" id="clr">찾기 · 거르기 모두 풀기</button></div>`);
   $('#sort').value = S.sort;
   /* 위 거르기 드롭다운 — 값마다 수 */
   const fdef = [['remain', '남아 있음', ['확인됨', '확인 전', '없음', '해당 없음'], remainOf], ['restore', '복원', ['원래대로', '고쳐 지음', '새로 지음', '그림 · 모형만', '해당 없음', '모름'], restoreOf], ['region', '큰 땅', REGIONS, e => e.region], ['era', '시대', ERAS.map(e => e[0]), e => eraOf(e.y)]];
@@ -168,6 +168,7 @@ const renderCard = () => {
   const memo = store.get('memo:' + e.id, '');
   $('#card').innerHTML = head + figs + rest +
     `<section><h4>고친 이력 <span class="m">옛 생각 → 새 근거 → 지금</span></h4>${histHTML(e.history)}</section>
+     ${e.views ? `<section><h4>두 견해 나란히 <span class="m">판정 없음 · 한쪽 편들기 없음</span></h4><div class="views"><div><b>믿는 사람의 말</b><p>${esc(e.views[0])}</p></div><div><b>학계의 말</b><p>${esc(e.views[1])}</p></div></div></section>` : ''}
      <section><h4>흔한 오해</h4>${mythHTML(e.myths)}</section>
      <section><h4>해 · 때</h4>${ev}</section>
      <section><h4>고리 <span class="m">다른 도구 열쇠</span></h4><p class="links">${e.links.map(l => `<span class="lk">${esc(l)}</span>`).join('')}</p></section>
@@ -192,6 +193,7 @@ const covReport = () => {
   const names = ALL.map(e => norm(e.ko + e.local + e.en + e.old + e.words + e.other));
   out.ref = Object.fromEntries(Object.entries(REF_NAMES).map(([k, arr]) => { const miss = arr.filter(n => { const key = norm(n.replace(/\(.*?\)/g, '')); return !names.some(h => h.includes(key)); }); return [k, { total: arr.length, miss }]; }));
   out.pairs = AXES.tech.list.filter(e => e.t1 === '지킴 부품'); out.pairMiss = out.pairs.filter(e => !e.pair).map(e => e.ko);
+  out.faith = AXES.use.list.filter(e => e.u1 === '종교'); out.faithMiss = out.faith.filter(e => !e.views || !e.views[0] || !e.views[1]).map(e => e.ko);
   out.noSubst = ALL.filter(e => !SUBST.some(r => r.v.some(v => norm(v).includes(norm(e.ko)) || norm(e.ko).includes(norm(v.replace(/\(.*?\)/g, '')))))).map(e => e.ko);
   out.boundary = [['쓰임이 학설로 갈림', 'greatbath'], ['쓰임이 학설로 갈림', 'temazcal'], ['건물인가 살림 기구인가', 'kotatsu'], ['한 건물인가 여럿인가', 'caracalla'], ['지은 것인가 고쳐 지은 것인가', 'gangnyeong'], ['목욕 + 다스림 겹침', 'onyang']];
   out.remain = countBy(AXES.use.list, remainOf); out.restore = countBy(AXES.use.list, restoreOf);
@@ -268,6 +270,7 @@ Object.assign(PROMPT_EN, {
   stepwell: 'the 11th-century Rani ki Vav stepwell in Gujarat, India: many levels of carved stone stairs and pillared pavilions descending deep into the ground to a well shaft'
 });
 if (typeof MORE_PROMPT !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT);
+if (typeof MORE_PROMPT4 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT4);
 const DEFENCE = e => e.u1 === '지킴 성곽' || ['지킴 부품', '다지기', '터 · 도시 짜기'].includes(e.t1) || e.id === 'seokchuk';
 const buildPrompt = (id, kind) => {
   const e = byId[id], body = PROMPT_EN[id] || e.en;
@@ -303,8 +306,8 @@ const PANELS = {
       const wide = innerWidth > 760, per = wide ? 1.15 : 3.4;
       const rows = REGIONS.map(r => {
         const es = ALL.filter(e => e.region === r && e.y != null).sort((a, b) => a.y - b.y), ends = [];
-        const lanes = es.map(e => { const x = xOf(e.y), w = e.ko.length * per + 3; let l = ends.findIndex(v => v <= x); if (l < 0) { l = ends.length; ends.push(0); } ends[l] = x + w; return [e, x, l]; });
-        return `<div class="tl-row"><span class="tl-k">${esc(r)} <b>${es.length}</b></span><div class="tl-track" style="min-height:${Math.max(1, ends.length) * 26 + 22}px">${ERAS.map(() => '<i></i>').join('')}${lanes.map(([e, x, l]) => `<button class="tl-dot ${e.kind}" style="left:${x.toFixed(1)}%;top:${20 + l * 26}px" data-id="${e.id}" title="${esc(e.ko)} · ${yearText(e.y)}">${esc(e.ko)}</button>`).join('')}</div></div>`;
+        const lanes = es.map(e => { const x = xOf(e.y), w = e.ko.length * per + 3, rt = x + w > 99, s0 = rt ? x - w : x; let l = ends.findIndex(v => v <= s0); if (l < 0) { l = ends.length; ends.push(0); } ends[l] = rt ? x + 1 : x + w; return [e, x, l, rt]; });
+        return `<div class="tl-row"><span class="tl-k">${esc(r)} <b>${es.length}</b></span><div class="tl-track" style="min-height:${Math.max(1, ends.length) * 26 + 22}px">${ERAS.map(() => '<i></i>').join('')}${lanes.map(([e, x, l, rt]) => `<button class="tl-dot ${e.kind}${rt ? ' rt' : ''}" style="left:${x.toFixed(1)}%;top:${20 + l * 26}px" data-id="${e.id}" title="${esc(e.ko)} · ${yearText(e.y)}">${esc(e.ko)}</button>`).join('')}</div></div>`;
       }).join('');
       return `<p class="lede">큰 땅마다 건물(●) · 기술(◆)이 처음 나타난 때. 시대 칸은 너비가 같고 칸 안에서만 해 비례입니다.</p><div class="tl"><div class="tl-row head"><span class="tl-k"></span><div class="tl-track">${ERAS.map(e => `<i>${e[0]}</i>`).join('')}</div></div>${rows}</div><p class="m">지도 겹(태초부터 지도 열쇠: 자리 · 시대 코드)은 단계 손잡이 「꺼짐」 — 이 판은 땅 × 시대로 대신 보입니다.</p>`;
     } },
@@ -361,6 +364,7 @@ const PANELS = {
         <h4>곁 축 「값 없음 · 모름 · 확인 전」 수(건물 ${c.use.n})</h4>${tbl(['곁 축', '수'], Object.entries(c.sideMissing).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`))}
         <h4>잣대 목록 맞댐 — 없는 이름 수</h4>${tbl(['갈래', '잣대 이름', '없는 수', '없는 이름'], Object.entries(c.ref).map(([k, v]) => `<tr><th>${k}</th><td>${v.total}</td><td>${v.miss.length}</td><td>${v.miss.map(esc).join(' · ')}</td></tr>`), 'stack')}
         <p class="m">잣대: 난방 · 목욕은 시범 갈래 이름 줄, 지킴 성곽은 이 도감이 고른 이름 23(공개 목록 받기 전). 세계유산 · 나라 문화유산 · 건축 용어집 맞댐은 공개 자료 받기 단계에서 합니다.</p>
+        <h4>종교 건물 두 견해 — 나란히 빠짐 ${ok(c.faithMiss.length)}</h4><p>종교 ${c.faith.length} · 두 견해 있음 ${c.faith.length - c.faithMiss.length}${c.faithMiss.length ? ' · 빠짐: ' + c.faithMiss.map(esc).join(' · ') : ''}</p>
         <h4>무기 도감 짝 — 짝 빠짐 ${ok(c.pairMiss.length)}</h4><p>지킴 부품 ${c.pairs.length} · 짝 있음 ${c.pairs.length - c.pairMiss.length}${c.pairMiss.length ? ' · 빠짐: ' + c.pairMiss.map(esc).join(' · ') : ''}</p>
         <h4>대입표에 없는 표제어 ${c.noSubst.length} / ${ALL.length}</h4><p class="m">${c.noSubst.map(esc).join(' · ')}</p>
         <h4>경계 사례</h4><ul class="notes">${c.boundary.map(([k, id]) => `<li>${esc(k)} — ${eBtn(id)}</li>`).join('')}</ul>
