@@ -248,9 +248,30 @@ const PROMPT_EN = {
   aqueduct: 'a Roman aqueduct supplying water to a public bath'
 };
 const STYLE = { 복원: 'Style: architectural reconstruction illustration, watercolour washes with fine ink lines, soft overcast daylight, plain off-white paper background.', 단면: 'Style: clean architectural cutaway cross-section drawing, fine black ink lines with flat muted colour fills, even flat lighting, plain white background.', 평면: 'Style: top-down architectural floor plan drawing, fine black ink lines with flat muted colour fills, even flat lighting, plain white background.' };
+Object.assign(PROMPT_EN, {
+  hwaseong: 'the 18th-century Korean fortress wall of Hwaseong in Suwon: a long stone-and-brick wall with crenellated parapets following a low hill, a large two-storey wooden gate tower with curved tiled roofs, a half-moon brick enclosure in front of the gate',
+  seoulwall: 'the Joseon-dynasty city wall of Hanyang (Seoul): a stone wall running along forested granite ridges, low parapets on top, a wooden gate pavilion with a curved tiled roof on a stone arch',
+  namhansan: 'the Korean mountain fortress of Namhansanseong: a stone wall winding over wooded mountain ridges, a small arched gate with a wooden pavilion, a temporary palace of wooden halls inside a basin',
+  naganeup: 'the Korean walled town of Nagan: a low stone wall around a village of thatched-roof houses with earthen walls, a gate pavilion, rice fields outside',
+  pungnap: 'the Baekje rammed-earth city wall of Pungnap beside the Han River around the 3rd century: a very wide, gently sloping earthen rampart built of compacted layers, a timber palisade on top, reeds by the river',
+  greatwall: 'a Ming-dynasty section of the Great Wall of China: a brick-faced wall with crenellations following steep mountain ridges, square watchtowers at intervals, haze over far ridges',
+  theodosian: 'the 5th-century land walls of Constantinople: a wide moat, a lower outer wall and a tall inner wall with square and polygonal towers of alternating stone and brick bands',
+  carcassonne: 'the medieval double-walled citadel of Carcassonne on a hill: two rings of stone walls with many round towers with pointed conical roofs, a narrow open strip between the walls',
+  himeji: 'Himeji Castle in Japan: a white plastered multi-storey wooden keep with layered tiled roofs and curved gables, on steep sloping stone bases, smaller turrets around',
+  changan: 'the planned Sui–Tang capital of Chang\'an seen from above: a vast rectangular rammed-earth wall enclosing a strict grid of walled wards, a very wide central avenue running north to the palace',
+  baghdad: 'the 8th-century Round City of Baghdad seen from above: two concentric circular mud-brick walls with four gates, straight roads to a central palace and mosque, the Tigris river beside it',
+  bongsudae: 'a Joseon-dynasty beacon station on a mountain top in Korea: five low stone chimney mounds in a row on a stone platform, pine trees, city below',
+  motte: 'an 11th-century motte-and-bailey castle: a steep earthen mound with a wooden tower on top, a lower enclosed courtyard with timber buildings, a timber palisade and a ditch around',
+  greekbath: 'an ancient Greek public bath of the 5th century BCE: a round domed room (tholos) with stone hip-bath tubs set around the wall, a small water-heating room beside it',
+  sento: 'a traditional Japanese neighbourhood public bath (sento): a wooden building with a curved temple-like roof, inside a large tiled bath with a big mural of Mount Fuji on the back wall',
+  mikveh: 'an ancient Jewish ritual immersion pool (mikveh) cut into rock: a stepped stone staircase leading down into a plaster-lined pool of still water',
+  stepwell: 'the 11th-century Rani ki Vav stepwell in Gujarat, India: many levels of carved stone stairs and pillared pavilions descending deep into the ground to a well shaft'
+});
+const DEFENCE = e => e.u1 === '지킴 성곽' || ['지킴 부품', '다지기', '터 · 도시 짜기'].includes(e.t1) || e.id === 'seokchuk';
 const buildPrompt = (id, kind) => {
   const e = byId[id], body = PROMPT_EN[id] || e.en;
-  const what = kind === '복원' ? `A reconstruction view of ${body}.` : kind === '단면' ? `A cutaway cross-section showing how ${body} works, with heat, smoke and water paths shown by simple arrows.` : `A floor plan of ${body}, showing the order of rooms.`;
+  const how = DEFENCE(e) ? `A cutaway cross-section showing how ${body} is built, with wall layers and parts shown simply. No weapons and no fighting.` : `A cutaway cross-section showing how ${body} works, with heat, smoke and water paths shown by simple arrows.`;
+  const what = kind === '복원' ? `A reconstruction view of ${body}.` : kind === '단면' ? how : `A floor plan of ${body}, showing the order of rooms.`;
   return `${what} ${STYLE[kind]} The scene shows only the building and its setting, with no people. All areas are left without lettering, numbers or logos so that the tool can add its own labels later. Aspect ratio 4:3, landscape.`;
 };
 const FIXES = ['글자가 나옴 → Remove all lettering, numbers and signs from the image.', '사람이 나옴 → Remove all people and figures from the image.', '꼴이 다름 → Make the building shape match the description more closely.', '너무 복잡함 → Simplify the drawing and reduce small details.', '색이 진함 → Make the colours lighter and more muted.', '비율이 틀림 → Recompose the image in a 4:3 landscape frame.'].map(s => s + ' Keep everything else exactly the same.');
@@ -338,7 +359,7 @@ const PANELS = {
       return `<h4>두 첫 축 덮기</h4>${tbl(['축', '표제어', '축에 안 든 것', '확인 전', '20 넘는 칸'], ['use', 'tech'].map(a => `<tr><th>${AXES[a].name}</th><td>${c[a].n}</td><td>${ok(c[a].miss.length)}</td><td>${c[a].unk}</td><td>${ok(c[a].over20)}</td></tr>`))}
         <h4>곁 축 「값 없음 · 모름 · 확인 전」 수(건물 ${c.use.n})</h4>${tbl(['곁 축', '수'], Object.entries(c.sideMissing).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`))}
         <h4>잣대 목록 맞댐 — 없는 이름 수</h4>${tbl(['갈래', '잣대 이름', '없는 수', '없는 이름'], Object.entries(c.ref).map(([k, v]) => `<tr><th>${k}</th><td>${v.total}</td><td>${v.miss.length}</td><td>${v.miss.map(esc).join(' · ')}</td></tr>`), 'stack')}
-        <p class="m">잣대: 시범 갈래 이름 줄(세계유산 · 나라 문화유산 · 건축 용어집 맞댐은 공개 자료 받기 단계에서).</p>
+        <p class="m">잣대: 난방 · 목욕은 시범 갈래 이름 줄, 지킴 성곽은 이 도감이 고른 이름 23(공개 목록 받기 전). 세계유산 · 나라 문화유산 · 건축 용어집 맞댐은 공개 자료 받기 단계에서 합니다.</p>
         <h4>무기 도감 짝 — 짝 빠짐 ${ok(c.pairMiss.length)}</h4><p>지킴 부품 ${c.pairs.length} · 짝 있음 ${c.pairs.length - c.pairMiss.length}${c.pairMiss.length ? ' · 빠짐: ' + c.pairMiss.map(esc).join(' · ') : ''}</p>
         <h4>대입표에 없는 표제어 ${c.noSubst.length} / ${ALL.length}</h4><p class="m">${c.noSubst.map(esc).join(' · ')}</p>
         <h4>경계 사례</h4><ul class="notes">${c.boundary.map(([k, id]) => `<li>${esc(k)} — ${eBtn(id)}</li>`).join('')}</ul>

@@ -274,12 +274,12 @@ Object.assign(PLAN, {
     [45, 135, 225, 315].map(a => { const r = a * Math.PI / 180, x = 160 + 84 * Math.cos(r), y = 100 + 84 * Math.sin(r), x2 = 160 + 30 * Math.cos(r), y2 = 100 + 30 * Math.sin(r); return L(x, y, x2, y2, 'd-road2') + R(x - 6, y - 6, 12, 12, 'd-wall'); }).join('') +
     T(160, 196, '둥근 두 겹 성벽 · 문 넷 · 터 사라짐 — 기록 바탕 짐작', 'middle', 'd-txs'),
   hwaseong: () => P('M60 150C40 110 60 60 110 40C150 24 200 30 230 50C270 76 280 120 250 160C220 186 120 186 60 150Z', 'd-floor-gs') +
-    P('M170 10C168 60 176 120 172 196', 'd-watl0') + T(178, 22, '수원천', 'start', 'd-txs') + R(164, 32, 14, 10, 'd-wall') + T(150, 26, '북수문', 'end', 'd-txs') +
-    [[150, 34, '장안문(북)'], [150, 176, '팔달문(남)'], [52, 110, '화서문(서)'], [262, 104, '창룡문(동)']].map(([x, y, s]) => R(x - 6, y - 5, 12, 10, 'd-wall') + T(x, y + (y > 150 ? 18 : y < 40 ? -8 : 20), s, 'middle', 'd-txs')).join('') +
+    P('M170 10C168 60 176 120 172 196', 'd-watl0') + T(178, 22, '수원천', 'start', 'd-txs') + R(165, 40, 14, 10, 'd-wall') + T(186, 48, '북수문', 'start', 'd-txs') +
+    [[132, 36, '장안문(북)', 0, -10], [150, 178, '팔달문(남)', 0, 18], [52, 112, '화서문(서)', 0, 20], [264, 104, '창룡문(동)', 0, 20]].map(([x, y, s, dx, dy]) => R(x - 6, y - 5, 12, 10, 'd-wall') + T(x + dx, y + dy, s, 'middle', 'd-txs')).join('') +
     R(96, 100, 40, 26, 'd-floor2') + T(116, 118, '행궁', 'middle', 'd-txs') + P('M70 140C80 120 90 110 96 100', 'd-hill') + T(60, 80, '팔달산 쪽', 'middle', 'd-txs') + T(240, 186, '모양 · 자리 대략', 'middle', 'd-txs'),
   seoulwall: () => P('M70 120C60 70 110 30 160 26C220 22 270 60 262 110C256 160 200 180 150 176C100 172 74 150 70 120Z', 'd-floor-gs') +
-    [[160, 22, '백악(북)'], [272, 96, '낙산(동)'], [150, 194, '남산(남)'], [46, 110, '인왕(서)']].map(([x, y, s]) => T(x, y, s, 'middle', 'd-txs')).join('') +
-    [[160, 176, '숭례문'], [258, 132, '흥인지문'], [72, 96, '돈의문 터'], [196, 30, '숙정문']].map(([x, y, s], i) => R(x - 5, y - 5, 10, 10, i === 2 ? 'd-floor-gs' : 'd-wall') + T(x, y + 16, s, 'middle', 'd-txs')).join('') +
+    [[150, 16, '백악(북)'], [290, 92, '낙산(동)'], [214, 192, '남산(남)'], [30, 120, '인왕(서)']].map(([x, y, s]) => T(x, y, s, 'middle', 'd-txs')).join('') +
+    [[150, 176, '숭례문', 0, 16], [258, 132, '흥인지문', 0, 16], [72, 96, '돈의문 터', 8, -10], [196, 30, '숙정문', 0, 16]].map(([x, y, s, dx, dy], i) => R(x - 5, y - 5, 10, 10, i === 2 ? 'd-floor-gs' : 'd-wall') + T(x + dx, y + dy, s, i === 2 ? 'start' : 'middle', 'd-txs')).join('') +
     R(140, 50, 40, 30, 'd-floor2') + T(160, 70, '경복궁', 'middle', 'd-txs') + T(160, 120, '산 능선을 따라 두름 · 대략', 'middle', 'd-txs'),
   namhan: () => P('M40 110C40 60 100 30 160 34C230 36 290 70 282 120C276 170 200 182 150 176C90 170 40 150 40 110Z', 'd-floor-gs') + P('M60 70l30 -30 30 30M200 60l30 -24 30 30', 'd-hill') +
     R(140, 96, 44, 28, 'd-floor2') + T(162, 114, '행궁', 'middle', 'd-txs') + [[150, 176, '남문'], [282, 120, '동문'], [40, 110, '서문'], [160, 34, '북문']].map(([x, y, s]) => R(x - 5, y - 5, 10, 10, 'd-wall') + T(x, y + (y > 150 ? 16 : -10), s, 'middle', 'd-txs')).join('') +
@@ -303,13 +303,13 @@ const CASTLE_BOARD = kind => {
     : P('M120 160L130 60H160L170 160Z', 'd-wall') + STONES(122, 62, 12, 98, 7) + STONES(156, 62, 12, 98, 7) + T(176, 176, '양쪽 면 쌓음(협축)', 'start', 'd-txs');
   const top = hill ? P('M160 50V34H166V42H174V34H180V50', 'd-wall') : P('M130 60V44H136V52H144V44H150V60', 'd-wall');
   const sec = ground + moat + wall + top + LBL(hill ? 170 : 140, 24, '여장', 'yeojang') + LBL(hill ? 230 : 230, hill ? 70 : 100, '성벽 쌓기', 'seokchuk') + T(20, 20, '성 밖', 'start') + T(300, 20, '성 안', 'end');
-  const plan = `<g transform="translate(330 0)">${R(0, 0, 310, 230, 'd-floor2-n')}${R(0, 70, 310, 18, 'd-wall')}${R(141, 70, 28, 18, 'd-air')}
+  const plan = `<g>${R(0, 0, 310, 230, 'd-floor2-n')}${R(0, 70, 310, 18, 'd-wall')}${R(141, 70, 28, 18, 'd-air')}
     ${P('M105 88A50 54 0 0 0 205 88', 'd-wallthick')}${R(100, 88, 22, 26, 'd-wall')}${R(188, 88, 22, 26, 'd-wall')}${R(250, 88, 36, 34, 'd-wall')}
     ${flat ? P('M0 186C80 176 230 176 310 186', 'd-watband') : water ? R(0, 150, 310, 80, 'd-wat') : ''}
     ${P('M30 0C40 30 34 60 40 70', 'd-watl0')}${T(48, 20, '성 안 물길', 'start', 'd-txs')}
     ${LBL(155, 60, '성문', 'gate')}${LBL(155, 140, '옹성', 'ongseong')}${LBL(70, 112, '적대', 'jeokdae')}${LBL(268, 140, '치', 'chi')}${flat ? LBL(155, 200, '해자', 'moat') : ''}${LBL(40, 52, '수문', 'gate', 'start')}
     ${T(296, 16, '평면', 'end', 'd-txs')}</g>`;
-  return `<svg viewBox="0 0 640 230" role="img" aria-label="성 단면 판">${sec}${plan}<text x="160" y="228" text-anchor="middle" class="d-txs">단면</text></svg>`;
+  return `<div class="boardpair"><svg viewBox="0 0 320 230" role="img" aria-label="성 단면">${sec}<text x="160" y="228" text-anchor="middle" class="d-txs">단면</text></svg><svg viewBox="0 0 310 230" role="img" aria-label="성 평면">${plan}</svg></div>`;
 };
 
 /* 2판 · 목욕 갈래 더함 */
