@@ -3,10 +3,15 @@ from pathlib import Path
 
 src = Path(__file__).parent / 'src'
 html = (src / 'shell.html').read_text(encoding='utf-8')
-for mark, name in (('/*DATA*/', 'data.js'), ('/*SVG*/', 'svg.js'), ('/*APP*/', 'app.js')):
-    html = html.replace(mark, (src / name).read_text(encoding='utf-8'))
+for mark, name in (('/*DATA*/', 'data.js'), ('/*DATA*/', None), ('/*SVG*/', 'svg.js'), ('/*APP*/', 'app.js')):
+    if name is None:
+        continue
+    body = (src / name).read_text(encoding='utf-8')
+    if name == 'data.js':
+        body += '\n' + (src / 'data2.js').read_text(encoding='utf-8')
+    html = html.replace(mark, body)
 out = Path(__file__).parent / 'index.html'
 out.write_text(html, encoding='utf-8')
 dist = Path(__file__).parent / 'dist'; dist.mkdir(exist_ok=True)
-(dist / '집성곽건축도감_1판_내부.html').write_text(html, encoding='utf-8')
+(dist / '집성곽건축도감_2판_내부.html').write_text(html, encoding='utf-8')
 print(out, len(html.encode('utf-8')), 'bytes')

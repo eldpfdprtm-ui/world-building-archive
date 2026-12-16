@@ -105,7 +105,7 @@ const renderCols = () => {
       <label class="mini">정렬 <select id="sort"><option value="ko">가나다</option><option value="year">시대 순</option><option value="region">땅 순</option></select></label></div>` +
     (panelHits.length ? `<div class="hits">기능 ${panelHits.map(([k, p]) => `<button class="chip" data-panel="${k}">${esc(p.t)}</button>`).join('')}</div>` : '') +
     (L.length ? L.map(e => `<button class="item ${S.id === e.id ? 'on' : ''}" data-id="${e.id}"><span class="nm">${esc(e.ko)}</span><span class="sub">${esc(l2Of(e))} · ${esc(e.region)} · ${esc(eraOf(e.y))}</span>${e.kind === 'b' ? `<span class="v3 v-${esc(remainOf(e))}">${esc(remainOf(e))}</span>` : ''}</button>`).join('')
-      : `<div class="empty"><b>찾은 것 0</b><p>다른 이름(그 땅 이름 · 영어 이름)으로 찾거나 거르기를 푸세요. 실린 갈래: 난방 · 목욕(쓰임 · 기술 두 축).</p>${hint}<button class="chip" id="clr">찾기 · 거르기 모두 풀기</button></div>`);
+      : `<div class="empty"><b>찾은 것 0</b><p>다른 이름(그 땅 이름 · 영어 이름)으로 찾거나 거르기를 푸세요. 실린 갈래: 난방 · 목욕 · 성곽 · 도성(쓰임 · 기술 두 축).</p>${hint}<button class="chip" id="clr">찾기 · 거르기 모두 풀기</button></div>`);
   $('#sort').value = S.sort;
   /* 위 거르기 드롭다운 — 값마다 수 */
   const fdef = [['remain', '남아 있음', ['확인됨', '확인 전', '없음', '해당 없음'], remainOf], ['restore', '복원', ['원래대로', '고쳐 지음', '새로 지음', '그림 · 모형만', '해당 없음', '모름'], restoreOf], ['region', '큰 땅', REGIONS, e => e.region], ['era', '시대', ERAS.map(e => e[0]), e => eraOf(e.y)]];
@@ -151,7 +151,8 @@ const renderCard = () => {
     figs = `<div class="vchips" role="group" aria-label="그림 결">${views.map(([k, n]) => `<button class="chip ${S.view === k ? 'on' : ''}" data-view="${k}" aria-pressed="${S.view === k}">${n}</button>`).join('')}</div>
       <div class="figs ${S.view === 'four' ? 'four' : 'one'}">${S.view === 'four' ? parts.photo + parts.recon + parts.plan + parts.sec : parts[S.view]}</div>`;
   } else {
-    figs = `<div class="figs tech">${svgFig(DRAW[e.sec], '원리 단면', e)}<ol class="prin">${e.principle.map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>`;
+    const tf = [e.sec && DRAW[e.sec] ? svgFig(DRAW[e.sec], '원리 단면', e) : '', e.plan && PLAN[e.plan] ? svgFig(PLAN[e.plan], '평면', e) : ''].filter(Boolean).join('');
+    figs = `<div class="figs tech ${e.plan && e.sec ? 'two' : ''}">${tf}<ol class="prin">${e.principle.map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>`;
   }
   const rest = e.kind === 'b' ? `<dl class="fields">
       ${field('재료', e.material.join(' · '))}${field('짜임', e.structure.join(' · '))}${field('난방', e.heat)}${field('식힘', e.cool)}${field('물', e.water)}
@@ -161,7 +162,8 @@ const renderCard = () => {
       ${fieldH('쓴 기술', e.techs.length ? e.techs.map(t => `<button class="chip" data-id="${t}">${esc(byId[t].ko)}</button>`).join('') : '—')}</dl>`
     : `<dl class="fields">${field('쓴 땅', `${e.place} (${e.region})`)}${field('시대', e.era)}${field('기후 띠', e.climate)}${field('같은 일 다른 땅', e.other)}
       ${fieldH('쓴 건물', e.usedIn.length ? e.usedIn.map(b => `<button class="chip" data-id="${b}">${esc(byId[b].ko)}</button>`).join('') : '— (건물 표제어 아직 없음)')}
-      ${field('연료', e.fuel)}${fieldH('위험', esc(e.risk) + ' · <span class="m">그때 할 일은 재난 대처 길잡이</span>')}${field('식힘 짝', e.cool)}</dl>`;
+      ${field('연료', e.fuel)}${e.risk ? fieldH('위험', esc(e.risk) + ' · <span class="m">그때 할 일은 재난 대처 길잡이</span>') : ''}${field('식힘 짝', e.cool)}
+      ${e.pair ? fieldH('짝(공격 쪽)', `${esc(e.pair)} · <span class="m">공격 세부는 동서고금 무기 도감 · 여기는 뜻만</span>`) : ''}</dl>`;
   const ev = (e.events || []).length ? `<ul class="ev">${e.events.map(([y, m, t]) => `<li><b>${yearText(y)}${m ? '년 ' + m + '월' : '년'}</b> ${esc(t)}</li>`).join('')}</ul>` : '<p class="m">해가 적힌 일 없음 · 시대 칸만</p>';
   const memo = store.get('memo:' + e.id, '');
   $('#card').innerHTML = head + figs + rest +
@@ -189,6 +191,8 @@ const covReport = () => {
   out.sideMissing = Object.fromEntries(Object.entries(side).map(([k, f]) => [k, AXES.use.list.filter(e => { const v = e[f]; return !v || v === '모름' || v === '확인 전' || v === '—' || (Array.isArray(v) && !v.length); }).length]));
   const names = ALL.map(e => norm(e.ko + e.local + e.en + e.old + e.words + e.other));
   out.ref = Object.fromEntries(Object.entries(REF_NAMES).map(([k, arr]) => { const miss = arr.filter(n => { const key = norm(n.replace(/\(.*?\)/g, '')); return !names.some(h => h.includes(key)); }); return [k, { total: arr.length, miss }]; }));
+  out.pairs = AXES.tech.list.filter(e => e.t1 === '지킴 부품'); out.pairMiss = out.pairs.filter(e => !e.pair).map(e => e.ko);
+  out.noSubst = ALL.filter(e => !SUBST.some(r => r.v.some(v => norm(v).includes(norm(e.ko)) || norm(e.ko).includes(norm(v.replace(/\(.*?\)/g, '')))))).map(e => e.ko);
   out.boundary = [['쓰임이 학설로 갈림', 'greatbath'], ['쓰임이 학설로 갈림', 'temazcal'], ['건물인가 살림 기구인가', 'kotatsu'], ['한 건물인가 여럿인가', 'caracalla'], ['지은 것인가 고쳐 지은 것인가', 'gangnyeong'], ['목욕 + 다스림 겹침', 'onyang']];
   out.remain = countBy(AXES.use.list, remainOf); out.restore = countBy(AXES.use.list, restoreOf);
   return out;
@@ -252,6 +256,16 @@ const buildPrompt = (id, kind) => {
 const FIXES = ['글자가 나옴 → Remove all lettering, numbers and signs from the image.', '사람이 나옴 → Remove all people and figures from the image.', '꼴이 다름 → Make the building shape match the description more closely.', '너무 복잡함 → Simplify the drawing and reduce small details.', '색이 진함 → Make the colours lighter and more muted.', '비율이 틀림 → Recompose the image in a 4:3 landscape frame.'].map(s => s + ' Keep everything else exactly the same.');
 
 const PANELS = {
+  castle: { t: '성 단면 판', k: '성곽 성벽 옹성 해자 치 적대 성문 단면 산성 읍성', r: () => {
+      const k = store.get('castleKind', 'flat');
+      const parts = AXES.tech.list.filter(e => ['지킴 부품', '다지기'].includes(e.t1) || e.id === 'seokchuk');
+      const forts = AXES.use.list.filter(e => e.u1 === '지킴 성곽');
+      return `<p class="lede">성벽 · 성문 · 옹성 · 적대 · 치 · 해자를 한 판에 둡니다. 이름표를 누르면 그 기술 한 장이 열립니다.</p>
+        <div class="vchips">${[['flat', '평지 성'], ['hill', '산성'], ['water', '물가 성']].map(([v, n]) => `<button class="chip ${k === v ? 'on' : ''}" data-ck="${v}" aria-pressed="${k === v}">${n}</button>`).join('')}</div>
+        <div class="board">${CASTLE_BOARD(k)}</div><p class="m">짓는 도면 아님 · 비례 대략 · 평지 · 산 · 물가 성의 흔한 꼴을 견줌(성마다 다름)</p>
+        <h4>부품 · 짝(공격 쪽은 뜻만)</h4>${tbl(['부품', '무엇을 막나', '짝(공격 쪽)', '쓴 성'], parts.map(e => `<tr><th>${eBtn(e.id)}</th><td>${esc(e.solves)}</td><td>${esc(e.pair || '—')}</td><td>${(e.usedIn || []).map(eBtn).join('') || '—'}</td></tr>`), 'stack')}
+        <h4>성 견줌 — 자리 · 재료 · 남아 있음</h4>${tbl(['성', '꼴', '자리', '재료', '남아 있음', '복원'], forts.map(e => `<tr><th>${eBtn(e.id)}</th><td>${esc(e.u2)}</td><td>${esc(e.site || '—')}</td><td>${esc(e.material.join(' · '))}</td><td>${tagV(e.remain[0])}</td><td>${esc(e.restore[0])}</td></tr>`), 'stack')}`;
+    } },
   compare: { t: '난방 · 식힘 견줌 판', k: '난방 견줌 식힘 비교', r: () => `<p class="lede">데우는 자리 · 연료 · 열을 품는 시간 · 불 · 연기를 한 판에 견줍니다. 식힘 줄은 더운 땅의 꼴입니다.</p>` +
       tbl(['방식', '데우는 자리', '연료', '열 품음', '불 · 연기', '쓴 땅', '기후 띠'], COMPARE.map(c => `<tr><th>${c.id ? `<button class="lnk" data-id="${c.id}">${esc(c.k)}</button>` : esc(c.k)}</th><td>${esc(c.at)}</td><td>${esc(c.fuel)}</td><td>${esc(c.keep)}</td><td>${esc(c.fire)}</td><td>${esc(c.where)}</td><td>${esc(c.band)}</td></tr>`), 'stack') +
       `<p class="m">함께 나타남만 적음 — 「기후 때문에 이 꼴」 단정 없음(기후 · 재료 · 기술 · 돈 · 믿음이 함께).</p>` },
@@ -325,6 +339,8 @@ const PANELS = {
         <h4>곁 축 「값 없음 · 모름 · 확인 전」 수(건물 ${c.use.n})</h4>${tbl(['곁 축', '수'], Object.entries(c.sideMissing).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`))}
         <h4>잣대 목록 맞댐 — 없는 이름 수</h4>${tbl(['갈래', '잣대 이름', '없는 수', '없는 이름'], Object.entries(c.ref).map(([k, v]) => `<tr><th>${k}</th><td>${v.total}</td><td>${v.miss.length}</td><td>${v.miss.map(esc).join(' · ')}</td></tr>`), 'stack')}
         <p class="m">잣대: 시범 갈래 이름 줄(세계유산 · 나라 문화유산 · 건축 용어집 맞댐은 공개 자료 받기 단계에서).</p>
+        <h4>무기 도감 짝 — 짝 빠짐 ${ok(c.pairMiss.length)}</h4><p>지킴 부품 ${c.pairs.length} · 짝 있음 ${c.pairs.length - c.pairMiss.length}${c.pairMiss.length ? ' · 빠짐: ' + c.pairMiss.map(esc).join(' · ') : ''}</p>
+        <h4>대입표에 없는 표제어 ${c.noSubst.length} / ${ALL.length}</h4><p class="m">${c.noSubst.map(esc).join(' · ')}</p>
         <h4>경계 사례</h4><ul class="notes">${c.boundary.map(([k, id]) => `<li>${esc(k)} — ${eBtn(id)}</li>`).join('')}</ul>
         <h4>남아 있음 · 복원 가름 셈</h4><p>남아 있음: ${Object.entries(c.remain).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}<br>복원: ${Object.entries(c.restore).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}</p>
         <h4>단계 손잡이</h4>${tbl(['기능', '지금 단계', '덧붙임'], DIALS.map(([a, b, d]) => `<tr><th>${esc(a)}</th><td><span class="dial d-${b === '꺼짐' ? 0 : 1}">${esc(b)}</span></td><td>${esc(d)}</td></tr>`), 'stack')}`;
@@ -383,13 +399,14 @@ const drawCrop = () => {
 
 /* ───────── 누름 ───────── */
 document.addEventListener('click', ev => {
-  const b = ev.target.closest('button, [data-crumb]'); if (!b) return;
+  const b = ev.target.closest('button, [data-crumb], [data-id]'); if (!b) return;
   const d = b.dataset;
   if (d.axis) go({ axis: d.axis, l1: null, l2: null, id: null });
   else if ('l1' in d) go({ l1: d.l1 || null, l2: null, id: null });
   else if ('l2' in d) go({ l2: d.l2 || null, id: null });
   else if (d.id) openEntry(d.id);
   else if (d.view) go({ view: d.view });
+  else if (d.ck) { store.set('castleKind', d.ck); render(); }
   else if (d.panel) go({ panel: S.panel === d.panel ? null : d.panel });
   else if (d.crumb) go(d.crumb === 'axis' ? { l1: null, l2: null } : d.crumb === 'l1' ? { l2: null } : {});
   else if (d.copyprompt) { const [id, k] = d.copyprompt.split(':'); copy(buildPrompt(id, k)); }
@@ -454,7 +471,7 @@ document.addEventListener('change', ev => {
   else if (t.id === 'cvU') conv();
   else if (t.dataset.up && t.files[0]) openCrop(t.dataset.up, t.files[0]);
 });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && S.panel) go({ panel: null }); if (ev.key === 'Enter' && ev.target.id === 'q') { const L = listNow(); if (L[0]) openEntry(L[0].id); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.classList && ev.target.classList.contains('d-lbl')) { openEntry(ev.target.dataset.id); return; } if (ev.key === 'Escape' && S.panel) go({ panel: null }); if (ev.key === 'Enter' && ev.target.id === 'q') { const L = listNow(); if (L[0]) openEntry(L[0].id); } });
 
 /* ───────── 시작 ───────── */
 applyCfg();

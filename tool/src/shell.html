@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>동서고금 집 · 성곽 · 건축 도감 · 1판 · 내부</title>
-<meta name="claude:search" content="동서고금의 집 · 성곽 · 목욕탕 · 난방 기술을 쓰임 축과 기술 축으로 나눠 찾는 건축 도감입니다. 세로 분류 칸에서 고르거나 찾기 칸에 이름을 치면 건물 한 장에 사진 · 복원 그림 · 평면 · 단면이 나란히 나오고, 남아 있음 · 복원 여부 · 출처 줄이 붙습니다. 온돌 · 하이포코스트 · 하맘 · 반야 같은 난방 · 목욕 갈래를 견줌 판 · 대입표 · 교차표 · 연표로 볼 수 있습니다. 건축 사전, 건축사 백과, 문화유산 목록과 비슷합니다.">
+<title>동서고금 집 · 성곽 · 건축 도감 · 2판 · 내부</title>
+<meta name="claude:search" content="동서고금의 집 · 성곽 · 도성 · 목욕탕 · 난방 기술과 성 부품(옹성 · 해자 · 치 · 여장)을 쓰임 축과 기술 축으로 나눠 찾는 건축 도감입니다. 세로 분류 칸에서 고르거나 찾기 칸에 이름을 치면 건물 한 장에 사진 · 복원 그림 · 평면 · 단면이 나란히 나오고, 남아 있음 · 복원 여부 · 출처 줄이 붙습니다. 온돌 · 하이포코스트 · 하맘 · 반야 같은 난방 · 목욕 갈래를 견줌 판 · 대입표 · 교차표 · 연표로 볼 수 있습니다. 건축 사전, 건축사 백과, 문화유산 목록과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -182,6 +182,14 @@ footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);
 .d-maru{fill:var(--maru);stroke:var(--ink);stroke-width:1}.d-maruline{stroke:var(--wood);stroke-width:.8}
 .d-path{fill:none;stroke:var(--muted);stroke-width:1.4;marker-end:url(#a-smk)}.d-axis{stroke:var(--muted);stroke-dasharray:6 4}.d-diag{stroke:var(--fire);stroke-dasharray:4 4}
 .d-drain{stroke:var(--water);stroke-width:2;stroke-dasharray:6 3}.d-drain2{fill:var(--water)}.d-wallline{stroke:var(--ink);stroke-width:2}.d-icon{fill:var(--fire-soft);stroke:var(--fire)}
+.d-earth2{fill:light-dark(#d9c8a8,#4b3f2c)}.d-earth3{fill:light-dark(#e6d6b8,#3d3326)}.d-earth4{fill:light-dark(#d8cfc0,#2e2a25)}.d-rubble{fill:var(--wall2)}
+.d-roof{fill:light-dark(#5f6b73,#7d8a93);stroke:var(--ink);stroke-width:.8}.d-roofsm{fill:light-dark(#d9c38f,#6b5a35);stroke:var(--ink);stroke-width:.6}
+.d-wallthick{fill:none;stroke:var(--wall2);stroke-width:12}.d-gap2{stroke:var(--panel);stroke-width:14}.d-gridline{stroke:var(--line);stroke-width:1.2}.d-road{fill:var(--fire-soft);stroke:none}.d-road2{stroke:var(--fire);stroke-width:2}
+.d-hill{fill:none;stroke:var(--muted);stroke-width:1.2}.d-watband{fill:none;stroke:var(--water);stroke-width:12;opacity:.5}.d-floor2-n{fill:var(--panel)}
+.d-lbl{cursor:pointer}.d-lblbox{fill:var(--bg);stroke:var(--fire);stroke-width:1.4}.d-lbltx{font-size:11px;fill:var(--fire);font-weight:700;font-family:"IBM Plex Sans KR",sans-serif}.d-lbl:hover .d-lblbox,.d-lbl:focus .d-lblbox{fill:var(--fire-soft)}
+.board svg{width:100%;height:auto;display:block;background:var(--panel);border-radius:10px}
+.figs.tech.two{grid-template-columns:repeat(2,minmax(0,1fr))}.figs.tech.two .prin{grid-column:1/-1}
+.d-mural{stroke:var(--water);stroke-width:4;opacity:.6}
 .d-dim{stroke:var(--muted);stroke-width:1;marker-start:url(#a-dim);marker-end:url(#a-dim)}
 .d-tx{font-size:11px;fill:var(--ink);font-family:"IBM Plex Sans KR",sans-serif}.d-txs{font-size:9.5px;fill:var(--muted);font-family:"IBM Plex Sans KR",sans-serif}.d-txw{font-size:10px;fill:var(--fire);font-weight:700}
 @media(max-width:1100px){.dir{grid-template-columns:160px 160px minmax(0,1fr)}#card{grid-column:1/-1}}
@@ -195,7 +203,7 @@ footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);
  #c3{display:flex;flex-wrap:wrap;gap:4px}#c3 .c3h,#c3 .hits,#c3 .empty{width:100%}
  #c3 .item{width:auto;border:1px solid var(--line);border-radius:10px;min-height:44px;grid-template-columns:auto;padding:6px 10px}
  #c3 .item .sub,#c3 .item .v3{display:none}
- .figs.four{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figs.tech{grid-template-columns:1fr}
+ .figs.four{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figs.tech{grid-template-columns:1fr}.figs.tech.two{grid-template-columns:1fr}
  .hist{grid-template-columns:1fr}.hist li::after{display:none}
  .bar{padding:4px 8px 6px;gap:4px;font-size:.85rem}.bar .lab,.ver span:last-child{display:none}.bar .ib{padding:0 7px}.search{order:9;flex:1 1 200px}#jump{order:10}.bar select{max-width:6.5em;padding:0 4px}
  .ver{padding:2px 8px}.ver span:last-child{display:inline;font-size:.72rem}
@@ -222,7 +230,7 @@ footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);
 <marker id="a-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
 </defs></svg>
 <header class="top">
- <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 1판 · 내부</span></div>
+ <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 2판 · 내부</span></div>
  <div class="bar">
   <button class="ib" id="home" title="처음 화면" aria-label="처음 화면">⌂ 처음</button>
   <button class="ib" id="back" title="이전 화면" aria-label="이전 화면">◀ 이전</button>
