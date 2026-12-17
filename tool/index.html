@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>동서고금 집 · 성곽 · 건축 도감 · 10판 · 내부</title>
+<title>동서고금 집 · 성곽 · 건축 도감 · 11판 · 내부</title>
 <meta name="claude:search" content="동서고금의 집 · 성곽 · 도성 · 목욕탕 · 난방 기술과 성 부품(옹성 · 해자 · 치 · 여장) · 절 · 탑 · 교회 · 모스크 · 신전 · 사당 · 고인돌 · 피라미드 · 능 · 움집 · 게르 · 이글루 · 토루 · 바람 탑 · 궁궐 · 행궁 · 의사당 · 첨성대 · 개선문 · 저수지 · 둑 · 카나트 · 물길 다리 · 운하 · 등대 · 돌다리 · 배다리 · 줄다리를 쓰임 축과 기술 축으로 나눠 찾는 건축 도감입니다. 세로 분류 칸에서 고르거나 찾기 칸에 이름을 치면 건물 한 장에 사진 · 복원 그림 · 평면 · 단면이 나란히 나오고, 남아 있음 · 복원 여부 · 출처 줄이 붙습니다. 온돌 · 하이포코스트 · 하맘 · 반야 같은 난방 · 목욕 갈래를 견줌 판 · 대입표 · 교차표 · 연표로 볼 수 있습니다. 건축 사전, 건축사 백과, 문화유산 목록과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
@@ -232,7 +232,7 @@ footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);
 <marker id="a-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
 </defs></svg>
 <header class="top">
- <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 10판 · 내부</span></div>
+ <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 11판 · 내부</span></div>
  <div class="bar">
   <button class="ib" id="home" title="처음 화면" aria-label="처음 화면">⌂ 처음</button>
   <button class="ib" id="back" title="이전 화면" aria-label="이전 화면">◀ 이전</button>
@@ -2759,6 +2759,319 @@ WHS_APPLY([["angkorwat", "668", 1992, "Angkor", "They include the famous Temple 
 [['kizhi', 'sec'], ['demak', 'sec'], ['parthenon', 'sec'], ['karnak', 'sec'], ['ise', 'sec'], ['qintomb', 'sec'], ['gonbad', 'sec'], ['mausoleum', 'sec'], ['westminster', 'sec'], ['qhapaq', 'sec'], ['nongdari', 'sec'], ['eiffel', 'sec'], ['sampoong', 'sec'], ['panama', 'sec'], ['moai', 'sec'],
  ['angkorwat', 'plan'], ['kv62', 'plan'], ['changdeok', 'plan'], ['jejumok', 'plan'], ['namhanhg', 'plan']].forEach(([id, k]) => { const e = BUILDINGS.find(b => b.id === id); if (e && !e[k]) e[k] = id; });
 
+/* 11판 — 일터 · 모임 갈래 넓히기(20곳) · 기술 7 · 초고층 높이 */
+const G11 = '2026-12-17';
+const S11 = (t, u, tier, c) => ({ t, u, c: c || (tier === '1차' ? '원문 · 짧은 인용만' : tier === '대중' ? '뉴스 · 대중 글' : '소개 글 · 백과'), tier, got: G11 });
+const UOD = n => 'https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/records?where=id_no%3D%22' + n + '%22';
+Object.assign(SRC, {
+  pmMuseum: S11('Museum Plantin-Moretus — 세계에서 가장 오래된 인쇄기 둘(박물관 기록)', 'https://museumplantinmoretus.be/en/worlds-two-oldest-printing-presses', '1차', '박물관 기록 · 짧은 인용만'),
+  wkPlantin: W('Wikipedia — Plantin–Moretus Museum', 'https://en.wikipedia.org/wiki/Plantin%E2%80%93Moretus_Museum'),
+  ekGangjin: S11('한국민족문화대백과 — 강진 고려청자 요지', 'https://encykorea.aks.ac.kr/Article/E0001415', '2차'),
+  hgGangjin: S11('국가유산포털 — 강진 고려청자 요지(사적)', 'https://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_2_0&ccbaCpno=1333600680000', '2차', '공공누리 · 이 창에서 원문 대조 전'),
+  celadonFe: S11('고려청자 빛깔과 철 이온(환원 소성) 논문', 'https://koreascience.kr/article/JAKO200456605518990.pdf', '1차', '논문 · 짧은 인용만'),
+  kdNl: S11('Kinderdijk 재단 — 풍차와 펌프장', 'https://kinderdijk.nl/en/windmills-pumping-stations/', '2차'),
+  barbegalSA: S11('Sürmelihindi 외, 「바르베갈 물레방아의 쓰임」 Science Advances 2018', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6124920/', '1차', 'CC BY 논문'),
+  barbegalSR: S11('Passchier 외, 「바르베갈 물레바퀴 물홈」 Scientific Reports 2020', 'https://hal.science/hal-03004397v1', '1차', 'CC BY 논문'),
+  wkBarbegal: W('Wikipedia — Barbegal aqueduct and mills', 'https://en.wikipedia.org/wiki/Barbegal_aqueduct_and_mills'),
+  trajanMus: S11('Mercati di Traiano 박물관 — 건물 소개', 'https://www.mercatiditraiano.it/en/node/6917', '1차', '박물관 기록 · 짧은 인용만'),
+  wkTrajan: W('Wikipedia — Trajan\'s Market', 'https://en.wikipedia.org/wiki/Trajan%27s_Market'),
+  vhHistory: S11('Völklinger Hütte — 역사(현장 운영 기관)', 'https://www.voelklinger-huette.org/en/weltkulturerbe/geschichte/', '1차', '현장 운영 기관 기록 · 짧은 인용만'),
+  wkVolk: W('Wikipedia — Völklingen Ironworks', 'https://en.wikipedia.org/wiki/V%C3%B6lklingen_Ironworks'),
+  bunkaTomioka: S11('文化遺産オンライン — 旧富岡製糸場(국보 기록)', 'https://online.bunka.go.jp/heritages/detail/124804', '1차', '나라 문화재 기록 · 짧은 인용만'),
+  wkTomioka: W('Wikipedia — Tomioka Silk Mill', 'https://en.wikipedia.org/wiki/Tomioka_Silk_Mill'),
+  wieliczkaMine: S11('Wieliczka Salt Mine — 광산 소개(현장 운영 기관)', 'https://www.wieliczka-saltmine.com/about-the-mine', '2차'),
+  wkWieliczka: W('Wikipedia — Wieliczka Salt Mine', 'https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine'),
+  lpc1664: S11('뉴욕시 랜드마크 보존위원회 지정 보고서 LP-1664(1989) — Seagram Building', 'https://s-media.nyc.gov/agencies/lpc/lp/1664.pdf', '1차', '시 행정 기록 · 짧은 인용만'),
+  ctbuhBurj: S11('높이 기록 기관 DB — Burj Khalifa', 'https://www.skyscrapercenter.com/building/burj-khalifa/3', '2차', '기록 기관 DB(1차 목록 밖이라 2차로 둠)'),
+  wkBurj: W('Wikipedia — Burj Khalifa', 'https://en.wikipedia.org/wiki/Burj_Khalifa'),
+  pausanias: S11('파우사니아스 「그리스 안내」 2.27.5(영역)', 'https://www.theoi.com/Text/Pausanias2B.html', '1차', '옛 글 · 퍼블릭 도메인 번역'),
+  lokki2013: S11('Lokki 외, 「에피다우로스 극장 소리」 Acta Acustica 2013', 'https://users.aalto.fi/~ktlokki/Publs/lokki_epidaurus_2013.pdf', '1차', '논문 · 짧은 인용만'),
+  tueEpi: S11('에인트호번 공대 소식 — 「그리스 극장 소리 이야기는 부풀림」(2017)', 'https://cursor.tue.nl/en/news/2017/oktober/superb-acoustics-greek-theaters-proven-mythical', '2차'),
+  wkEpidaurus: W('Wikipedia — Theatre of Epidaurus', 'https://en.wikipedia.org/wiki/Theatre_of_Epidaurus'),
+  sohFacts: S11('Sydney Opera House — 숫자로 보는 건물(공식 소개)', 'https://www.sydneyoperahouse.com/our-story/sydney-opera-house-facts.html', '2차'),
+  wkSydney: W('Wikipedia — Sydney Opera House', 'https://en.wikipedia.org/wiki/Sydney_Opera_House'),
+  panathStad: S11('Panathenaic Stadium — 공식 소개', 'https://www.panathenaicstadium.gr/en/home/embed', '2차'),
+  wkPanath: W('Wikipedia — Panathenaic Stadium', 'https://en.wikipedia.org/wiki/Panathenaic_Stadium'),
+  wkNaqsh: W('Wikipedia — Naqsh-e Jahan Square', 'https://en.wikipedia.org/wiki/Naqsh-e_Jahan_Square'),
+  wkBazaar: W('Wikipedia — Grand Bazaar, Istanbul', 'https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul'),
+  ekDosan: S11('한국민족문화대백과 — 도산서원', 'https://encykorea.aks.ac.kr/Article/E0015677', '2차'),
+  dhDosan: S11('문화재 위키(국가유산청 해설문 옮김) — 안동 도산서원', 'https://dh.aks.ac.kr/~heritage/wiki/index.php/%EC%95%88%EB%8F%99_%EB%8F%84%EC%82%B0%EC%84%9C%EC%9B%90', '2차'),
+  ekSungkyun: S11('한국민족문화대백과 — 성균관', 'https://encykorea.aks.ac.kr/Article/E0027994', '2차'),
+  ekMunmyo: S11('한국민족문화대백과 — 서울 문묘와 성균관', 'https://encykorea.aks.ac.kr/Article/E0070952', '2차'),
+  newsDaesung: S11('뉴시스 — 성균관 대성전 보수와 긴 평고대(2025-11-14)', 'https://www.newsis.com/view/NISX20251114_0003402488', '대중'),
+  khmCelsus: S11('빈 미술사박물관 — 켈수스 도서관 조각 기록', 'https://www.khm.at/en/artworks/celsusbibliothek-1412835', '1차', '박물관 기록 · 짧은 인용만'),
+  wkCelsus: W('Wikipedia — Library of Celsus', 'https://en.wikipedia.org/wiki/Library_of_Celsus'),
+  santpauFdn: S11('Sant Pau 재단 — 터 소개(PDF)', 'https://santpaubarcelona.org/wp-content/uploads/2025/08/Presentacio-recinte-ENG.pdf', '2차'),
+  gencatPau: S11('카탈루냐 정부 유산 — Hospital de Sant Pau', 'https://patrimoni.gencat.cat/en/collection/hospital-de-sant-pau', '2차'),
+  palauHow: S11('Palau de la Música Catalana — 어떻게 지었나(공식)', 'https://www.palaumusica.cat/en/how-was-the-palau-de-la-musica-catalana-built_1676131', '2차'),
+  wkPalau: W('Wikipedia — Palau de la Música Catalana', 'https://en.wikipedia.org/wiki/Palau_de_la_M%C3%BAsica_Catalana')
+});
+
+TECH_AXIS.push(['일터 설비', ['오름가마', '계단 물레방아', '물 퍼 올리는 풍차']], ['높이 짜임', ['버팀 코어', '커튼월']], ['모임 짜임', ['계단 객석', '떨어진 동']]);
+
+const B11 = o => B9(Object.assign({ climate: '온대', strength: '관찰됨', cost: '확인 전', rebuild: '없음' }, o));
+BUILDINGS.push(
+  /* 일터 */
+  B11({ id: 'plantin', ko: '플랑탱 · 모레투스 인쇄 공방', local: 'Museum Plantin-Moretus', en: 'Plantin-Moretus House-Workshops-Museum', old: '황금 컴퍼스 인쇄소', u1: '일터', u2: '공방', tags: ['사는 집(인쇄업 집안 살림집)'],
+    region: '유럽', place: '벨기에 안트베르펜', y: 1576, era: '1576 ~ 1580년 몸채 · 1578 ~ 1584 · 1620 ~ 1640 · 1760 ~ 1763년 늘려 지어 안뜰을 둘러쌈 · 같은 자리에서 1576 ~ 1867년 인쇄 · 1877년 박물관', climate: '서늘 · 대서양',
+    remain: ['확인됨', '공방(인쇄기 · 활자 주조실 · 조판실) · 가구 · 도서관 · 업무 문서가 함께 남음'], restore: ['고쳐 지음', '1945년 폭격으로 몸채 · 동쪽 날개 부서짐 → 1947년 복원'], material: ['구운 벽돌(짐작)', '돌(짐작)', '나무'], structure: ['쌓기', '기둥 · 들보'],
+    size: '등재 구역 0.23 ha · 인쇄실 인쇄기 7대(그중 5대는 지금도 돌아감)', builder: '인쇄업 집안(플랑탱 · 모레투스)', nowUse: '박물관', rooms: '안뜰 · 인쇄실 · 활자 주조실 · 조판실 · 교정실 · 도서관 · 살림방', mat0: '벽돌', roof: '박공', sec: 'plantin', risk: '불 · 습기',
+    history: [['옛 생각', '집안 살림집'], ['새 근거', '살림집과 공방 · 출판사가 한 안뜰에 붙은 일터'], ['지금', '르네상스 인쇄 일터가 거의 그대로 남은 보기']],
+    more: { '짜임 원리': '안뜰을 가운데 두고 공방 · 살림 · 가게 날개를 차례로 덧지어 둘러쌈 — 일과 살림이 한 울타리', '처음 평판': '파리 · 베네치아와 함께 유럽 인쇄의 큰 고을 셋으로 꼽힌 안트베르펜의 대표 인쇄소(유네스코 글)' },
+    techs: [], links: [], src: ['pmMuseum', 'wkPlantin'], words: '플랑탱 모레투스 인쇄 공방 안트베르펜 활자 plantin moretus printing', events: [[1576, null, '플랑탱 인쇄 공방 자리 잡음'], [1877, null, '플랑탱 · 모레투스 박물관 엶']] }),
+  B11({ id: 'gangjin', ko: '강진 고려청자 요지', local: '康津 高麗靑瓷 窯址', en: 'Goryeo Celadon Kiln Sites, Gangjin', old: '대구소 가마', u1: '일터', u2: '가마',
+    region: '동아시아', place: '전남 강진 대구면 · 칠량면 일대', y: 1000, era: '10 ~ 14세기 · 용운리 10 ~ 11세기 · 사당리 12 ~ 13세기 중심 · 수동리 13 ~ 14세기 · 1963년 사적', climate: '온대 계절풍',
+    remain: ['확인 전', '가마터 · 조각 더미 · 발굴 자리(가마 수는 156곳 넘음 · 188곳 등 셈이 갈림)'], restore: ['해당 없음', '터만 남음 · 박물관 둘레 정비'], material: ['흙', '돌'], structure: ['쌓기'], heat: '가마 불(오름가마)',
+    size: '사적 넓이 약 103 ha · 사당리 12세기 가마 남은 길이 약 7 m · 계율리 25호 가마 길이 약 18 m(짐작)', builder: '고려 도공', nowUse: '유적 · 박물관', rooms: '아궁이 · 굽는 칸(언덕 따라 길게) · 굴뚝 쪽', mat0: '흙', roof: '해당 없음', sec: 'climbkiln', risk: '흙 무너짐',
+    history: [['옛 생각', '청자는 강진에서만 구움'], ['새 근거', '부안 · 해남 등 큰 가마터가 더 있음'], ['지금', '고려청자 가마터의 큰 무리']],
+    more: { '불 · 더위와 건물': '언덕 비탈에 길게 흙 가마를 놓아 불길이 아래에서 위로 오름 · 산소를 줄여 구우면(환원) 흙 · 유약 속 철이 푸른빛을 냄 · 굽는 온도는 1,200 ℃대 후반 ~ 1,300 ℃ 안팎(글마다 다름)' },
+    techs: ['climbkiln'], links: ['고을 지도(강진)'], src: ['ekGangjin', 'hgGangjin', 'celadonFe'], words: '강진 청자 가마 요지 고려청자 사당리 오름가마 celadon kiln gangjin', events: [[1963, 1, '강진 고려청자 요지 사적 지정']] }),
+  B11({ id: 'kinderdijk', ko: '킨데르데이크 풍차', local: 'Molennetwerk Kinderdijk-Elshout', en: 'Mill Network at Kinderdijk-Elshout', old: '물 빼는 풍차(폴더몰렌)', u1: '일터', u2: '방앗간', tags: ['물(물 빼기)'],
+    region: '유럽', place: '네덜란드 남홀란트', y: 1738, era: '물 빼는 둑 · 저수지는 중세부터(1365 · 1369년) · 네데르바르트 풍차 8대 1738년 · 오버바르트 8대 1740년 · 1868 · 1924 · 1972년 펌프장', climate: '서늘 · 대서양',
+    remain: ['확인됨', '풍차 19대 · 펌프장 3 · 수문 2 · 물관리 회관 2'], restore: ['고쳐 지음', '2008 ~ 2011년 옛 기법 · 옛 재료로 풍차 고침'], material: ['구운 벽돌', '나무', '갈대 · 짚'], structure: ['쌓기', '나무 짜임'], water: '낮은 땅 물을 높은 저수 물길로 퍼 올려 강으로 냄',
+    size: '등재 구역 322 ha · 풍차 19대(둥근 벽돌 8 · 팔각 초가 10 · 작은 기둥 풍차 1)', builder: '물 관리 조합', nowUse: '예비 물 빼기 · 관광', rooms: '날개 · 물레바퀴 · 살림 층(풍차지기 살림)', mat0: '벽돌 · 나무', roof: '갈대 박공', sec: 'poldermill', risk: '바람 · 땅 꺼짐',
+    history: [['옛 생각', '곡식 빻는 풍차'], ['새 근거', '물을 퍼 올려 땅을 말리는 풍차'], ['지금', '평소 일은 펌프장 · 풍차는 예비']],
+    more: { '짜임 원리': '바람이 날개를 돌림 → 물레바퀴가 낮은 땅(폴더) 물을 한 단 높은 저수 물길로 퍼 올림 → 강물이 낮을 때 수문을 열어 내보냄', '지금 이어짐': '19대 모두 돌아가는 상태 · 현대 펌프가 멈출 때 대신 씀(유네스코 글)' },
+    techs: ['poldermill', 'canallock'], links: [], src: ['kdNl'], words: '킨데르데이크 풍차 네덜란드 폴더 물 빼기 kinderdijk windmill polder', events: [[1738, null, '킨데르데이크 네데르바르트 풍차 8대']] }),
+  B11({ id: 'barbegal', ko: '바르베갈 물레방아', local: 'Meunerie de Barbegal', en: 'Barbegal aqueduct and mills', old: '바르베갈 방앗간', u1: '일터', u2: '방앗간', strength: '학설',
+    region: '유럽', place: '프랑스 퐁비에유 · 아를 근처', y: 120, era: '120 ~ 130년 무렵 물길을 돌려 지음 · 3세기 초 무렵 손보지 않아 버려짐 · 예전엔 3세기 말로 봤으나 1990년대 발굴로 고침', climate: '지중해',
+    remain: ['확인 전', '물길 · 바퀴 구덩이 · 계단의 돌 잔해만 · 나무 바퀴는 모두 썩음'], restore: ['해당 없음', '다시 짓지 않음 · 1937 ~ 1939년 발굴'], material: ['돌', '나무(사라짐)'], structure: ['쌓기', '물 다루기'], water: '물길 물을 비탈 아래로 차례로 떨어뜨림',
+    size: '바퀴 16개(8개씩 두 줄) · 바퀴 구덩이 길이 4.9 m · 너비 1.1 m · 바퀴 지름 약 2 m(짐작) · 단지 약 61 × 20 m(대중 글)', builder: '로마 아렐라테 쪽(이름 모름)', nowUse: '유적', rooms: '물길 · 두 줄 바퀴 구덩이 · 가운데 계단 · 맷돌 방(짐작)', mat0: '돌', roof: '해당 없음', sec: 'cascademill', risk: '풍화',
+    history: [['옛 생각', '아를 고을에 한 해 내내 밀가루를 댐'], ['새 근거', '돌 위 석회 켜를 보면 해마다 늦여름 ~ 가을에 몇 달씩 멈춤'], ['지금', '배에 싣는 마른 빵(비스킷)을 만들었다는 학설이 나옴']],
+    more: { '짜임 원리': '위 바퀴에서 떨어진 물이 바로 아래 바퀴를 돌리는 계단식 물레방아(한 줄 8단) · 물홈으로 물을 바퀴 위에 떨어뜨림(2020년 계산)', '버려진 까닭': '3세기 초 무렵 물길을 손보지 않게 되며 멈춤 — 까닭은 갈림' },
+    myths: ['barbegalflour'], techs: ['cascademill', 'aqueduct'], links: [], src: ['barbegalSA', 'barbegalSR', 'wkBarbegal'], words: '바르베갈 물레방아 로마 방앗간 아를 barbegal mill roman', events: [[120, null, '바르베갈 물레방아 지음(무렵)']] }),
+  B11({ id: 'trajanmkt', ko: '트라야누스 시장', local: 'Mercati di Traiano', en: 'Trajan\'s Market', old: '트라야누스 포룸 둘레 건물', u1: '일터', u2: '장터 가게', tags: ['다스림(관청이었을 수 있음)'], strength: '학설',
+    region: '유럽', place: '이탈리아 로마', y: 110, era: '100 ~ 110년 무렵 짓고 113년 무렵 봉헌(글마다 다름) · 중세에 층을 올리고 망루를 지음 · 1885년 나라 땅 → 병영 → 20세기 초 병영 헐고 되살림 · 2007년 박물관', climate: '지중해',
+    remain: ['확인 전', '계단식 여러 층 · 아치 방 · 큰 홀이 남음'], restore: ['고쳐 지음', '중세 · 근대에 여러 번 덧짓고 헐어 냄'], material: ['구운 벽돌', '콘크리트'], structure: ['쌓기', '아치'],
+    size: '계단식 6층 · 방 150곳 넘음(대중 글 · 1차 근거 못 찾음)', builder: '로마 나라(설계자는 다마스쿠스의 아폴로도로스로 「전해짐」)', nowUse: '박물관', rooms: '반원 줄 방 · 큰 홀(교차 볼트) · 안 통로 · 길가 가게 꼴 방', mat0: '벽돌', roof: '평지붕 · 둥근 천장', sec: 'trajanmkt', risk: '지진 · 풍화',
+    history: [['옛 생각', '세계에서 가장 오래된 쇼핑몰'], ['새 근거', '가게 꼴 방이 많다고 장사만 한 곳은 아님'], ['지금', '관청 · 창고 · 가게가 섞인 공공 건물로 봄(박물관)']],
+    more: { '왜 이 꼴': '퀴리날레 언덕을 깎은 비탈에 계단처럼 층을 쌓고 방끼리 안 통로로 이음 — 언덕을 버티는 벽 구실도 함' },
+    myths: ['oldestmall'], techs: ['roundarch'], links: [], src: ['trajanMus', 'wkTrajan'], words: '트라야누스 시장 로마 쇼핑몰 포룸 trajan market mercati', events: [[113, null, '트라야누스 포룸 봉헌(무렵)']] }),
+  B11({ id: 'volklingen', ko: '푈클링겐 제철소', local: 'Völklinger Hütte', en: 'Völklingen Ironworks', old: '로힐링 제철소', u1: '일터', u2: '공장',
+    region: '유럽', place: '독일 자를란트', y: 1883, era: '1873년 공장 세움 · 1881년 로힐링 집안이 삼 · 1883년 첫 용광로 · 1911년 매단 운반 철도 · 건식 가스 거르개 · 1986년 7월 4일 용광로 끔 · 1994년 세계유산', climate: '온대',
+    remain: ['확인됨', '1986년 멈춘 그대로 용광로 6기 · 가스 송풍 기관 · 석탄탑이 남음'], restore: ['원래대로', '녹스는 쇠를 지키는 상설 보존팀을 둠'], material: ['쇠(강철)', '철근 콘크리트'], structure: ['쇠 격자', '기둥 · 들보'], heat: '용광로(선철)',
+    size: '약 6 ha · 용광로 6기 · 용광로 위 전망대 높이 45 m', builder: '공장 주인 집안(로힐링)', nowUse: '박물관 · 전시장', rooms: '석탄탑 · 코크스로 · 용광로 · 송풍 기관 홀 · 매단 운반 철도', mat0: '쇠', roof: '박공', sec: 'volklingen', risk: '녹 · 무너짐',
+    history: [['옛 생각', '버려진 쇠 덩어리'], ['새 근거', '19 ~ 20세기 제철소가 통째로 남은 서유럽 · 북미 유일 보기(유네스코 글)'], ['지금', '산업 유산 박물관 · 강제노동의 역사도 함께 보임']],
+    more: { '짜임 원리': '용광로에서 나온 가스를 버리지 않고 가스 기관 연료로 써서 그 기관이 다시 용광로에 바람을 불어 넣음(1900년부터) · 1911년부터 그 가스를 마른 방식으로 걸러 다시 씀', '처음 평판': '2차 세계대전 때 외국인 강제노동(1만 2천 명 넘게)이 있었음 — 현장 기관이 스스로 전시함' },
+    techs: [], links: [], src: ['vhHistory', 'wkVolk'], words: '푈클링겐 제철소 용광로 자를란트 산업 유산 volklingen ironworks blast furnace', events: [[1883, null, '푈클링겐 첫 용광로'], [1986, 7, '푈클링겐 용광로 끔']] }),
+  B11({ id: 'tomioka', ko: '도미오카 제사장', local: '富岡製糸場', en: 'Tomioka Silk Mill', old: '관영 도미오카 제사장', u1: '일터', u2: '공장',
+    region: '동아시아', place: '일본 군마현 도미오카', y: 1872, era: '1871년 3월 공사 · 1872년 11월 4일 돌기 시작(나라가 세운 본보기 공장) · 1987년 2월 조업 멈춤 · 2005년 시에 넘김 · 2014년 세계유산 · 국보', climate: '온대',
+    remain: ['확인됨', '실 켜는 건물 · 고치 창고 둘 · 실 켜는 기계까지 남음'], restore: ['고쳐 지음', '서쪽 고치 창고 2020년 보존 수리(유리방 안 강철 보강)'], material: ['나무', '구운 벽돌', '유리'], structure: ['나무 짜임', '틀 + 채움'],
+    size: '실 켜는 건물 길이 약 140 m · 고치 창고 각 약 104 m · 등재 4곳 합계 7.2 ha', builder: '메이지 정부(프랑스인 기사 브뤼나 · 바스티앙 설계)', nowUse: '박물관 · 관광', rooms: '실 켜는 큰 방(기계 300대) · 동 · 서 고치 창고 · 기숙사 · 기사 집', mat0: '나무 · 벽돌', roof: '박공', sec: 'tomioka', risk: '지진 · 썩음',
+    history: [['옛 생각', '여공을 혹사한 공장'], ['새 근거', '처음엔 8시간 일 · 일요일 쉼을 들임(그 뒤 민간 공장과 갈라 봄 · 해석은 갈림)'], ['지금', '일본 근대 공장의 첫 보기']],
+    more: { '재료 · 짜맞춤': '나무 뼈대 사이에 벽돌을 채운 짜임(목골연와조) · 벽돌은 근처에 가마를 세워 구움', '짜임 원리': '세모 트러스 지붕으로 가운데 기둥 없는 큰 방 · 높은 천장 · 큰 유리창으로 밝게 해 가는 실을 다룸' },
+    techs: [], links: [], src: ['bunkaTomioka', 'wkTomioka'], words: '도미오카 제사장 실 비단 군마 메이지 공장 tomioka silk mill', events: [[1872, 11, '도미오카 제사장 돌기 시작'], [1987, 2, '도미오카 제사장 조업 멈춤']] }),
+  B11({ id: 'wieliczka', ko: '비엘리치카 소금 광산', local: 'Kopalnia soli Wieliczka', en: 'Wieliczka Salt Mine', old: '크라쿠프 왕실 소금 광산', u1: '일터', u2: '광산 시설', tags: ['종교(광산 안 예배당)'],
+    region: '유럽', place: '폴란드 크라쿠프 근처', y: 1250, era: '13세기부터 20세기 말까지 쉬지 않고 팜 · 1996년 상업 채굴 멈춤 · 관광길은 19세기 초부터 · 1978년 첫 세계유산 12곳', climate: '온대 · 대륙',
+    remain: ['확인됨', '갱도 · 방 · 소금 조각 · 연장 · 기계가 남음'], restore: ['고쳐 지음', '습기로 조각이 상해 1989 ~ 1998년 위험 목록(2차) · 버팀 · 환기 손봄'], material: ['바위 소금', '나무'], structure: ['파 내기'],
+    size: '가장 깊은 곳 327 m · 9층 · 방 2,000개 넘음 · 갱도 길이는 245 ~ 287 km로 글마다 다름 · 관람은 전체의 약 2%', builder: '왕실 소금 기업의 광부들', nowUse: '관광 · 박물관', rooms: '갱도 · 수직갱 · 소금 방 · 광산 안 예배당 · 지하 호수', mat0: '소금', roof: '해당 없음(바위)', sec: 'wieliczka', risk: '물 · 습기 · 무너짐',
+    history: [['옛 생각', '소금은 흰빛'], ['새 근거', '이곳 바위 소금은 회색이라 다듬은 돌처럼 보임'], ['지금', '유럽에서 가장 오래된 축에 드는 왕실 소금 광산']],
+    more: { '짜임 원리': '바위 소금 켜를 파낸 빈 곳을 나무 버팀으로 받침 · 말이 도는 축바퀴로 소금 덩이를 끌어 올림(2차)' },
+    views: ['가톨릭 쪽: 광부들이 소금을 깎아 만든 예배당에서 지금도 미사를 드림', '역사학 · 관광학: 광부 신앙 · 솜씨를 보여 주는 유산 · 조각에는 현대 작가 것도 섞임'],
+    techs: [], links: [], src: ['wieliczkaMine', 'wkWieliczka'], words: '비엘리치카 소금 광산 폴란드 크라쿠프 예배당 wieliczka salt mine', events: [[1996, null, '비엘리치카 상업 채굴 멈춤']] }),
+  B11({ id: 'seagram', ko: '시그램 빌딩', local: 'Seagram Building', en: 'Seagram Building', old: '375 파크 애버뉴', u1: '일터', u2: '사무 건물', form: '낱 건물',
+    region: '북아메리카', place: '미국 뉴욕 맨해튼', y: 1958, era: '1954년 발표 · 1956 ~ 1958년 지음 · 1957년 12월 입주 · 1989년 10월 3일 시 랜드마크(겉 · 광장)', climate: '온대',
+    remain: ['확인 전', '처음 모습 그대로 사무실로 씀'], restore: ['원래대로', '돌봄'], material: ['쇠(강철)', '콘크리트', '청동', '유리'], structure: ['기둥 · 들보', '쇠 격자'],
+    size: '38층 · 강철 뼈대 약 158 m(시 보고서 「520 ft」) · 흔히 157 m · 길에서 약 30 m 물러나 광장', builder: '건축주 시그램 회사 · 설계 미스 반 데어 로에 · 필립 존슨', cost: '땅값 넣어 같은 때 보통 사무 건물의 약 두 배(시 보고서)', nowUse: '사무실', rooms: '앞 광장 · 높은 로비 · 사무 층 · 위 기계 층', mat0: '쇠 · 유리', roof: '평지붕', sec: 'curtainwall', risk: '불 · 바람',
+    history: [['옛 생각', '겉에 보이는 청동 쇠살이 건물을 받침'], ['새 근거', '청동 I형 살은 짜임을 「드러내려고」 붙인 것 · 진짜 기둥은 콘크리트로 감쌈'], ['지금', '유리 사무 건물의 본보기']],
+    more: { '짜임 원리': '모든 것을 약 1.4 m 격자에 맞춘 사무 건물 · 칸막이 · 조명 · 블라인드(열림 · 반 · 닫힘 셋만)까지 맞춰 밖에서 고르게 보임', '처음 평판': '땅을 절반만 쓰고 길가에 광장을 내어 뉴욕 도시 계획(1961년 광장 규정)에 영향을 줬다고 봄(2차)' },
+    hm: { v: 157, a: 158, k: '흔히 157 m · 시 지정 보고서는 강철 뼈대 「520 ft」(약 158 m)' },
+    myths: ['bronzebeam'], techs: ['curtainwall'], links: [], src: ['lpc1664'], words: '시그램 빌딩 뉴욕 미스 반 데어 로에 유리 사무 건물 seagram building mies', events: [[1958, null, '시그램 빌딩 마침'], [1989, 10, '시그램 빌딩 뉴욕 랜드마크 지정']] }),
+  B11({ id: 'burj', ko: '부르즈 할리파', local: 'برج خليفة', en: 'Burj Khalifa', old: '부르즈 두바이', u1: '일터', u2: '사무 건물', tags: ['사는 집(아파트 층)', '모임(전망대)'], form: '낱 건물',
+    region: '서아시아 · 북아프리카', place: '아랍에미리트 두바이', y: 2010, era: '2004년 1월 땅 파기 · 2009년 1월 꼭대기 · 2010년 1월 4일 엶', climate: '마름(사막)',
+    remain: ['확인 전', '지금 씀(호텔 · 집 · 사무 · 전망대)'], restore: ['원래대로', '돌봄'], material: ['철근 콘크리트', '쇠(강철)', '유리'], structure: ['기둥 · 판', '쇠 격자'], cool: '기계 냉방',
+    size: '건축 높이 828 m · 꼭대기 끝 829.8 m · 사람이 쓰는 가장 높은 층 584.5 m · 땅 위 163층', builder: '개발 회사 · 설계 SOM · 시공 여러 나라 회사 묶음', nowUse: '호텔 · 집 · 사무 · 전망대', rooms: '세 날개 + 가운데 코어 · 층마다 물러남 · 꼭대기 첨탑', mat0: '콘크리트 · 쇠', roof: '해당 없음(첨탑)', sec: 'buttresscore', risk: '바람 · 불',
+    history: [['옛 생각', '828 m를 다 쓰는 건물'], ['새 근거', '사람이 쓰는 꼭대기는 584.5 m · 그 위는 첨탑'], ['지금', '세계에서 가장 높은 건물(2026년 12월 기록 기관 기준)']],
+    more: { '짜임 원리': 'Y자 세 날개가 가운데 육각 코어를 서로 받침 — 코어는 비틀림을, 날개는 옆 힘을 맡음 · 위로 갈수록 나선꼴로 27번 물러나 바람 소용돌이 흔들림을 줄임(2차)' },
+    hm: { v: 828, a: 829.8, k: '건축 높이 828 m(첨탑 넣음 · 안테나 뺌) · 꼭대기 끝 829.8 m — 높이 기록 기관 DB' },
+    myths: ['vanityheight'], techs: ['buttresscore'], links: [], src: ['ctbuhBurj', 'wkBurj'], words: '부르즈 할리파 두바이 초고층 가장 높은 건물 burj khalifa tallest', events: [[2010, 1, '부르즈 할리파 엶']] }),
+
+  /* 모임 */
+  B11({ id: 'epidaurus', ko: '에피다우로스 극장', local: 'Θέατρο Επιδαύρου', en: 'Theatre of Epidaurus', old: '아스클레피오스 성역 극장', u1: '모임', u2: '극장', tags: ['종교(치유 신 성역 안)'],
+    region: '유럽', place: '그리스 펠로폰네소스', y: -340, era: '기원전 4세기 후반(약 340 ~ 300년) · 위 객석은 뒤에 덧붙였다는 설 · 1881년 발굴 · 1955년부터 해마다 옛 연극 축제', climate: '지중해',
+    remain: ['확인됨', '객석 · 둥근 무대 마당이 거의 그대로 · 무대 건물은 밑만'], restore: ['고쳐 지음', '1907 · 1954 ~ 1963 · 1988 ~ 2016년 고침(2차)'], material: ['돌'], structure: ['쌓기'],
+    size: '관객 약 13,000 ~ 14,000명(2차) · 둥근 마당 지름 약 20 m · 객석이 약 210° 감쌈 · 아래 줄 수는 31 · 34로 갈림', builder: '폴리클레이토스(옛 글 · 「젊은 쪽」은 짐작)', nowUse: '공연 · 유적', rooms: '둥근 무대 마당 · 아래 객석 · 위 객석 · 무대 건물 터', mat0: '돌', roof: '해당 없음', sec: 'steppedseats', plan: 'epidaurus', risk: '지진',
+    history: [['옛 생각', '맨 위에서 동전 떨어지는 소리까지 들림'], ['새 근거', '지금 극장에선 동전 · 속삭임은 절반 너머에서 알아듣기 어려움(2017 측정)'], ['지금', '크게 낸 목소리는 맨 위까지 또렷 — 계단 객석의 되튐']],
+    more: { '짜임 원리': '배우 목소리에 땅 · 무대 · 계단의 이른 되튐이 더해지고 계단 객석 줄이 소리를 뒤로 되튕겨 어느 자리에서나 또렷이 들림(2013 논문) · 객석 줄이 낮은 소리를 깎는다는 2007년 학설은 2013년 측정이 뒷받침하지 않음 — 학설 갈림' },
+    views: ['그리스 옛 신앙 쪽: 치유 신 아스클레피오스 성역의 한 부분 · 연극은 신을 기리는 일', '고고학 · 음향학: 성역의 공공 모임 시설 · 소리 짜임을 측정으로 따짐'],
+    myths: ['epiwhisper'], techs: ['steppedseats'], links: [], src: ['pausanias', 'lokki2013', 'tueEpi', 'wkEpidaurus'], words: '에피다우로스 극장 그리스 소리 음향 객석 epidaurus theatre acoustics', events: [[1955, null, '에피다우로스 옛 연극 축제 시작']] }),
+  B11({ id: 'sydneyopera', ko: '시드니 오페라하우스', local: 'Sydney Opera House', en: 'Sydney Opera House', old: '베넬롱 곶 공연장', u1: '모임', u2: '극장', form: '낱 건물',
+    region: '오세아니아', place: '오스트레일리아 시드니 베넬롱 곶', y: 1973, era: '1957년 1월 설계 당선 · 1959년 3월 착공 · 1966년 2월 설계자 웃손 물러남 · 1973년 10월 20일 엶 · 4년 예정이 14년', climate: '온대 · 바닷가',
+    remain: ['확인됨', '공연장으로 계속 씀'], restore: ['고쳐 지음', '「웃손 설계 원칙」으로 관리 · 2020 ~ 2022년 큰 홀 고침(확인 전)'], material: ['콘크리트', '타일', '유리'], structure: ['틀 + 채움'], cool: '항구 바닷물을 관으로 돌려 냉난방(공식 소개)',
+    size: '길이 183 m · 너비 120 m · 가장 높은 껍데기 해발 65 ~ 67 m(글마다 다름) · 큰 홀 약 2,680석 · 지붕 타일 100만 장 넘음', builder: '설계 웃손(덴마크) · 구조 아럽 · 실내 마무리 홀 · 토드 · 리틀모어', nowUse: '공연장', rooms: '큰 홀 · 오페라 극장 · 작은 무대들 · 넓은 계단 단(포디움)', mat0: '콘크리트', roof: '구 조각 꼴 껍데기 지붕', sec: 'sydneyopera', risk: '바닷바람 · 소금',
+    history: [['옛 생각', '돛 꼴 얇은 껍데기(셸) 짜임'], ['새 근거', '미리 만든 콘크리트 갈비 위에 판을 얹은 짜임 · 껍데기는 모두 같은 공의 조각'], ['지금', '20세기 건축의 큰 보기(유네스코 2007)']],
+    more: { '짜임 원리': '껍데기를 모두 같은 공(반지름 약 75 m)에서 잘라 낸 조각으로 맞춰 갈비를 같은 거푸집으로 찍어 냄(1961년 「공 풀이」 · 누구 생각인지는 기록이 갈림)', '처음 평판': '공사비 · 기간이 크게 늘어 설계자가 물러남 · 개관 때 설계자는 초대받았으나 가지 않음(2차)' },
+    hm: { v: 67, k: '가장 높은 껍데기 해발 약 67 m(65 m로 적은 곳도) — 2차' },
+    myths: ['sydneyshell'], techs: [], links: [], src: ['sohFacts', 'wkSydney'], words: '시드니 오페라하우스 웃손 껍데기 지붕 공연장 sydney opera house utzon', events: [[1973, 10, '시드니 오페라하우스 엶'], [1959, 3, '시드니 오페라하우스 착공']] }),
+  B11({ id: 'panathenaic', ko: '파나티나이코 경기장', local: 'Παναθηναϊκό Στάδιο', en: 'Panathenaic Stadium', old: '칼리마르마로(고운 대리석)', u1: '모임', u2: '경기장',
+    region: '유럽', place: '그리스 아테네', y: -330, era: '기원전 330/329년 경기용으로 고침(새로 지었는지 갈림) · 140 ~ 144년 무렵 헤로데스 아티쿠스가 대리석으로 다시 지음 · 1869 ~ 1870년 발굴 · 1895 ~ 1896년 다시 지어 첫 근대 올림픽', climate: '지중해',
+    remain: ['확인 전', '지금 보이는 대리석 자리는 거의 1895 ~ 1896년 다시 지은 것'], restore: ['새로 지음', '19세기에 옛 꼴대로 대리석으로 다시 지음'], material: ['돌(대리석)'], structure: ['쌓기'],
+    size: '전체 길이 약 260 m · 달리기 길 약 204 × 34 m · 지금 자리 4만 5천 ~ 5만(글마다 다름)', builder: '아테네(옛) · 헤로데스 아티쿠스(로마 때) · 1896년 다시 지음은 기부금', nowUse: '행사 · 관광', rooms: '머리핀 꼴 달리기 길 · 골짜기 깎은 계단 자리', mat0: '돌', roof: '해당 없음', plan: 'panathenaic', sec: null, risk: '풍화',
+    history: [['옛 생각', '2천 년 넘은 대리석 경기장 그대로'], ['새 근거', '로마 때 대리석은 중세에 거의 사라지고 19세기에 다시 지음'], ['지금', '근대 올림픽이 열린 옛 꼴 경기장']],
+    more: { '왜 이 꼴': '그리스식 머리핀 꼴 달리기 길 · 골짜기 비탈을 깎아 계단 자리를 앉힘 — 굽이가 급해 오늘 달리기 경기엔 잘 안 맞음(짐작)' },
+    techs: ['steppedseats'], links: [], src: ['panathStad', 'wkPanath'], words: '파나티나이코 경기장 아테네 올림픽 대리석 panathenaic stadium', events: [[1896, 4, '파나티나이코 경기장 첫 근대 올림픽']] }),
+  B11({ id: 'naqshejahan', ko: '낙셰 자한 광장', local: 'میدان نقش جهان', en: 'Naqsh-e Jahan Square (Meidan Emam)', old: '메이단 에 이맘 · 왕의 광장', u1: '모임', u2: '광장', tags: ['종교(둘레 모스크)', '다스림(알리 카푸 궁)', '일터(둘레 시장)'], form: '갈래 꼴',
+    region: '서아시아 · 북아프리카', place: '이란 이스파한', y: 1602, era: '17세기 초 샤 아바스 1세가 닦음(1598 ~ 1629년 무렵) · 셰이크 로트폴라 모스크 1602 ~ 1619년 무렵 · 샤 모스크 1611 ~ 1631년 무렵 · 1979년 세계유산', climate: '마름(높은 들)',
+    remain: ['확인됨', '광장 · 둘레 2층 아케이드 · 모스크 둘 · 궁 문 · 시장 문이 남음'], restore: ['고쳐 지음', '여러 때 고침 · 둘레 개발 압력(유네스코 글)'], material: ['구운 벽돌', '타일'], structure: ['쌓기', '돔', '아치'],
+    size: '광장 약 560 × 160 m · 약 9 ha · 알리 카푸 높이 약 48 m', builder: '사파비 왕조(샤 아바스 1세)', nowUse: '광장 · 예배 · 시장 · 관광', rooms: '넓은 마당 · 둘레 2층 가게 줄 · 샤 모스크 · 로트폴라 모스크 · 알리 카푸 · 카이사리예 문', mat0: '벽돌 · 타일', roof: '돔 · 평지붕', plan: 'naqshejahan', sec: null, risk: '지진 · 개발',
+    history: [['옛 생각', '세계에서 두 번째로 큰 광장'], ['새 근거', '순위는 1차 근거 없음 · 「가장 큰 광장 가운데 하나」(유네스코 글)'], ['지금', '왕 · 신앙 · 장사가 한 광장에 둘러선 보기']],
+    more: { '왜 이 꼴': '광장은 남북 축인데 메카 쪽(남서)을 봐야 하는 샤 모스크는 깊은 들머리에서 비스듬히 꺾어 안마당을 메카 쪽으로 돌림(유네스코 글)', '거리 얼굴': '모래 마당에서 폴로 · 열병 · 잔치가 열리고 왕은 알리 카푸 마루에서 봄' },
+    views: ['이슬람 쪽: 샤 모스크 · 로트폴라 모스크는 지금도 예배하는 곳', '역사학 · 건축학: 사파비 왕조가 왕권 · 신앙 · 장사를 한 광장에 모은 도시 계획'],
+    techs: ['tilework', 'pendentive'], links: [], src: ['wkNaqsh'], words: '낙셰 자한 이맘 광장 이스파한 샤 모스크 naqsh-e jahan meidan emam isfahan', events: [[1602, null, '이스파한 왕의 광장 닦기 시작(무렵)']] }),
+  B11({ id: 'grandbazaar', ko: '그랜드 바자르', local: 'Kapalıçarşı', en: 'Grand Bazaar, Istanbul', old: '덮인 시장', u1: '모임', u2: '장터', tags: ['일터(가게 · 창고)'], form: '갈래 꼴',
+    region: '서아시아 · 북아프리카', place: '튀르키예 이스탄불', y: 1456, era: '1455/56 ~ 1460/61년 메흐메트 2세가 안쪽 베데스텐을 지음 · 산달 베데스텐은 뒤(연대 갈림) · 1515 ~ 1954년 여러 번 큰불 · 1766 · 1894년 지진 뒤 고침', climate: '지중해 · 흑해 사이',
+    remain: ['확인 전', '두 베데스텐 · 덮인 길 · 가게가 지금도 장사'], restore: ['고쳐 지음', '불 · 지진 뒤 여러 번 다시 지음 · 나무 가게를 돌 · 벽돌로 바꿈'], material: ['돌', '구운 벽돌', '나무'], structure: ['쌓기', '돔', '아치'],
+    size: '약 30,700 m² · 덮인 길 61 · 가게 4,000곳 넘음(공식 셈 없음) · 옛 문 18 ~ 22(글마다 다름)', builder: '오스만 술탄(메흐메트 2세) · 뒤에 장사꾼들이 덧지음', nowUse: '시장', rooms: '두 베데스텐(값진 물건 곳간 겸 거래소) · 덮인 길 · 가게 · 한(여관 겸 공방)', mat0: '돌 · 벽돌', roof: '돔 줄', plan: 'grandbazaar', sec: null, risk: '불 · 지진',
+    history: [['옛 생각', '처음부터 한 채로 지은 큰 시장'], ['새 근거', '두 베데스텐 둘레에 가게 · 한이 덧붙고 지붕이 덮이며 자람'], ['지금', '지금도 도는 큰 덮인 시장']],
+    more: { '불 · 더위와 건물': '불을 막으려 안에 불빛을 두지 않고 담배도 금함 · 빛은 지붕 밑 네모 창으로 듦 · 그래서 안쪽 베데스텐은 하루 몇 시간만 엶(2차)' },
+    techs: [], links: [], src: ['wkBazaar'], words: '그랜드 바자르 카팔르차르시 이스탄불 시장 베데스텐 grand bazaar kapalicarsi', events: [[1456, null, '이스탄불 안쪽 베데스텐 짓기 시작(무렵)']] }),
+  B11({ id: 'dosan', ko: '도산서원', local: '陶山書院', en: 'Dosanseowon', old: '도산서당', u1: '모임', u2: '학교', tags: ['종교(사당 · 제향)'],
+    region: '동아시아', place: '경북 안동 도산면', y: 1574, era: '1560년(또는 1561년) 이황이 도산서당을 지음 · 1574년 제자 · 고을 선비들이 사당을 세워 서원 · 1575년 임금이 이름 판을 내림 · 2019년 세계유산(한국의 서원)', climate: '온대 계절풍',
+    remain: ['확인됨', '서당(이황 때) · 서원(뒤) 건물이 함께 남음 · 강학 · 제향이 이어짐'], restore: ['고쳐 지음', '1969 ~ 1970년 나라가 크게 고침'], material: ['나무', '돌', '기와'], structure: ['나무 짜임', '기둥 · 들보'],
+    size: '사적 넓이 약 50.6 ha · 전교당(강당) 앞 4칸 · 옆 2칸', builder: '이황(서당) · 제자 · 고을 선비(서원)', nowUse: '유적 · 제향 · 관광', rooms: '도산서당 · 전교당 · 동재 · 서재 · 장판각 · 상덕사(사당)', mat0: '나무', roof: '팔작 · 맞배 · 기와', plan: 'seowon', sec: null, risk: '불 · 썩음',
+    history: [['옛 생각', '서원은 아이들 공부방(서당)'], ['새 근거', '이황의 서당이 먼저 있고 뒤에 사당을 갖춘 서원이 생긴 두 겹'], ['지금', '배움 · 선현 기림 · 자연과 어울림을 갖춘 서원(유네스코 글)']],
+    more: { '왜 이 꼴': '앞에 배우는 곳(강당 · 기숙), 뒤 높은 곳에 사당 — 높이로 차례를 드러냄(2차) · 산 · 물 가까이 앉혀 마루로 경치를 들임(유네스코 글)' },
+    views: ['유교 제향을 종교 의례로 보는 견해: 위패를 모시고 제사를 드리는 신앙 공간', '예(禮)로 보는 견해: 스승 · 선현을 기리는 예와 교육의 공간'],
+    techs: ['dougong'], links: ['고을 지도(안동)', '궁정 예법 사전(제향)'], src: ['ekDosan', 'dhDosan'], words: '도산서원 이황 퇴계 안동 서원 서당 dosan seowon', events: [[1574, null, '도산서원 사당 세움'], [1575, null, '도산서원 이름 판 내림']] }),
+  B11({ id: 'sungkyunkwan', ko: '성균관(서울 문묘)', local: '成均館 · 文廟', en: 'Seonggyungwan and Munmyo, Seoul', old: '태학 · 반궁', u1: '모임', u2: '학교', tags: ['종교(문묘 · 석전)'],
+    region: '동아시아', place: '서울 종로구 명륜동', y: 1398, era: '1398년(태조 7) 처음 지음 · 1400년 불 · 1407년(또는 1409년) 다시 지음 · 임진왜란에 거의 탐 · 대성전 1601 ~ 1602년 · 명륜당 1606년 다시 지음', climate: '온대 계절풍',
+    remain: ['확인 전', '1601 ~ 1606년 다시 지은 건물이 중심 · 처음 건물은 없음'], restore: ['고쳐 지음', '대성전 보수 2023 ~ 2026년(긴 평고대 재사용 — 대중 뉴스)'], material: ['나무', '돌', '기와'], structure: ['나무 짜임', '기둥 · 들보'],
+    size: '대성전 앞 5칸 · 옆 4칸 · 명륜당 가운데 3 × 3칸 + 날개 · 유생 정원 200명(세종 때 · 글마다 다름)', builder: '조선 나라', nowUse: '제향(석전) · 유적', rooms: '대성전 · 동무 · 서무(앞 제사) · 명륜당 · 동재 · 서재(뒤 배움) · 존경각(책 곳간)', mat0: '나무', roof: '팔작 · 맞배 · 기와', plan: 'seowon', sec: null, risk: '불 · 썩음',
+    history: [['옛 생각', '지금 건물이 조선 초 건물'], ['새 근거', '처음 건물은 1400년 불과 임진왜란에 사라짐 · 17세기 초에 다시 지음'], ['지금', '나라 최고 배움터 · 문묘 제향이 이어짐']],
+    more: { '왜 이 꼴': '평지에 앞에 제사(대성전) · 뒤에 배움(명륜당)을 두는 「전묘후학」 — 서원(앞 배움 · 뒤 사당)과 차례가 거꾸로(2차)' },
+    views: ['종교 시설로 보는 견해: 공자와 유학자 위패를 모시고 석전을 올리는 곳', '나라 예제 · 교육 시설로 보는 견해: 나라 최고 학교와 그 예식 공간'],
+    techs: ['dougong'], links: ['궁정 예법 사전(석전)'], src: ['ekSungkyun', 'ekMunmyo', 'newsDaesung'], words: '성균관 문묘 대성전 명륜당 석전 유생 sungkyunkwan munmyo', events: [[1398, null, '성균관 처음 지음'], [1601, null, '성균관 대성전 다시 짓기 시작']] }),
+  B11({ id: 'celsus', ko: '켈수스 도서관', local: 'Κέλσου Βιβλιοθήκη', en: 'Library of Celsus, Ephesus', old: '켈수스 도서관', u1: '모임', u2: '도서관', tags: ['무덤(안에 석관)'],
+    region: '서아시아 · 북아프리카', place: '튀르키예 에페소스', y: 117, era: '110년대 짓기 시작 · 마침은 117 ~ 135년 사이(박물관 기록은 113 ~ 117년) · 262년 불로 안과 책이 탐 · 10 ~ 11세기 지진에 앞면 무너짐 · 1970 ~ 1978년 앞면만 다시 세움', climate: '지중해',
+    remain: ['확인됨', '앞면은 1970년대 옛 돌로 다시 쌓은 것(빈 곳은 새 돌 · 조각상은 본뜬 것)'], restore: ['고쳐 지음', '옛 돌을 제자리에 다시 쌓음(아나스틸로시스) · 2024 ~ 2027년 앞면 보존 공사'], material: ['돌(대리석)'], structure: ['쌓기', '기둥 · 들보'],
+    size: '안쪽 방 약 17 × 11 m · 두루마리 약 12,000(벽감 수로 낸 짐작)', builder: '아들 아퀼라가 아버지 켈수스를 기려 지음(박물관 기록은 「켈수스 기부」)', nowUse: '유적 · 관광', rooms: '두 층 기둥 앞면 · 두루마리 벽감 방 · 반원 벽감 밑 석관 방', mat0: '돌', roof: '없음(옛날엔 박공 · 짐작)', sec: 'celsus', risk: '지진',
+    history: [['옛 생각', '2천 년 버틴 앞면 그대로'], ['새 근거', '1970년대 다시 쌓은 앞면'], ['지금', '로마 때 도서관을 보여 주는 대표 유적']],
+    more: { '숨긴 공법': '두루마리 벽감 뒤를 겹벽으로 띄워 습기 · 더위 바뀜을 줄였다는 해석(짐작) · 가운데 기둥을 크게 · 바깥 기둥을 짧게 해 실제보다 커 보이게 함(2차)', '복원 이력': '' },
+    rlog: [[1903, '오스트리아 발굴 · 조각을 거둠'], [1970, '앞면 다시 쌓기 시작(옛 돌 제자리)'], [1978, '앞면 다시 세움 마침'], [2024, '앞면 보존 공사 시작(2027년 끝 목표)']],
+    myths: ['celsusfacade'], techs: ['roundarch'], links: [], src: ['khmCelsus', 'wkCelsus'], words: '켈수스 도서관 에페소스 로마 두루마리 celsus library ephesus', events: [[262, null, '켈수스 도서관 불'], [1978, null, '켈수스 도서관 앞면 다시 세움']] }),
+  B11({ id: 'santpau', ko: '산 파우 병원', local: 'Hospital de la Santa Creu i Sant Pau', en: 'Hospital de Sant Pau, Barcelona', old: '산타 크레우 병원(1401)', u1: '모임', u2: '병원', form: '갈래 꼴',
+    region: '유럽', place: '스페인 바르셀로나', y: 1902, era: '1902년 짓기 시작 · 1923년 설계자가 죽은 뒤 아들이 이어 1930년 무렵 마침(끝 해 갈림) · 2009년 병원은 새 건물로 옮김 · 2009 ~ 2016년 전면 복원', climate: '지중해',
+    remain: ['확인됨', '정원 속 따로 선 동들 · 지하 통로가 남음'], restore: ['고쳐 지음', '2009 ~ 2016년 단계별 전면 복원 · 지금은 연구 · 국제기구 사무실'], material: ['구운 벽돌', '타일', '돌', '쇠(주철)'], structure: ['쌓기', '아치'],
+    size: '에이샴플레 블록 9개 넓이 · 붉은 벽돌 동 12 ~ 27채(셈 갈림 · 48동 계획 중 일부) · 지하 통로 약 1 ~ 2 km', builder: '설계 도메네크 이 몬타네르 · 돈은 은행가 파우 길 유산', nowUse: '연구 · 사무 · 관광', rooms: '정원 · 따로 선 병동 · 관리동 · 지하 통로', mat0: '벽돌', roof: '타일 돔 · 박공', plan: 'santpau', sec: null, risk: '습기',
+    history: [['옛 생각', '가우디가 지은 병원'], ['새 근거', '설계자는 도메네크 이 몬타네르(유네스코 글)'], ['지금', '병원은 옮기고 복원된 근대 건축 유산']],
+    more: { '짜임 원리': '큰 병동 한 채 대신 정원 속에 따로 떨어진 동을 두어 감염을 나누고 햇빛 · 바람이 들게 함 · 환자 · 물건 · 음식 · 약은 땅밑 통로로 다님(유네스코 글: 환기 · 위생 · 진료과 나누기의 대담한 풀이)' },
+    myths: ['notgaudi'], techs: ['pavilionhosp'], links: [], src: ['santpauFdn', 'gencatPau'], words: '산 파우 병원 바르셀로나 도메네크 모데르니스모 sant pau hospital domenech', events: [[1902, null, '산 파우 병원 짓기 시작'], [2009, null, '산 파우 병원 기능 새 건물로 옮김']] }),
+  B11({ id: 'palau', ko: '카탈루냐 음악당', local: 'Palau de la Música Catalana', en: 'Palau de la Música Catalana', old: '오르페오 카탈라 회관', u1: '모임', u2: '회관', tags: ['모임(공연장)'], form: '낱 건물',
+    region: '유럽', place: '스페인 바르셀로나', y: 1908, era: '1905년 짓기 시작 · 1908년 2월 9일 엶(공사 2년 10개월) · 1971년 나라 기념물 · 1982 ~ 1989년 고치고 늘림 · 1997년 세계유산', climate: '지중해',
+    remain: ['확인됨', '공연장으로 계속 씀'], restore: ['고쳐 지음', '1980년대 고치고 늘림(소리 · 단열 새로)'], material: ['쇠(강철)', '유리', '구운 벽돌', '타일'], structure: ['기둥 · 들보', '틀 + 채움'],
+    size: '큰 홀 약 2,200석(2차) · 작은 홀 538석(2004년 · 땅밑)', builder: '합창단 오르페오 카탈라(시민 모금) · 설계 도메네크 이 몬타네르', nowUse: '공연장', rooms: '큰 홀 · 가운데 색유리 천창 · 무대 뒤 뮤즈 조각 · 작은 홀', mat0: '쇠 · 유리 · 벽돌', roof: '평지붕 · 색유리 천창', sec: 'palau', risk: '불',
+    history: [['옛 생각', '가우디 작품'], ['새 근거', '도메네크 이 몬타네르 작품(유네스코 글)'], ['지금', '쇠 뼈대에 유리 피부를 두른 빛의 공연장']],
+    more: { '짜임 원리': '좁은 두 골목 모퉁이라 빛이 모자란 터 → 쇠 뼈대가 무게를 받고 벽을 색유리 막으로 바꾸고 홀 한가운데 큰 천창을 달아 낮빛을 들임(유네스코 글 · 공식)' },
+    myths: ['notgaudi'], techs: ['curtainwall'], links: [], src: ['palauHow', 'wkPalau'], words: '카탈루냐 음악당 팔라우 바르셀로나 도메네크 천창 palau musica catalana', events: [[1908, 2, '카탈루냐 음악당 엶']] })
+);
+
+/* 11판 유네스코 근거 열 — data.unesco.org whc001 소개 글 따옴 */
+WHS_APPLY([
+  ['plantin', '1185', 2005, 'Plantin-Moretus House-Workshops-Museum Complex', 'The Plantin-Moretus Museum is a printing plant and publishing house dating from the Renaissance and Baroque periods'],
+  ['kinderdijk', '818', 1997, 'Mill Network at Kinderdijk-Elshout', 'Construction of hydraulic works for the drainage of land for agriculture and settlement began in the Middle Ages and have continued uninterruptedly'],
+  ['volklingen', '687', 1994, 'Völklingen Ironworks', 'they are the only intact example, in the whole of western Europe and North America, of an integrated ironworks'],
+  ['tomioka', '1449', 2014, 'Tomioka Silk Mill and Related Sites', 'a large raw silk reeling plant whose machinery and industrial expertise'],
+  ['wieliczka', '32', 1978, 'Wieliczka and Bochnia Royal Salt Mines', 'The deposit of rock salt in Wieliczka and Bochnia has been mined since the 13th century'],
+  ['epidaurus', '491', 1988, 'Sanctuary of Asklepios at Epidaurus', 'Its principal monuments, particularly the temple of Asklepios, the Tholos and the Theatre'],
+  ['sydneyopera', '166', 2007, 'Sydney Opera House', 'Inaugurated in 1973, the Sydney Opera House is a great architectural work of the 20th century'],
+  ['naqshejahan', '115', 1979, 'Meidan Emam, Esfahan', 'bordered on all sides by monumental buildings linked by a series of two-storeyed arcades'],
+  ['dosan', '1498', 2019, 'Seowon, Korean Neo-Confucian Academies', 'Learning, veneration of scholars and interaction with the environment were the essential functions of the seowons'],
+  ['celsus', '1018', 2015, 'Ephesus', 'Excavations have revealed grand monuments of the Roman Imperial period including the Library of Celsus'],
+  ['santpau', '804', 1997, 'Palau de la Música Catalana and Hospital de Sant Pau, Barcelona', 'These are two of the finest contributions to Barcelona\'s architecture by the Catalan art nouveau architect Lluís Domènech i Montaner'],
+  ['palau', '804', 1997, 'Palau de la Música Catalana and Hospital de Sant Pau, Barcelona', 'The Palau de la Música Catalana is an exuberant steel-framed structure full of light and space'],
+  ['trajanmkt', '91', 1980, 'Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura', ''],
+  ['grandbazaar', '356', 1985, 'Historic Areas of Istanbul', '']
+]);
+/* 켈수스: 빈 칸 지움(복원 이력은 rlog로) */
+BUILDINGS.find(b => b.id === 'celsus').more['복원 이력'] = undefined; delete BUILDINGS.find(b => b.id === 'celsus').more['복원 이력'];
+/* 그랜드 바자르 · 트라야누스 시장: 유산 글에 이름이 따로 없음 → 「역사 지구 안」만 */
+['grandbazaar', 'trajanmkt'].forEach(id => { const e = BUILDINGS.find(b => b.id === id); e.whs.note = '역사 지구 안 · 유산 글에 이름이 따로 나오지 않음'; });
+
+/* 기술 7 */
+TECHS.push(
+  WAYTECH({ id: 'climbkiln', ko: '오름가마', local: '登窯', en: 'Climbing kiln (sloped kiln)', old: '등요', t1: '일터 설비', t2: '오름가마', region: '동아시아', place: '중국 · 한반도 · 일본', y: 900,
+    era: '중국 남쪽에서 오래 씀 · 한반도 고려청자 가마 10 ~ 14세기', solves: '불길을 한 방향으로 길게 끌어 많은 그릇을 높은 온도로 고르게 구움',
+    principle: ['언덕 비탈에 길쭉한 흙 굴을 놓음', '아래 아궁이 불길이 비탈을 타고 위로 오름', '산소를 줄여 구우면(환원) 철이 푸른빛을 냄'], other: '평지 가마 · 칸막이 오름가마', usedIn: ['gangjin'],
+    history: [['옛 생각', '가마는 아궁이 하나 굴 하나'], ['새 근거', '비탈을 이용해 불길을 끄는 긴 굴'], ['지금', '전통 가마 재현에 씀']], src: ['ekGangjin', 'celadonFe'], words: '오름가마 등요 가마 청자 환원 climbing kiln', sec: 'climbkiln' }),
+  WAYTECH({ id: 'cascademill', ko: '계단 물레방아', local: 'Moulins en cascade', en: 'Cascade of overshot water-mills', old: '—', t1: '일터 설비', t2: '계단 물레방아', region: '유럽', place: '로마 세계(바르베갈 등)', y: 120, strength: '학설',
+    era: '로마 2세기 무렵', solves: '한 줄기 물로 여러 맷돌을 차례로 돌림',
+    principle: ['비탈 위에서 아래로 바퀴를 계단처럼 놓음', '위 바퀴에서 떨어진 물이 아래 바퀴를 돌림', '바퀴 위로 물을 떨어뜨리는 바퀴(위치기)'], other: '낱 물레방아 · 아래치기 바퀴', usedIn: ['barbegal'],
+    history: [['옛 생각', '로마는 사람 · 짐승 힘으로만 빻음'], ['새 근거', '물레바퀴 16개를 잇댄 단지가 있었음'], ['지금', '고대 「공장」 논의의 보기']], src: ['barbegalSA', 'barbegalSR'], words: '계단 물레방아 바르베갈 물레바퀴 overshot water mill cascade', sec: 'cascademill' }),
+  WAYTECH({ id: 'poldermill', ko: '물 퍼 올리는 풍차', local: 'Poldermolen', en: 'Drainage windmill (polder mill)', old: '폴더몰렌', t1: '일터 설비', t2: '물 퍼 올리는 풍차', region: '유럽', place: '네덜란드', y: 1400,
+    era: '15세기 무렵부터 · 킨데르데이크 1738 ~ 1740년', solves: '바다 · 강보다 낮은 땅의 물을 퍼내 땅을 말림',
+    principle: ['바람이 날개를 돌림', '날개 힘으로 물레바퀴(또는 나사)를 돌려 물을 한 단 높이 퍼 올림', '높은 물길에 모은 물을 강물이 낮을 때 수문으로 내보냄'], other: '증기 · 전기 펌프', usedIn: ['kinderdijk'],
+    history: [['옛 생각', '풍차는 곡식을 빻음'], ['새 근거', '낮은 땅 물 빼기 풍차가 따로 있음'], ['지금', '펌프의 예비']], src: ['kdNl'], words: '풍차 물 빼기 폴더 물레바퀴 아르키메데스 나사 polder mill drainage windmill', sec: 'poldermill' }),
+  WAYTECH({ id: 'buttresscore', ko: '버팀 코어', local: 'Buttressed core', en: 'Buttressed core', old: '—', t1: '높이 짜임', t2: '버팀 코어', region: '서아시아 · 북아프리카', place: '두바이 등 초고층', y: 2004,
+    era: '2000년대 초고층', solves: '아주 높은 건물이 바람에 비틀리고 흔들리는 것을 줄임',
+    principle: ['가운데 코어를 세 날개가 서로 받침', '코어는 비틀림, 날개는 옆 힘을 맡음', '위로 갈수록 물러나 바람 소용돌이를 흩뜨림'], other: '튜브 짜임 · 가새 뼈대', usedIn: ['burj'],
+    history: [['옛 생각', '높이는 쇠 뼈대로만'], ['새 근거', '콘크리트 코어 + 날개로 더 높이'], ['지금', '여러 초고층에 씀']], src: ['wkBurj'], words: '버팀 코어 초고층 바람 부르즈 buttressed core skyscraper', sec: 'buttresscore' }),
+  WAYTECH({ id: 'curtainwall', ko: '커튼월', local: 'Curtain wall', en: 'Curtain wall', old: '유리 막벽', t1: '높이 짜임', t2: '커튼월', region: '북아메리카', place: '미국 · 유럽', y: 1950,
+    era: '20세기 초 실험 · 1950년대 사무 건물에 퍼짐(바르셀로나 음악당 1908은 쇠 뼈대 유리 벽의 앞선 보기)', solves: '무게는 뼈대가 받고 바깥벽은 얇은 유리 · 금속 막으로 걸어 빛을 많이 들임',
+    principle: ['기둥 · 보가 무게를 받음', '바깥벽은 뼈대에 「걸어」 맴', '벽이 무게를 받지 않아 얇고 밝음'], other: '무게 받는 벽(내력벽)', usedIn: ['seagram', 'palau'],
+    history: [['옛 생각', '벽이 건물을 받침'], ['새 근거', '뼈대가 받고 벽은 막'], ['지금', '사무 건물의 흔한 겉']], src: ['lpc1664', 'palauHow'], words: '커튼월 유리 벽 막벽 사무 건물 curtain wall', sec: 'curtainwall' }),
+  WAYTECH({ id: 'steppedseats', ko: '계단 객석', local: 'Koilon · cavea', en: 'Stepped seating (theatre bowl)', old: '—', t1: '모임 짜임', t2: '계단 객석', region: '유럽', place: '그리스 · 로마 세계', y: -400,
+    era: '그리스 기원전 5 ~ 4세기 · 로마 때 세운 객석으로 넓어짐', solves: '많은 사람이 무대를 보고 목소리를 들음',
+    principle: ['비탈에 객석을 계단처럼 앉힘', '뒷줄이 앞줄보다 높아 시선 · 소리가 가려지지 않음', '계단 줄이 소리를 뒤로 되튕김'], other: '평지 모임 · 세운 객석(로마)', usedIn: ['epidaurus', 'panathenaic', 'colosseum'],
+    history: [['옛 생각', '속삭임까지 들리는 마법 짜임'], ['새 근거', '되튐과 고요한 땅이 만든 또렷함 · 부풀린 이야기도 있음'], ['지금', '극장 · 경기장의 바탕']], src: ['lokki2013', 'tueEpi'], words: '계단 객석 극장 소리 그리스 로마 cavea koilon stepped seating', sec: 'steppedseats' }),
+  WAYTECH({ id: 'pavilionhosp', ko: '떨어진 동 병원', local: 'Pavilion hospital', en: 'Pavilion-plan hospital', old: '파빌리온식 병원', t1: '모임 짜임', t2: '떨어진 동', region: '유럽', place: '유럽 여러 도시', y: 1860,
+    era: '19세기 중엽 유럽에 퍼짐 · 바르셀로나 산 파우 1902 ~ 1930년 무렵', solves: '병을 옮기는 것을 막고 햇빛 · 바람을 들임',
+    principle: ['병동을 작은 동으로 나눠 따로 세움', '동 사이에 정원 · 바람길', '사람 · 물건은 통로(산 파우는 땅밑)로 다님'], other: '한 채 큰 병원', usedIn: ['santpau'],
+    history: [['옛 생각', '큰 건물 한 채에 모두 모음'], ['새 근거', '나눠 세워 병 옮김을 줄임'], ['지금', '감염 관리 설계의 옛 보기']], src: ['santpauFdn'], words: '파빌리온 병원 떨어진 동 정원 병원 pavilion hospital', sec: 'pavilionhosp' })
+);
+
+/* 흔한 오해 */
+MYTHS.push(
+  { id: 'barbegalflour', s: '바르베갈 물레방아는 아를 고을에 한 해 내내 밀가루를 댔다', f: '돌 위 석회 켜를 보면 해마다 늦여름 ~ 가을에 몇 달씩 멈춤 · 배에 싣는 마른 빵을 만들었다는 학설(2018 논문)', v: '반쯤 맞음', src: 'barbegalSA' },
+  { id: 'oldestmall', s: '트라야누스 시장은 세계에서 가장 오래된 쇼핑몰', f: '가게 꼴 방이 많지만 관청 · 창고 · 가게가 섞인 공공 건물로 봄(박물관)', v: '대체로 틀림(학계 다수)', src: 'trajanMus' },
+  { id: 'bronzebeam', s: '시그램 빌딩 겉의 청동 쇠살이 건물을 받친다', f: '청동 I형 살은 짜임을 드러내려고 붙인 것 · 진짜 기둥은 콘크리트로 감쌈(시 지정 보고서)', v: '틀림', src: 'lpc1664' },
+  { id: 'vanityheight', s: '부르즈 할리파 828 m는 모두 사람이 쓰는 높이', f: '사람이 쓰는 가장 높은 층은 584.5 m · 그 위는 첨탑', v: '틀림', src: 'ctbuhBurj' },
+  { id: 'epiwhisper', s: '에피다우로스 극장 맨 위에서 동전 떨어지는 소리 · 속삭임까지 들린다', f: '2017년 측정: 동전 · 종이 소리는 절반 너머에서 알아듣기 어렵고 속삭임은 맨 앞줄만 · 크게 낸 목소리는 맨 위까지 들림(무대 건물 없는 지금 극장)', v: '반쯤 맞음', src: 'tueEpi' },
+  { id: 'sydneyshell', s: '시드니 오페라하우스 지붕은 얇은 껍데기(셸) 짜임', f: '미리 만든 콘크리트 갈비 위에 판을 얹은 짜임 · 모두 같은 공의 조각', v: '대체로 틀림(학계 다수)', src: 'wkSydney' },
+  { id: 'celsusfacade', s: '켈수스 도서관 앞면은 2천 년을 버틴 그대로', f: '10 ~ 11세기 지진에 무너지고 1970 ~ 1978년 옛 돌로 다시 쌓음', v: '틀림', src: 'wkCelsus' },
+  { id: 'notgaudi', s: '산 파우 병원 · 카탈루냐 음악당은 가우디 작품', f: '설계자는 도메네크 이 몬타네르(유네스코 글)', v: '틀림', src: 'whc804' }
+);
+
+/* 잣대 목록 늘림 */
+REF_NAMES['일터'].push('플랑탱 · 모레투스 인쇄 공방', '강진 고려청자 요지', '킨데르데이크 풍차', '바르베갈 물레방아', '트라야누스 시장', '푈클링겐 제철소', '도미오카 제사장', '비엘리치카 소금 광산', '시그램 빌딩', '부르즈 할리파');
+REF_NAMES['모임'].push('에피다우로스 극장', '시드니 오페라하우스', '파나티나이코 경기장', '낙셰 자한 광장', '그랜드 바자르', '도산서원', '성균관(서울 문묘)', '켈수스 도서관', '산 파우 병원', '카탈루냐 음악당');
+
+/* 짝 맞춤: 기존 기술 usedIn에 새 곳 */
+[['aqueduct', 'barbegal'], ['canallock', 'kinderdijk'], ['roundarch', 'trajanmkt'], ['roundarch', 'celsus'], ['tilework', 'naqshejahan'], ['pendentive', 'naqshejahan'], ['dougong', 'dosan'], ['dougong', 'sungkyunkwan']].forEach(([t, b]) => { const x = TECHS.find(q => q.id === t); if (x && !x.usedIn.includes(b)) x.usedIn.push(b); });
+const colo11 = BUILDINGS.find(b => b.id === 'colosseum'); if (colo11 && !colo11.techs.includes('steppedseats')) colo11.techs.push('steppedseats');
+
+const MORE_PROMPT11 = {
+  plantin: 'Plantin-Moretus printing house in Antwerp, Renaissance courtyard complex with brick wings, wooden printing presses in a workshop room, 16th-17th century, no people',
+  gangjin: 'Goryeo celadon climbing kiln on a hillside in Gangjin Korea, long earthen tunnel kiln stepping up the slope, smoke from the top, 12th century reconstruction, no people',
+  kinderdijk: 'Row of 18th-century drainage windmills at Kinderdijk Netherlands along a canal, brick and thatched mills, scoop wheels, flat polder landscape, no people',
+  barbegal: 'Roman Barbegal water-mill complex near Arles reconstruction: two rows of eight overshot water wheels stepping down a hillside, aqueduct at the top, 2nd century, no people',
+  trajanmkt: 'Trajan\'s Market in Rome as built around 110 AD: semicircular brick terraces of shops and vaulted halls cut into a hillside, no people',
+  volklingen: 'Völklingen Ironworks: blast furnaces, gas pipes and steel frames of a 1930s integrated ironworks, rusted steel, overcast sky, no people',
+  tomioka: 'Tomioka Silk Mill 1872: long timber-framed brick reeling hall with large glass windows and king-post truss roof, French reeling machines inside, no people',
+  wieliczka: 'Wieliczka salt mine underground chapel carved entirely from grey rock salt, salt chandeliers, wooden supports in tunnels, no people',
+  seagram: 'Seagram Building New York 1958: bronze and tinted glass curtain wall tower set back behind a granite plaza with pools, mid-century, no people',
+  burj: 'Burj Khalifa Dubai: Y-shaped tower stepping back in a spiral with a tall spire, desert city at dusk, no people',
+  epidaurus: 'Ancient Greek theatre of Epidaurus: limestone semicircular stepped seating around a round orchestra in a wooded valley, 4th century BC, no people',
+  sydneyopera: 'Sydney Opera House: white tiled concrete shell roofs on a granite podium at the tip of the harbour, no people',
+  panathenaic: 'Panathenaic Stadium in Athens: horseshoe-shaped white marble stadium with stepped seats in a valley, no people',
+  naqshejahan: 'Naqsh-e Jahan Square in Isfahan, 17th century: vast rectangular square ringed by two-storey arcades, blue-tiled domes of the Shah Mosque and Sheikh Lotfollah Mosque, Ali Qapu palace, no people',
+  grandbazaar: 'Grand Bazaar of Istanbul 15th century: stone bedesten hall with rows of brick domes, covered vaulted streets lined with shops, light from small high windows, no people',
+  dosan: 'Dosan Seowon Confucian academy in Andong Korea: modest wooden lecture hall and dormitories with tiled roofs, shrine at the top of the slope, river view, Joseon period, no people',
+  sungkyunkwan: 'Seonggyungwan and Munmyo shrine in Seoul: Daeseongjeon shrine hall in front and Myeongnyundang lecture hall behind, old ginkgo trees, Joseon period, no people',
+  celsus: 'Library of Celsus at Ephesus as built in the 2nd century: two-storey marble facade with paired columns and statues in niches, scroll niches inside, no people',
+  santpau: 'Hospital de Sant Pau in Barcelona: separate red-brick modernista pavilions with tiled domes in gardens, linked by underground tunnels, early 20th century, no people',
+  palau: 'Palau de la Música Catalana concert hall: stained-glass skylight dome in the centre of the ceiling, glass walls, mosaic and sculpture around the stage, no people',
+  climbkiln: 'Cross-section diagram of a climbing kiln on a hillside: firebox at the bottom, long sloping chamber of pots, chimney at the top, flame moving upward, labels in Korean',
+  cascademill: 'Cross-section diagram of a Roman cascade of overshot water wheels stepping down a slope, water falling from wheel to wheel, labels in Korean',
+  poldermill: 'Cross-section diagram of a Dutch drainage windmill lifting water with a scoop wheel from a low polder ditch to a higher canal, labels in Korean',
+  buttresscore: 'Plan diagram of a buttressed core skyscraper: hexagonal central core braced by three wings in a Y shape, labels in Korean',
+  curtainwall: 'Cross-section diagram of a curtain wall: floor slabs and columns carry the load, thin glass and metal wall hung on the frame, labels in Korean',
+  steppedseats: 'Cross-section diagram of an ancient Greek theatre: stepped seats rising up a slope, sound reflecting from rows back to listeners, labels in Korean',
+  pavilionhosp: 'Plan diagram of a pavilion hospital: separate ward pavilions in gardens linked by corridors and underground tunnels, labels in Korean'
+};
+
+/* 경계 사례 더함 */
+const BOUNDARY11 = [['일터인가 물인가(물 빼는 풍차)', 'kinderdijk'], ['일터인가 사는 집인가(사무 · 호텔 · 집 섞임)', 'burj'], ['모임(학교)인가 종교(사당)인가', 'dosan'], ['일터인가 다스림인가(관청이었을 수 있음)', 'trajanmkt']];
+
 /* 단면 · 평면 그림 — 짓는 도면 아님 · 비례는 대략 · 점선 = 짐작 */
 const T = (x, y, s, a = 'middle', c = 'd-tx') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
 const L = (x1, y1, x2, y2, c = 'd-ln') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
@@ -3474,6 +3787,64 @@ Object.assign(PLAN, {
     T(160, 64, '위 궐(왕이 머묾)', 'middle', 'd-txs') + T(160, 124, '아래 궐(일 봄)', 'middle', 'd-txs') + T(60, 94, '좌전(종묘 몫)', 'middle', 'd-txs') + T(260, 94, '우실(사직 몫)', 'middle', 'd-txs') + T(160, 196, '남한산성 행궁 배치 · 대략', 'middle', 'd-txs')
 });
 
+/* ───────── 11판 · 일터 · 모임 ───────── */
+const STEPS11 = (x0, y0, n, dx, dy, c = 'd-stone') => Array.from({ length: n }, (_, i) => R(x0 + i * dx, y0 - (i + 1) * dy, Math.abs(dx) * (n - i), dy, c)).join('');
+Object.assign(DRAW, {
+  plantin: () => GROUND(180) + R(20, 90, 80, 90, 'd-wall2') + R(220, 90, 80, 90, 'd-wall2') + R(100, 120, 120, 60, 'd-earth3') + P('M16 92L60 60L104 92Z', 'd-roof') + P('M216 92L260 60L304 92Z', 'd-roof') +
+    R(34, 140, 18, 40, 'd-wood') + R(60, 150, 26, 30, 'd-wood2') + R(234, 120, 52, 4, 'd-floor2') + R(234, 150, 52, 4, 'd-floor2') +
+    T(160, 112, '안뜰', 'middle', 'd-txs') + T(60, 54, '공방 날개(인쇄기)', 'middle', 'd-txs') + T(260, 54, '살림 · 가게 날개', 'middle', 'd-txs') + T(160, 196, '안뜰을 둘러싼 인쇄 일터 · 대략', 'middle', 'd-txs'),
+  climbkiln: () => P('M0 190L320 70V200H0Z', 'd-earth') + P('M30 178L280 84', 'd-ln') + P('M40 184L60 176L270 98L290 90L290 104L60 190Z', 'd-earth2') +
+    [90, 130, 170, 210, 250].map(x => { const y = 184 - (x - 40) * 0.375; return C(x, y - 6, 4, 'd-stone') + C(x + 10, y - 10, 4, 'd-stone'); }).join('') +
+    FL(52, 184, 0.8) + P('M70 176Q160 140 280 92', 'd-smk') + R(286, 60, 10, 34, 'd-wall2') +
+    T(46, 200, '아궁이', 'start', 'd-txs') + T(150, 116, '그릇 칸(비탈 따라 길게)', 'middle', 'd-txs') + T(300, 54, '굴뚝 쪽', 'end', 'd-txs') + T(200, 196, '불길이 비탈을 타고 오름 · 대략', 'middle', 'd-txs'),
+  poldermill: () => R(0, 150, 140, 50, 'd-earth') + R(0, 140, 120, 10, 'd-wat') + R(200, 110, 120, 90, 'd-earth') + R(200, 100, 120, 14, 'd-wat') + R(140, 100, 60, 100, 'd-earth2') +
+    P('M150 100L160 40H190L200 100Z', 'd-wood2') + P('M156 42L175 22L194 42Z', 'd-roof') + L(175, 30, 145, 4, 'd-ln') + L(175, 30, 205, 56, 'd-ln') + L(175, 30, 203, 4, 'd-ln') + L(175, 30, 147, 56, 'd-ln') +
+    C(140, 132, 16, 'd-wood') + P('M124 140Q140 120 200 108', 'd-smk') +
+    T(60, 134, '낮은 땅 물길', 'middle', 'd-txs') + T(260, 94, '높은 저수 물길', 'middle', 'd-txs') + T(116, 172, '물레바퀴', 'end', 'd-txs') + T(160, 196, '바람 → 날개 → 물레바퀴 → 물을 한 단 위로 · 대략', 'middle', 'd-txs'),
+  cascademill: () => P('M0 60L320 170V200H0Z', 'd-earth') + [0, 1, 2, 3, 4, 5].map(i => { const x = 40 + i * 46, y = 74 + i * 16; return R(x - 18, y, 36, 22, 'd-earth3') + C(x, y + 12, 11, 'd-wood') + P(`M${x - 24} ${y - 2}h${16}`, 'd-wat2') + P(`M${x + 8} ${y + 4}Q${x + 22} ${y + 10} ${x + 26} ${y + 18}`, 'd-smk2'); }).join('') +
+    R(0, 64, 30, 8, 'd-wat') + T(16, 56, '물길', 'middle', 'd-txs') + T(200, 70, '위 바퀴 물이 아래 바퀴로', 'middle', 'd-txs') + T(160, 196, '계단 물레방아 단면 · 바퀴 꼴 짐작 · 대략', 'middle', 'd-txs'),
+  trajanmkt: () => P('M0 70Q160 40 320 70V200H0Z', 'd-earth2') + STEPS11(20, 196, 5, 0, 0) +
+    [0, 1, 2, 3].map(i => R(40 + i * 40, 180 - i * 30, 280 - i * 40 - 40, 30, 'd-wall2') + [0, 1, 2].map(j => P(`M${60 + i * 40 + j * 30} ${180 - i * 30}v-14a8 8 0 0 1 16 0v14`, 'd-wall')).join('')).join('') +
+    T(20, 64, '깎은 언덕', 'start', 'd-txs') + T(300, 60, '층마다 물러남', 'end', 'd-txs') + T(160, 196, '계단식 여러 층 · 아치 방 · 대략', 'middle', 'd-txs'),
+  volklingen: () => GROUND(184) + [60, 110, 160, 210].map(x => P(`M${x - 14} 184V100L${x - 8} 70H${x + 8}L${x + 14} 100V184`, 'd-wall2') + R(x - 10, 60, 20, 10, 'd-wall')).join('') +
+    P('M40 52H280', 'd-ln') + P('M250 184V40H290V184', 'd-wall2') + P('M60 70Q160 30 260 60', 'd-smk2') + T(270, 34, '석탄탑', 'middle', 'd-txs') + T(135, 46, '가스 → 송풍 기관 → 용광로', 'middle', 'd-txs') + T(130, 196, '용광로 줄 · 대략', 'middle', 'd-txs'),
+  tomioka: () => GROUND(180) + R(20, 110, 280, 70, 'd-wall2') + P('M14 112L160 64L306 112Z', 'd-roof') + P('M40 112L160 72L280 112', 'd-ln') + L(160, 72, 160, 112, 'd-ln') + L(100, 92, 120, 112, 'd-ln') + L(220, 92, 200, 112, 'd-ln') +
+    [40, 80, 120, 160, 200, 240].map(x => R(x, 124, 24, 30, 'd-light')).join('') + [40, 100, 160, 220, 280].map(x => L(x, 110, x, 180, 'd-wood')).join('') +
+    T(160, 58, '세모 트러스 — 가운데 기둥 없음', 'middle', 'd-txs') + T(160, 172, '큰 유리창', 'middle', 'd-txs') + T(160, 196, '나무 뼈대 + 벽돌 채움 · 실 켜는 큰 방 · 대략', 'middle', 'd-txs'),
+  wieliczka: () => R(0, 0, 320, 200, 'd-earth3') + R(0, 0, 320, 24, 'd-earth') + L(0, 24, 320, 24) + R(40, 24, 8, 160, 'd-floor2') + R(260, 24, 8, 120, 'd-floor2') +
+    [[48, 60, 200], [48, 110, 210], [48, 150, 150]].map(([x, y, w]) => R(x, y, w, 10, 'd-floor2')).join('') + R(120, 122, 80, 30, 'd-floor2') + [130, 150, 170, 190].map(x => L(x, 122, x, 152, 'd-wood')).join('') +
+    T(44, 18, '땅 위', 'start', 'd-txs') + T(160, 170, '소금 방 · 나무 버팀', 'middle', 'd-txs') + T(56, 196, '수직갱', 'middle', 'd-txs') + T(220, 196, '층층이 갱도 · 대략(짓는 도면 아님)', 'middle', 'd-txs'),
+  curtainwall: () => GROUND(188) + [40, 80, 120, 160].map(y => R(60, y, 160, 6, 'd-floor')).join('') + R(70, 40, 10, 148, 'd-wall2') + R(200, 40, 10, 148, 'd-wall2') + R(224, 34, 6, 154, 'd-light') + [40, 80, 120, 160].map(y => L(218, y + 3, 224, y + 3, 'd-ln')).join('') +
+    T(236, 60, '유리 막벽', 'start', 'd-txs') + T(236, 76, '(뼈대에 걺)', 'start', 'd-txs') + T(140, 30, '바닥 판 · 기둥이 무게를 받음', 'middle', 'd-txs') + T(160, 200, '커튼월 단면 · 대략', 'middle', 'd-txs'),
+  buttresscore: () => C(160, 104, 18, 'd-wall') + [90, 210, 330].map(a => { const r = a * Math.PI / 180, x = 160 + Math.cos(r) * 70, y = 104 + Math.sin(r) * 70; return P(`M${160 + Math.cos(r - 0.25) * 18} ${104 + Math.sin(r - 0.25) * 18}L${x + Math.cos(r - 1.57) * 14} ${y + Math.sin(r - 1.57) * 14}L${x + Math.cos(r + 1.57) * 14} ${y + Math.sin(r + 1.57) * 14}L${160 + Math.cos(r + 0.25) * 18} ${104 + Math.sin(r + 0.25) * 18}Z`, 'd-wall2'); }).join('') +
+    T(160, 108, '코어', 'middle', 'd-txs') + T(230, 40, '날개 셋(Y자)', 'start', 'd-txs') + T(160, 196, '버팀 코어 평면 뜻 그림 · 그 건물 도면 아님', 'middle', 'd-txs'),
+  steppedseats: () => P('M0 190L60 190L300 50V200H0Z', 'd-earth') + Array.from({ length: 9 }, (_, i) => R(70 + i * 26, 172 - i * 14, 26, 14, 'd-stone')).join('') + R(10, 182, 50, 8, 'd-floor2') +
+    C(34, 170, 6, 'd-wood') + P('M40 168Q140 130 280 70', 'd-smk') + P('M200 108Q170 120 140 140', 'd-smk2') +
+    T(34, 158, '배우', 'middle', 'd-txs') + T(190, 80, '소리', 'middle', 'd-txs') + T(60, 110, '계단 줄이 소리를 되튕김', 'start', 'd-txs') + T(160, 200, '계단 객석 단면 · 대략', 'middle', 'd-txs'),
+  sydneyopera: () => WATER(180) + R(30, 160, 260, 20, 'd-stone') + P('M60 160Q90 70 140 50Q120 110 130 160Z', 'd-stone') + P('M130 160Q160 80 210 66Q190 120 200 160Z', 'd-stone') + P('M200 160Q220 110 260 100Q250 130 256 160Z', 'd-stone') +
+    T(160, 40, '껍데기 = 같은 공의 조각', 'middle', 'd-txs') + T(160, 174, '계단 단(포디움)', 'middle', 'd-txs') + T(160, 196, '옆 모습 · 대략', 'middle', 'd-txs'),
+  celsus: () => GROUND(184) + R(40, 170, 240, 14, 'd-stone') + COLS(56, 8, 30, 120, 50, 8) + R(46, 110, 228, 10, 'd-stone') + COLS(70, 6, 36, 66, 44, 7) + R(56, 58, 208, 8, 'd-stone') +
+    P('M130 120v40h60v-40', 'd-ln-gs') + T(160, 146, '석관 방(밑)', 'middle', 'd-txs') + T(160, 50, '두 층 기둥 앞면(1970년대 다시 쌓음)', 'middle', 'd-txs') + T(160, 198, '켈수스 도서관 앞면 · 대략', 'middle', 'd-txs'),
+  palau: () => GROUND(186) + R(30, 60, 260, 126, 'd-wall2') + R(40, 70, 240, 116, 'd-earth3') + P('M110 70Q160 40 210 70Z', 'd-light') + [60, 100, 220, 260].map(x => R(x - 6, 90, 12, 60, 'd-light')).join('') +
+    R(130, 150, 60, 36, 'd-floor2') + P('M160 70L160 150', 'd-smk2') + T(160, 34, '색유리 천창', 'middle', 'd-txs') + T(60, 166, '유리 벽', 'middle', 'd-txs') + T(160, 140, '무대', 'middle', 'd-txs') + T(160, 200, '쇠 뼈대 + 유리 피부 단면 · 대략', 'middle', 'd-txs'),
+  pavilionhosp: () => R(0, 0, 320, 200, 'd-earth3') + [[30, 30], [110, 30], [190, 30], [30, 110], [110, 110], [190, 110]].map(([x, y]) => R(x, y, 60, 40, 'd-wall2')).join('') + R(260, 60, 50, 80, 'd-wall') +
+    P('M60 70V110M140 70V110M220 70V110M90 90H260', 'd-ln-gs') + T(285, 104, '관리', 'middle', 'd-txs') + T(175, 84, '땅밑 통로(점선)', 'middle', 'd-txs') + T(160, 194, '정원 속 따로 선 병동 · 평면 뜻 그림', 'middle', 'd-txs')
+});
+Object.assign(PLAN, {
+  epidaurus: () => P('M30 170A130 130 0 1 1 290 170', 'd-stone') + P('M60 170A100 100 0 1 1 260 170', 'd-earth3') + [70, 80, 90].map(r => P(`M${160 - r} 170A${r} ${r} 0 1 1 ${160 + r} 170`, 'd-ln')).join('') + P('M136 170A24 24 0 0 1 184 170Z', 'd-floor2') + R(110, 174, 100, 8, 'd-wall2') +
+    T(160, 164, '둥근 마당', 'middle', 'd-txs') + T(160, 30, '위 객석', 'middle', 'd-txs') + T(160, 196, '무대 건물 터(아래 띠)', 'middle', 'd-txs'),
+  panathenaic: () => P('M40 40H220A60 60 0 0 1 220 160H40', 'd-stone') + P('M50 60H220A40 40 0 0 1 220 140H50', 'd-earth3') + L(50, 100, 220, 100, 'd-ln-gs') +
+    T(130, 90, '머리핀 꼴 달리기 길', 'middle', 'd-txs') + T(20, 100, '들머리', 'start', 'd-txs') + T(160, 190, '평면 · 대략', 'middle', 'd-txs'),
+  naqshejahan: () => R(60, 10, 200, 180, 'd-wall2') + R(72, 22, 176, 156, 'd-earth3') + C(160, 186, 10, 'd-stone') + R(150, 176, 20, 14, 'd-wall') + C(250, 100, 9, 'd-stone') + R(48, 92, 24, 18, 'd-wall') + R(150, 6, 20, 16, 'd-wall') +
+    T(160, 100, '넓은 마당(남북 약 560 m)', 'middle', 'd-txs') + T(160, 170, '샤 모스크', 'middle', 'd-txs') + T(264, 120, '로트폴라', 'start', 'd-txs') + T(44, 86, '알리 카푸', 'end', 'd-txs') + T(160, 34, '시장 문', 'middle', 'd-txs'),
+  grandbazaar: () => R(10, 10, 300, 180, 'd-earth3') + [40, 80, 120, 160].map(y => R(14, y, 292, 6, 'd-road')).join('') + [60, 120, 180, 240].map(x => R(x, 14, 6, 172, 'd-road')).join('') +
+    R(110, 70, 60, 50, 'd-wall') + R(200, 120, 56, 50, 'd-wall') + T(140, 98, '안쪽 베데스텐', 'middle', 'd-txs') + T(228, 148, '산달', 'middle', 'd-txs') + T(160, 198, '덮인 길 그물 · 대략', 'middle', 'd-txs'),
+  seowon: () => P('M0 200L0 20L320 20V200', 'd-earth3') + R(130, 26, 60, 30, 'd-wall2') + R(110, 80, 100, 36, 'd-wall2') + R(60, 130, 50, 26, 'd-wall2') + R(210, 130, 50, 26, 'd-wall2') + R(150, 176, 20, 14, 'd-wall') +
+    T(160, 44, '사당(높은 곳)', 'middle', 'd-txs') + T(160, 102, '강당', 'middle', 'd-txs') + T(85, 172, '동재', 'middle', 'd-txs') + T(235, 172, '서재', 'middle', 'd-txs') + T(250, 30, '뒤가 높음 ↑', 'start', 'd-txs') + T(160, 198, '서원 배치 뜻 그림(성균관은 앞뒤가 거꾸로)', 'middle', 'd-txs'),
+  santpau: () => R(0, 0, 320, 200, 'd-earth3') + R(130, 10, 60, 40, 'd-wall') + [[30, 70], [100, 70], [190, 70], [260, 70], [30, 140], [100, 140], [190, 140], [260, 140]].map(([x, y]) => R(x, y, 40, 40, 'd-wall2')).join('') +
+    P('M160 50V190M50 110H280M50 180H280', 'd-ln-gs') + T(160, 34, '관리동', 'middle', 'd-txs') + T(166, 128, '땅밑 통로', 'start', 'd-txs')
+});
+
 {
 /* ───────── 바탕 ───────── */
 const $ = s => document.querySelector(s);
@@ -3676,7 +4047,7 @@ const covReport = () => {
   out.pairs = AXES.tech.list.filter(e => e.t1 === '지킴 부품'); out.pairMiss = out.pairs.filter(e => !e.pair).map(e => e.ko);
   out.faith = AXES.use.list.filter(e => e.u1 === '종교'); out.faithMiss = out.faith.filter(e => !e.views || !e.views[0] || !e.views[1]).map(e => e.ko);
   out.noSubst = ALL.filter(e => !SUBST.some(r => r.v.some(v => norm(v).includes(norm(e.ko)) || norm(e.ko).includes(norm(v.replace(/\(.*?\)/g, '')))))).map(e => e.ko);
-  out.boundary = [['쓰임이 학설로 갈림(무덤 · 제단 · 표지)', 'dolmenk'], ['쓰임이 학설로 갈림(무덤 · 해 · 모임)', 'stonehenge'], ['묻힌 사람이 학설로 갈림', 'janggun'], ['쓰임이 바뀜(성당 → 모스크 → 박물관 → 모스크)', 'hagiasophia'], ['건물인가 다시 짓는 솜씨인가', 'ise'], ['쓰임이 학설로 갈림', 'greatbath'], ['쓰임이 학설로 갈림', 'temazcal'], ['건물인가 살림 기구인가', 'kotatsu'], ['한 건물인가 여럿인가', 'caracalla'], ['지은 것인가 고쳐 지은 것인가', 'gangnyeong'], ['목욕 + 다스림 겹침', 'onyang'], ['건물인가 땅 꼴인가(파서 만든 집)', 'cappadocia'], ['건물인가 땅 꼴인가(파서 만든 집)', 'yaodong'], ['건물인가 살림 기구인가(접어 옮김)', 'ger'], ['건물인가 살림 기구인가(접어 옮김)', 'blacktent'], ['쓰임이 학설로 갈림(관측대 · 제단 · 상징)', 'cheomseong'], ['건물인가 터인가(바깥 모임)', 'thingvellir'], ['지은 것인가 다시 지은 것인가(기록으로 다시 지음)', 'hwaseonghg'], ['쓰임이 학설로 갈림(서울인가 의식 도시인가)', 'persepolis'], ['물인가 다리인가(물이 건너는 다리)', 'pontdugard'], ['물인가 길인가(둑 위 큰길)', 'afsluit'], ['건물인가 해마다 다시 짓는 솜씨인가', 'qeswachaka'], ['지은 것인가 그때만 놓은 것인가(쓰고 걷음)', 'baedari'], ['길인가 지킴인가(군선 항구)', 'cothon'], ['일터(창고)인가 종교(절 안)인가', 'panjeon'], ['기념물인가 일터(무선 탑)인가', 'eiffel'], ['사는 집인가 옛 성인가', 'kowloon'], ['제단인가 무덤인가', 'moai']];
+  out.boundary = [...(typeof BOUNDARY11 !== 'undefined' ? BOUNDARY11 : []), ['쓰임이 학설로 갈림(무덤 · 제단 · 표지)', 'dolmenk'], ['쓰임이 학설로 갈림(무덤 · 해 · 모임)', 'stonehenge'], ['묻힌 사람이 학설로 갈림', 'janggun'], ['쓰임이 바뀜(성당 → 모스크 → 박물관 → 모스크)', 'hagiasophia'], ['건물인가 다시 짓는 솜씨인가', 'ise'], ['쓰임이 학설로 갈림', 'greatbath'], ['쓰임이 학설로 갈림', 'temazcal'], ['건물인가 살림 기구인가', 'kotatsu'], ['한 건물인가 여럿인가', 'caracalla'], ['지은 것인가 고쳐 지은 것인가', 'gangnyeong'], ['목욕 + 다스림 겹침', 'onyang'], ['건물인가 땅 꼴인가(파서 만든 집)', 'cappadocia'], ['건물인가 땅 꼴인가(파서 만든 집)', 'yaodong'], ['건물인가 살림 기구인가(접어 옮김)', 'ger'], ['건물인가 살림 기구인가(접어 옮김)', 'blacktent'], ['쓰임이 학설로 갈림(관측대 · 제단 · 상징)', 'cheomseong'], ['건물인가 터인가(바깥 모임)', 'thingvellir'], ['지은 것인가 다시 지은 것인가(기록으로 다시 지음)', 'hwaseonghg'], ['쓰임이 학설로 갈림(서울인가 의식 도시인가)', 'persepolis'], ['물인가 다리인가(물이 건너는 다리)', 'pontdugard'], ['물인가 길인가(둑 위 큰길)', 'afsluit'], ['건물인가 해마다 다시 짓는 솜씨인가', 'qeswachaka'], ['지은 것인가 그때만 놓은 것인가(쓰고 걷음)', 'baedari'], ['길인가 지킴인가(군선 항구)', 'cothon'], ['일터(창고)인가 종교(절 안)인가', 'panjeon'], ['기념물인가 일터(무선 탑)인가', 'eiffel'], ['사는 집인가 옛 성인가', 'kowloon'], ['제단인가 무덤인가', 'moai']];
   out.homes = AXES.use.list.filter(e => e.u1 === '사는 집'); out.rebuildMiss = out.homes.filter(e => !Array.isArray(e.rebuild) || !['확인됨', '확인 전', '없음'].includes(e.rebuild[0])).map(e => e.ko);
   out.rebuild = countBy(out.homes.filter(e => Array.isArray(e.rebuild)), e => e.rebuild[0]);
   out.remain = countBy(AXES.use.list, remainOf); out.restore = countBy(AXES.use.list, restoreOf);
@@ -3759,6 +4130,7 @@ if (typeof MORE_PROMPT6 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT6);
 if (typeof MORE_PROMPT7 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT7);
 if (typeof MORE_PROMPT8 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT8);
 if (typeof MORE_PROMPT9 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT9);
+if (typeof MORE_PROMPT11 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT11);
 const DEFENCE = e => e.u1 === '지킴 성곽' || e.u1 === '무덤' || e.t1 === '옮기기' || ['지킴 부품', '다지기', '터 · 도시 짜기'].includes(e.t1) || e.id === 'seokchuk';
 const buildPrompt = (id, kind) => {
   const e = byId[id], body = PROMPT_EN[id] || e.en;
