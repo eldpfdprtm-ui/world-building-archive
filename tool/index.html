@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>동서고금 집 · 성곽 · 건축 도감 · 22판 · 내부</title>
+<title>동서고금 집 · 성곽 · 건축 도감 · 23판 · 내부</title>
 <meta name="claude:search" content="동서고금의 집 · 성곽 · 도성 · 목욕탕 · 난방 기술과 성 부품(옹성 · 해자 · 치 · 여장) · 절 · 탑 · 교회 · 모스크 · 신전 · 사당 · 고인돌 · 피라미드 · 능 · 움집 · 게르 · 이글루 · 토루 · 바람 탑 · 궁궐 · 행궁 · 의사당 · 첨성대 · 개선문 · 저수지 · 둑 · 카나트 · 물길 다리 · 운하 · 등대 · 돌다리 · 배다리 · 줄다리를 쓰임 축과 기술 축으로 나눠 찾는 건축 도감입니다. 세로 분류 칸에서 고르거나 찾기 칸에 이름을 치면 건물 한 장에 사진 · 복원 그림 · 평면 · 단면이 나란히 나오고, 남아 있음 · 복원 여부 · 출처 줄이 붙습니다. 온돌 · 하이포코스트 · 하맘 · 반야 같은 난방 · 목욕 갈래를 견줌 판 · 대입표 · 교차표 · 연표로 볼 수 있습니다. 건축 사전, 건축사 백과, 문화유산 목록과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
@@ -232,7 +232,7 @@ footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);
 <marker id="a-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
 </defs></svg>
 <header class="top">
- <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 22판 · 내부</span></div>
+ <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 23판 · 내부</span></div>
  <div class="bar">
   <button class="ib" id="home" title="처음 화면" aria-label="처음 화면">⌂ 처음</button>
   <button class="ib" id="back" title="이전 화면" aria-label="이전 화면">◀ 이전</button>
@@ -4068,6 +4068,43 @@ REF_NAMES['지킴 성곽'].push('울주 언양읍성', '울산 경상좌도병�
   Object.entries(en).forEach(([id, v]) => { const b = by(id); if (b) { b.en = v; if (!b.src.includes('khsEnSearch')) b.src.push('khsEnSearch'); } });
 })();
 const MORE_PROMPT22 = {};
+
+/* ───────── 23판 — 남은 낱 건물(카라칼라 · 두브로브니크 · 장안 · 파나마 · 금문교) · 센토 통계표 ───────── */
+Object.assign(SRC, {
+  sspCaracalla: R21('로마 특별 감독청 — Terme di Caracalla', 'https://soprintendenzaspecialeroma.it/luoghi/terme-di-caracalla/', '관리 기관 기록'),
+  cwDubrovnik: R21('두브로브니크 옛 문화 벗 모임(성벽 관리) — The City Walls', 'https://citywallsdubrovnik.hr/the-city-walls/?lang=en', '관리 기관 기록'),
+  hrRegDubrovnik: R21('크로아티아 문화재 등록부 Z-3818 — Kulturno-povijesna urbanistička cjelina Dubrovnika', 'https://registar.kulturnadobra.hr/api/kulturno-dobro/134702', '나라 문화재 등록 기록(등록부 앱이 부르는 공개 자료)'),
+  ggbTraffic: R21('금문교 관리 기관 — Traffic & Toll Data', 'https://www.goldengate.org/bridge/history-research/statistics-data/traffic-toll-data/', '운영 기관 기록'),
+  acpHistory: R21('파나마 운하청 — History of the Panama Canal', 'https://pancanal.com/en/history-of-the-panama-canal/', '운영 기관 기록'),
+  mhlwEisei25: R21('일본 후생노동성 「衛生行政報告例」 2025년도 결과 — 표4 생활위생 시설 수', 'https://www.mhlw.go.jp/toukei/saikin/hw/eisei_houkoku/25/dl/kekka3.pdf', '나라 통계표(각 해 말 기준)'),
+  gobQeswa: R21('페루 문화부 소식 — Q\'eswachaka 무형유산 등재', 'https://www.gob.pe/institucion/cultura/noticias/46224-conocimientos-saberes-y-rituales-asociados-a-la-renovacion-anual-del-puente-q-eswachaka-son-declarados-patrimonio-cultural-inmaterial-de-la-humanidad', '정부 소식 글', '2차'),
+  irciGer: R21('IRCI 무형유산 자료 — Mongol Ger', 'https://www.irci.jp/rdb/item/13439', '유네스코 협력 기관 자료집', '2차')
+});
+const Q23 = [
+  ['caracalla', 'remain', 'sspCaracalla', 'I biglietti per l’accesso all’area archeologica sono nominativi e sono acquistabili esclusivamente sul portale ufficiale Musei Italiani', '유적 구역을 표를 사서 들어감'],
+  ['caracalla', 'era', 'sspCaracalla', 'inaugurò l’edificio nel 216 d.C.', '216년 열음'],
+  ['dubrovnik', 'remain', 'cwDubrovnik', 'The 1940m long walls consist of the main city wall, sixteen towers, three fortresses, six bastions', '성벽 관리 모임 기록'],
+  ['dubrovnik', 'size', 'cwDubrovnik', 'The 1940m long walls', '길이 1,940 m'],
+  ['dubrovnik', 'remain', 'hrRegDubrovnik', 'Do danas je zadržao svoju cjelovitost, opseg, materijalni i duhovni integritet', '옛 도시 전체가 나라 등록 문화재(2007) · 성벽만 따로 든 줄은 없음'],
+  ['changan', 'remain', 'gwyb1961', '156　21　大明宫遺址　唐　陕西省西安市', '1961년 첫 명단 · 장안성 안 궁 터'],
+  ['changan', 'remain', 'gwyb1961', '63　16　大雁塔　唐　陕西省西安市', '1961년 첫 명단 · 장안성 안 탑 · 「唐长安城」 이름 줄은 명단에 없음'],
+  ['goldengate', 'remain', 'ggbTraffic', 'Today, 39 million vehicles cross the Golden Gate Bridge.', '지금도 차가 다님'],
+  ['panama', 'remain', 'acpHistory', 'the Canal operates 24 hours a day, 365 days a year, offering transit service to ships from all nations', '지금도 배가 다님'],
+  ['panama', 'size', 'acpHistory', 'The Panama Canal has a length of approximately 80 kilometers between the Atlantic and Pacific oceans.', '길이 약 80 km'],
+  ['sento', 'remain', 'mhlwEisei25', '一般公衆浴場 3 120 3 000 2 847 2 730 2 614 △ 116 △ 4.2', '2025년도 말 2,614곳 · 한 해에 116곳(4.2%) 줄어듦']
+];
+(() => {
+  const by = id => BUILDINGS.find(b => b.id === id);
+  const add = (b, s) => { if (!b.src.includes(s)) b.src.push(s); };
+  Q23.forEach(([id, k, s, q, n]) => { const b = by(id); if (!b) return; add(b, s); (b.proof = b.proof || []).push({ k, s, p: SRC[s].t, q, n }); });
+  [['qeswachaka', 'gobQeswa'], ['ger', 'irciGer']].forEach(([id, s]) => { const b = by(id); if (b) add(b, s); });
+  const set = (id, f, v) => { const b = by(id); if (b) b[f] = v; };
+  set('panama', 'size', '길이 약 80 km(운하청) · 갑문 세 곳(가툰 · 페드로 미겔 · 미라플로레스)');
+  set('dubrovnik', 'size', '길이 1,940 m(성벽 관리 모임) · 탑 16 · 요새 3 · 보루 6 · 높이 최대 25 m(2차)');
+  set('sento', 'size', '일본 일반 공중목욕탕 2,614곳(2025년도 말 · 후생노동성 통계) · 2021년도 말 3,120곳에서 줄어듦');
+  const s = by('sento'); if (s) s.events = (s.events || []).concat([[2025, null, '일본 일반 공중목욕탕 2,614곳(해 말)']]);
+})();
+const MORE_PROMPT23 = {};
 
 /* 단면 · 평면 그림 — 짓는 도면 아님 · 비례는 대략 · 점선 = 짐작 */
 const T = (x, y, s, a = 'middle', c = 'd-tx') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
