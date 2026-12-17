@@ -188,7 +188,7 @@ document.addEventListener('click', ev => {
   const d = b.dataset;
   if (d.jump) { const t = document.getElementById(d.jump); if (t) { t.scrollIntoView({ block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1200); } }
   else if (d.calgo) { const [y, m] = d.calgo.split(':').map(Number); cal = { y, m }; store.set('cal', cal); go({ panel: 'year' }); }
-  else if (d.dlall) { const txt = ALL.flatMap(e => (e.kind === 'b' ? ['복원', '단면', '평면'] : ['단면']).map(k => `[${e.ko} · ${k}]\n${buildPrompt(e.id, k)}`)).join('\n\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = '건축도감_그림요청글.txt'; a.click(); toast('요청 글을 내려받았습니다'); }
+  else if (d.dlall) { const txt = ALL.flatMap(e => (e.kind === 'b' ? ['복원', '단면', '평면'] : ['단면']).map(k => `[${e.ko} · ${k}]\n${buildPrompt(e.id, k)}`)).join('\n\n'); saveTxt10('건축도감_그림요청글.txt', txt); }
   else if (d.lv) { store.set('lv', d.lv); renderCols(); }
   else if (d.dev9 === 'defaults') { const keep = {}; store.keys().forEach(k => { if (/^jsg:(memo|img):/.test(k)) keep[k] = 1; }); const old = {}; store.keys().forEach(k => { if (!keep[k]) { old[k] = localStorage.getItem(k); localStorage.removeItem(k); } }); Object.assign(cfg, { size: 16, contrast: false, theme: '' }); applyCfg(); cal = { y: 1433, m: 0 }; go({ ...JSON.parse(JSON.stringify(DEF)) }); toast('처음 값으로 돌렸습니다(메모 · 그림은 둠)', () => { Object.entries(old).forEach(([k, v]) => localStorage.setItem(k, v)); location.reload(); }); }
 });
