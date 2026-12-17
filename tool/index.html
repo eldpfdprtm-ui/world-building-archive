@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>동서고금 집 · 성곽 · 건축 도감 · 12판 · 내부</title>
+<title>동서고금 집 · 성곽 · 건축 도감 · 13판 · 내부</title>
 <meta name="claude:search" content="동서고금의 집 · 성곽 · 도성 · 목욕탕 · 난방 기술과 성 부품(옹성 · 해자 · 치 · 여장) · 절 · 탑 · 교회 · 모스크 · 신전 · 사당 · 고인돌 · 피라미드 · 능 · 움집 · 게르 · 이글루 · 토루 · 바람 탑 · 궁궐 · 행궁 · 의사당 · 첨성대 · 개선문 · 저수지 · 둑 · 카나트 · 물길 다리 · 운하 · 등대 · 돌다리 · 배다리 · 줄다리를 쓰임 축과 기술 축으로 나눠 찾는 건축 도감입니다. 세로 분류 칸에서 고르거나 찾기 칸에 이름을 치면 건물 한 장에 사진 · 복원 그림 · 평면 · 단면이 나란히 나오고, 남아 있음 · 복원 여부 · 출처 줄이 붙습니다. 온돌 · 하이포코스트 · 하맘 · 반야 같은 난방 · 목욕 갈래를 견줌 판 · 대입표 · 교차표 · 연표로 볼 수 있습니다. 건축 사전, 건축사 백과, 문화유산 목록과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
@@ -232,7 +232,7 @@ footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);
 <marker id="a-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
 </defs></svg>
 <header class="top">
- <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 12판 · 내부</span></div>
+ <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 13판 · 내부</span></div>
  <div class="bar">
   <button class="ib" id="home" title="처음 화면" aria-label="처음 화면">⌂ 처음</button>
   <button class="ib" id="back" title="이전 화면" aria-label="이전 화면">◀ 이전</button>
@@ -3267,6 +3267,49 @@ const MORE_PROMPT12 = {
   harborchain: 'Diagram of a harbour boom chain across the Golden Horn: iron chain floated on wooden logs between two towers, labels in Korean'
 };
 
+/* 13판 — 남은 것 · 사라진 것 · 우리 고장 · 옛 자 대입 · 짓는 사람 옛 말 */
+const S13 = (t, u, tier, c) => ({ t, u, c: c || (tier === '1차' ? '원문 · 짧은 인용만' : '소개 글 · 백과'), tier, got: '2026-12-17' });
+Object.assign(SRC, {
+  ekRulers: S13('한국민족문화대백과 — 척(조선 자의 길이 · 『경국대전』 비율)', 'https://encykorea.aks.ac.kr/Article/E0060270', '2차'),
+  ekRulers2: S13('한국민족문화대백과 — 도량형(1446년 자 정함)', 'https://encykorea.aks.ac.kr/Article/E0037677', '2차'),
+  galileoPes: S13('Museo Galileo 「Homo Faber」 — 폼페이 청동 접자(로마 자)', 'https://mostre.museogalileo.it/homofaber/en/science/2-area-measurement/2-2-measuring-unit.html', '1차', '박물관 전시 기록 · 짧은 인용만'),
+  jaeaCubit: S13('Monnier · Petit · Tardy, 「이집트 왕의 큐빗」 JAEA 1', 'https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA1_Monnier_Petit_Tardy.pdf', '1차', '논문 · 짧은 인용만'),
+  musabiShaku: S13('무사시노 미술대학 용어집 — 尺(1891년 10/33 m)', 'https://art-design-glossary.musabi.ac.jp/?p=3143', '2차'),
+  ekDopyeonsu: S13('한국민족문화대백과 — 도편수', 'https://encykorea.aks.ac.kr/Contents/Item/E0071938', '2차'),
+  ichDaemok: S13('UNESCO 인류무형문화유산 — Daemokjang, traditional wooden architecture(2010)', 'https://ich.unesco.org/en/RL/daemokjang-traditional-wooden-architecture-00461', '1차', 'UNESCO 목록 기록 · 짧은 인용만'),
+  ekSomok: S13('한국민족문화대백과 — 소목장', 'https://encykorea.aks.ac.kr/Article/E0067129', '2차'),
+  ekSeokjang: S13('한국민족문화대백과 — 석장', 'https://encykorea.aks.ac.kr/Article/E0028446', '2차'),
+  ekNijang: S13('한국민족문화대백과 — 이장(미장이)', 'https://encykorea.aks.ac.kr/Contents/Item/E0019999', '2차')
+});
+
+/* 1-15 · 짓는 사람의 옛 말 */
+SUBST.push(
+  { k: '짓는 사람 이름(한반도 옛 말)', v: ['도편수(공사 기술 우두머리 · 17세기부터 · 지금은 현장 말)', '대목장(집 짓기 전 과정 · 2010년 UNESCO 인류무형유산)', '소목장(창 · 문 · 가구)', '석장 · 석수(돌탑 · 돌다리)', '번와장(기와 잇기 — 만드는 와공과 다름)', '니장 · 이장(미장이 — 벽 · 담 · 부뚜막 바르기)'] },
+  { k: '짓는 사람 이름(바깥)', v: ['마스터 메이슨(중세 유럽 성당 석공 우두머리)', '아키텍톤(그리스 — 「으뜸 목수」)', '토료(일본 · 棟梁 — 목수 우두머리)'] }
+);
+const SUBST_SRC13 = ['ekDopyeonsu', 'ichDaemok', 'ekSomok', 'ekSeokjang', 'ekNijang'];
+
+/* 옛 자 — 한 자 길이(cm) · 갈림 · 출처 */
+const OLD_RULERS = [
+  ['영조척(조선 · 집 짓는 자)', 30.8, '조선 집 · 성 짓는 데 씀 · 백과 30.80 · 연구마다 30.6 ~ 31.2 · 흔히 31로 반올림', 'ekRulers'],
+  ['주척(조선 · 거리 · 무덤)', 20.6, '거리 · 무덤 · 해시계에 씀 · 백과 20.62(『경국대전』 비율로 낸 짐작 값)', 'ekRulers'],
+  ['황종척(조선 · 음악)', 34.5, '음률 · 도량형의 바탕 · 백과 34.48 · 1446년 황종관으로 정함', 'ekRulers2'],
+  ['포백척(조선 · 옷감)', 46.7, '옷감 재는 자 · 백과 46.66 · 1740년 다시 맞춘 것을 46.80으로 보는 연구', 'ekRulers'],
+  ['로마 자(페스)', 29.6, '로마 집 · 길 · 물길 · 폼페이 청동 접자 펼쳐 29.5(박물관 기록)', 'galileoPes'],
+  ['이집트 왕의 큐빗', 52.4, '7뼘 = 28손가락 · 남은 자 52.2 ~ 52.9(논문)', 'jaeaCubit'],
+  ['일본 자(곡척 샤쿠)', 30.3, '1891년 도량형법으로 10/33 m', 'musabiShaku']
+];
+
+/* 우리 고장 — 한 장 「곳」 칸 말로 가름 */
+const GOJANG = [['서울', /서울|한양/], ['경기 · 인천', /경기|인천|수원|남한산|고양|강화|하남|광주시/], ['강원', /강원|춘천/], ['충북', /충북|청주|제천|진천|보은|단양/], ['충남 · 대전', /충남|공주|부여|아산|온양|서산|해미|대전/], ['전북', /전북|김제|익산|고창|전주|부안/], ['전남 · 광주', /전남|순천|낙안|강진|화순|광주광역|해남/], ['경북 · 대구', /경북|경주|안동|영주|대구/], ['경남 · 부산 · 울산', /경남|합천|해인사|부산|울산|김해|통영|창녕/], ['제주', /제주/], ['북녘', /평양|개성|집안|지린|평안|함경/]];
+
+/* 길이 바꾸기 단위 — 옛 자 판과 값을 맞춤 */
+UNITS[0].m = 0.308; UNITS[0].note = '대략 · 백과 30.80 cm · 연구마다 30.6 ~ 31.2';
+UNITS[1].m = 0.206; UNITS[1].note = '대략 · 백과 20.62 cm';
+UNITS[4].note = '땅 · 때마다 0.44 ~ 0.53 m · 이집트 왕의 큐빗은 약 0.524 m';
+UNITS.splice(2, 0, { u: '자(황종척)', m: 0.345, note: '대략 · 음률의 바탕' }, { u: '자(포백척)', m: 0.467, note: '대략 · 옷감' });
+UNITS.push({ u: '일본 자(샤쿠)', m: 10 / 33, note: '1891년 법으로 정함' });
+
 /* 단면 · 평면 그림 — 짓는 도면 아님 · 비례는 대략 · 점선 = 짐작 */
 const T = (x, y, s, a = 'middle', c = 'd-tx') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
 const L = (x1, y1, x2, y2, c = 'd-ln') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
@@ -4449,6 +4492,7 @@ const PANELS = {
     } },
   subst: { t: '이름 · 단위 대입표', k: '대입 이름 단위 자 척 칸 평 변환', r: () => `<p class="lede">같은 것을 땅 · 시대마다 다른 이름으로 부릅니다.</p>` +
       tbl(['갈래', '이름들'], SUBST.map(s => `<tr><th>${esc(s.k)}</th><td>${s.v.map(v => `<span class="lk">${esc(v)}</span>`).join('')}</td></tr>`)) +
+      (typeof SUBST_SRC13 !== 'undefined' ? `<p class="m">짓는 사람 이름 출처: ${SUBST_SRC13.filter(k => SRC[k]).map(k => `<a href="${esc(SRC[k].u)}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a> (${esc(SRC[k].tier || '')})`).join(' · ')}</p>` : '') +
       `<h4>길이 · 넓이 바꾸기</h4><div class="conv"><input id="cvN" type="number" inputmode="decimal" value="10" aria-label="값"><select id="cvU">${UNITS.map((u, i) => `<option value="${i}">${esc(u.u)}</option>`).join('')}<option value="p">평(넓이)</option></select><output id="cvO"></output></div>
       ${tbl(['단위', '1단위 = m', '덧붙임'], UNITS.map(u => `<tr><th>${esc(u.u)}</th><td>${u.m}</td><td>${esc(u.note)}</td></tr>`).concat([`<tr><th>평</th><td>${PYEONG.toFixed(4)} m²</td><td>1평 = 400/121 m²</td></tr>`]))}` },
   narrow: { t: '이 건물 갈래 좁히기', k: '좁히기 무슨 양식 이 건물 뭐야 지붕 재료', r: () => {
@@ -4842,6 +4886,44 @@ function saveTxt10(name, txt) {
   if (DL10) { DL10.save({ filename: name, data: txt }).then(() => toast('요청 글을 내려받았습니다'), () => toast('내려받기를 하지 않았습니다 — 「모두 복사」를 쓰면 됩니다')); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = name; a.click(); toast('요청 글을 내려받았습니다');
 }
+
+/* ───────── 13판 — 남은 것 · 사라진 것 판 · 우리 고장 한 장 · 옛 자 대입 ───────── */
+const gojangOf = e => (GOJANG.find(([, r]) => r.test(e.place || '')) || [null])[0];
+const tierChip13 = k => { const t = (SRC[k] && SRC[k].tier) || ''; return t ? `<span class="m">(${esc(t)})</span>` : ''; };
+const oldSized13 = () => ALL.filter(e => /척|큐빗|로마 자|[0-9]\s?자\b|칸\b|[0-9]칸/.test(e.size || ''));
+Object.assign(PANELS, {
+  remainlost: { t: '남은 것 · 사라진 것 판', k: '남은 것 사라진 것 남아 있음 없음 사라짐 무너짐 헐림 치우침 시대 재료', r: () => {
+      const L = AXES.use.list, vals = ['확인됨', '확인 전', '없음'], eras = [...ERAS.map(e => e[0]), '확인 전'], mats = MAT_CLASS.map(m => m[0]);
+      const gone = L.filter(e => remainBucket(e) === '없음');
+      return `<p class="lede">이 도감의 건물 가운데 지금 남은 것과 사라진 것을 셉니다. 남은 것만 보면 옛사람이 돌로만 지은 듯 보이는 치우침이 생겨 사라진 건물도 한 장으로 둡니다.</p>
+        <h4>시대 × 남아 있음(0인 칸도 보임)</h4>
+        ${tbl(['시대', ...vals, '소계'], [...eras.map(er => { const r = vals.map(v => L.filter(e => eraOf(e.y) === er && remainBucket(e) === v).length); return `<tr class="${r.every(x => !x) ? 'zero' : ''}"><th>${er}</th>${r.map(x => `<td>${x}</td>`).join('')}<td><b>${r.reduce((a, b) => a + b, 0)}</b></td></tr>`; }),
+          `<tr><th>합계</th>${vals.map(v => `<td><b>${L.filter(e => remainBucket(e) === v).length}</b></td>`).join('')}<td><b>${L.length}</b></td></tr>`], 'stack')}
+        <h4>재료 × 남아 있음</h4>
+        ${tbl(['재료', ...vals], mats.map(m => { const l = L.filter(e => matsOf(e).includes(m)), r = vals.map(v => l.filter(e => remainBucket(e) === v).length); return `<tr class="${r.every(x => !x) ? 'zero' : ''}"><th>${m}</th>${r.map(x => `<td>${x}</td>`).join('')}</tr>`; }), 'stack')}
+        <p class="m">한 건물이 재료 여럿이면 줄마다 셈 · 「확인 전」은 남았다는 말이 1차 원문으로 아직 확인되지 않은 것</p>
+        <h4>사라진 건물 ${gone.length}</h4>
+        ${tbl(['건물', '시대', '사라진 까닭(한 장 값)'], gone.map(e => `<tr><th>${eBtn(e.id)}</th><td>${eraOf(e.y)}</td><td>${esc((e.fall ? e.fall[0] + ' · ' + e.fall[2] : '') || e.remain[1] || '확인 전')}</td></tr>`))}`;
+    } },
+  gojang: { t: '우리 고장 한 장', k: '우리 고장 고을 지역 서울 경기 경북 경주 충남 전북 제주 시도 한 장', r: () => {
+      const L = ALL.filter(e => e.kind === 'b'), has = GOJANG.map(([g]) => [g, L.filter(e => gojangOf(e) === g)]), g = store.get('gojang', has.find(([, l]) => l.length)[0]), l = (has.find(([n]) => n === g) || [g, []])[1].slice().sort((a, b) => (a.y ?? 9999) - (b.y ?? 9999));
+      return `<p class="lede">한 고장에 있는 건물을 해 차례로 모읍니다. 고장은 한 장의 「곳」 칸 말로 가릅니다. 고을 지도 도구와는 이름으로만 잇습니다.</p>
+        <div class="vchips" role="group" aria-label="고장 고르기">${has.map(([n, x]) => `<button class="chip ${n === g ? 'on' : ''}" data-gojang="${n}" aria-pressed="${n === g}">${n} ${x.length}</button>`).join('')}</div>
+        ${l.length ? tbl(['해', '건물', '쓰임', '남아 있음'], l.map(e => `<tr><th>${yearText(e.y)}</th><td>${eBtn(e.id)}</td><td>${esc(e.u1)} · ${esc(e.u2)}</td><td>${tagV(remainShow(e))}</td></tr>`)) : '<p class="empty">이 고장의 건물 0 — 다른 고장을 고르면 됩니다</p>'}
+        <p class="m">한반도 밖 건물은 셈하지 않음 · 고장 가름은 대략(행정 구역이 바뀐 곳은 지금 이름으로)</p>`;
+    } },
+  ruler: { t: '옛 자 대입 · 치수 읽기', k: '옛 자 척 영조척 주척 황종척 포백척 로마 자 큐빗 샤쿠 치수 길이 단위 m cm 대입', r: () => {
+      const v = Number(store.get('rulerv', 10)) || 10;
+      return `<p class="lede">옛 기록의 길이를 m로 읽습니다. 자 하나의 길이는 때 · 곳 · 자료마다 조금씩 달라 대략으로만 씁니다.</p>
+        <label class="mini">자 수 <input id="ruler12" type="number" min="0" step="0.5" value="${v}" inputmode="decimal"></label>
+        ${tbl(['자', '한 자(cm)', `${v} 자 = m`, '쓰임 · 갈림'], OLD_RULERS.map(([n, cm, note, sk]) => `<tr><th>${esc(n)}</th><td>${cm}</td><td><b>${(v * cm / 100).toFixed(2)}</b></td><td>${esc(note)}${sk && SRC[sk] ? ` <a class="m" href="${esc(SRC[sk].u)}" target="_blank" rel="noopener">출처 ↗</a> ${tierChip13(sk)}` : ''}</td></tr>`))}
+        <p class="m">보기: 인술라 높이 제한 70 로마 자 ≈ ${(70 * 29.6 / 100).toFixed(1)} m</p>
+        <h4>크기 칸에 옛 자 · 칸이 나온 한 장 ${oldSized13().length}</h4>${oldSized13().length ? `<ul class="notes">${oldSized13().map(e => `<li>${eBtn(e.id)} — ${esc(String(e.size).slice(0, 90))}</li>`).join('')}</ul>` : '<p class="empty">0</p>'}
+        <p class="m">단면 그림에 치수 줄을 따로 긋지 않음 — 그림은 모두 「비례 대략」이라 치수를 읽으면 잘못 읽게 됨</p>`;
+    } }
+});
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-gojang]'); if (b) { store.set('gojang', b.dataset.gojang); render(); } });
+document.addEventListener('change', ev => { if (ev.target.id === 'ruler12') { store.set('rulerv', ev.target.value); render(); } });
 
 /* ───────── 시작 ───────── */
 applyCfg();

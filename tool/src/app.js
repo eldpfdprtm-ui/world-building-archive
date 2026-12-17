@@ -380,6 +380,7 @@ const PANELS = {
     } },
   subst: { t: '이름 · 단위 대입표', k: '대입 이름 단위 자 척 칸 평 변환', r: () => `<p class="lede">같은 것을 땅 · 시대마다 다른 이름으로 부릅니다.</p>` +
       tbl(['갈래', '이름들'], SUBST.map(s => `<tr><th>${esc(s.k)}</th><td>${s.v.map(v => `<span class="lk">${esc(v)}</span>`).join('')}</td></tr>`)) +
+      (typeof SUBST_SRC13 !== 'undefined' ? `<p class="m">짓는 사람 이름 출처: ${SUBST_SRC13.filter(k => SRC[k]).map(k => `<a href="${esc(SRC[k].u)}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a> (${esc(SRC[k].tier || '')})`).join(' · ')}</p>` : '') +
       `<h4>길이 · 넓이 바꾸기</h4><div class="conv"><input id="cvN" type="number" inputmode="decimal" value="10" aria-label="값"><select id="cvU">${UNITS.map((u, i) => `<option value="${i}">${esc(u.u)}</option>`).join('')}<option value="p">평(넓이)</option></select><output id="cvO"></output></div>
       ${tbl(['단위', '1단위 = m', '덧붙임'], UNITS.map(u => `<tr><th>${esc(u.u)}</th><td>${u.m}</td><td>${esc(u.note)}</td></tr>`).concat([`<tr><th>평</th><td>${PYEONG.toFixed(4)} m²</td><td>1평 = 400/121 m²</td></tr>`]))}` },
   narrow: { t: '이 건물 갈래 좁히기', k: '좁히기 무슨 양식 이 건물 뭐야 지붕 재료', r: () => {
