@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>동서고금 집 · 성곽 · 건축 도감 · 19판 · 내부</title>
+<title>동서고금 집 · 성곽 · 건축 도감 · 20판 · 내부</title>
 <meta name="claude:search" content="동서고금의 집 · 성곽 · 도성 · 목욕탕 · 난방 기술과 성 부품(옹성 · 해자 · 치 · 여장) · 절 · 탑 · 교회 · 모스크 · 신전 · 사당 · 고인돌 · 피라미드 · 능 · 움집 · 게르 · 이글루 · 토루 · 바람 탑 · 궁궐 · 행궁 · 의사당 · 첨성대 · 개선문 · 저수지 · 둑 · 카나트 · 물길 다리 · 운하 · 등대 · 돌다리 · 배다리 · 줄다리를 쓰임 축과 기술 축으로 나눠 찾는 건축 도감입니다. 세로 분류 칸에서 고르거나 찾기 칸에 이름을 치면 건물 한 장에 사진 · 복원 그림 · 평면 · 단면이 나란히 나오고, 남아 있음 · 복원 여부 · 출처 줄이 붙습니다. 온돌 · 하이포코스트 · 하맘 · 반야 같은 난방 · 목욕 갈래를 견줌 판 · 대입표 · 교차표 · 연표로 볼 수 있습니다. 건축 사전, 건축사 백과, 문화유산 목록과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
@@ -232,7 +232,7 @@ footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);
 <marker id="a-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
 </defs></svg>
 <header class="top">
- <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 19판 · 내부</span></div>
+ <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 20판 · 내부</span></div>
  <div class="bar">
   <button class="ib" id="home" title="처음 화면" aria-label="처음 화면">⌂ 처음</button>
   <button class="ib" id="back" title="이전 화면" aria-label="이전 화면">◀ 이전</button>
@@ -3894,6 +3894,55 @@ const QUOTE19 = [
   if (pb) pb.era = pb.era.replace('1921년 무렵 평양 부가 직접 연 공중목욕탕을 첫 곳으로 꼽음', '평양 부가 직접 연 공중목욕탕을 첫 곳으로 꼽음 · 연 해는 1921년 설과 1924년 설이 갈림(1차 지면 못 찾음)');
 })();
 const MORE_PROMPT19 = {};
+
+/* ───────── 20판 — 남은 「확인 전」을 1차로(유네스코 구성 요소 · 국가유산청 열린 목록 · 나라별 공공 목록) ───────── */
+const WHS_PART20 = [
+  ['daisen', 1593, '1593bis-002', 'Nintoku-tenno-ryo Kofun, Chayama Kofun and Daianjiyama Kofun'],
+  ['palmanova', 1533, '1533-003', 'City Fortress of Palmanova']
+];
+const WHS_DESC20 = [
+  ['seonjuk', 1278, 'Sonjuk Bridge (where Jong Mong Ju was assassinated) and Phyochung Monuments']
+];
+(() => {
+  const by = id => BUILDINGS.find(b => b.id === id);
+  WHS_PART20.forEach(([id, n, ref, q]) => { const b = by(id), k = 'whc' + n; if (!b || !SRC[k]) return; if (!b.src.includes(k)) b.src.push(k); (b.proof = b.proof || []).push({ k: 'remain', s: k, p: 'UNESCO 세계유산 구성 요소 목록(data.unesco.org whc001 components_list)', q, n: '구성 요소 ' + ref }); });
+  WHS_DESC20.forEach(([id, n, q]) => { const b = by(id), k = 'whc' + n; if (!b || !SRC[k]) return; (b.proof = b.proof || []).push({ k: 'remain', s: k, p: 'UNESCO 세계유산 목록 자료의 소개 글', q, n: '등재 유산을 이루는 것으로 적힘' }); });
+})();
+/* 국가유산청 열린 목록 — 원본 XML 글자를 두 번 읽어 맞은 것만(2026-12-17) */
+const KHS20 = [
+  ['gyeongbok', '경복궁', '사적', '경복궁', '0001170000000'],
+  ['uirimji', '의림지', '명승', '제천 의림지와 제림', '0000200000000'],
+  ['bannam', '반남', '사적', '나주 반남 고분군', '0005130000000'],
+  ['cheonghae', '청해진', '사적', '완도 청해진 유적', '0003080000000'],
+  ['dongnae', '동래읍성', '시도기념물', '동래읍성지', '0000050000000'],
+  ['ganghyang', '강릉향교', '보물', '강릉향교 대성전', '0002140000000'],
+  ['geumseong', '금성관', '보물', '나주 금성관', '0020370000000'],
+  ['gyeonggijeon', '경기전', '사적', '전주 경기전', '0003390000000'],
+  ['hwanhae', '환해장성', '시도기념물', '곤을동환해장성', '0000490000100', '구간 열 곳이 따로 지정 · 그 가운데 한 곳'],
+  ['imyeong', '임영관', '국보', '강릉 임영관 삼문', '0000510000000'],
+  ['jinjuseong', '진주성', '사적', '진주성', '0001180000000'],
+  ['jukseoru', '죽서루', '국보', '삼척 죽서루', '0003430000000'],
+  ['mannyeon', '만년교', '보물', '창녕 영산 만년교', '0005640000000'],
+  ['samseong', '삼성혈', '사적', '제주 삼성혈', '0001340000000'],
+  ['tappyeong', '탑평리', '국보', '충주 탑평리 칠층석탑', '0000060000000'],
+  ['yeongnamnu', '영남루', '국보', '밀양 영남루', '0003440000000'],
+  ['gameunsa', '감은사', '사적', '경주 감은사지', '0000310000000'],
+  ['gangjin', '청자 요지', '사적', '강진 고려청자 요지', '0000680000000'],
+  ['sungkyunkwan', '문묘', '사적', '서울 문묘와 성균관', '0001430000000']
+];
+(() => {
+  const by = id => BUILDINGS.find(b => b.id === id);
+  KHS20.forEach(([id, term, kind, name, no, note]) => {
+    const b = by(id); if (!b) return;
+    const k = 'khs20_' + id;
+    SRC[k] = { t: `국가유산청 국가유산 검색 열린 목록 — ${name}`, u: `https://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=${encodeURIComponent(term)}`, c: '공식 지정 등록 자료(종목 · 지정 번호 · 해제 여부) · 「해제 N」 = 지정이 이어짐', tier: '1차', got: '2026-12-17' };
+    if (!b.src.includes(k)) b.src.push(k);
+    (b.proof = b.proof || []).push({ k: 'remain', s: k, p: SRC[k].t, q: `ccmaName=${kind} · ccbaMnm1=${name} · ccbaAsno=${no} · ccbaCncl=N`, n: note || '지정이 풀리지 않음(해제 N)' });
+  });
+  /* 「확인 전」이던 셋 — 1차 지정 목록이 생겨 남아 있음 확인됨으로(남은 것은 설명 그대로: 터 · 가마터 · 다시 지은 건물) */
+  ['gangjin', 'gameunsa', 'sungkyunkwan'].forEach(id => { const b = by(id); if (b && b.remain[0] === '확인 전') b.remain = ['확인됨', b.remain[1]]; });
+})();
+const MORE_PROMPT20 = {};
 
 /* 단면 · 평면 그림 — 짓는 도면 아님 · 비례는 대략 · 점선 = 짐작 */
 const T = (x, y, s, a = 'middle', c = 'd-tx') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
