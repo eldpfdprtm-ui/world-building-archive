@@ -285,6 +285,7 @@ if (typeof MORE_PROMPT8 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT8);
 if (typeof MORE_PROMPT9 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT9);
 if (typeof MORE_PROMPT11 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT11);
 if (typeof MORE_PROMPT12 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT12);
+if (typeof MORE_PROMPT14 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT14);
 const DEFENCE = e => e.u1 === '지킴 성곽' || e.u1 === '무덤' || e.t1 === '옮기기' || ['지킴 부품', '다지기', '터 · 도시 짜기'].includes(e.t1) || e.id === 'seokchuk';
 const buildPrompt = (id, kind) => {
   const e = byId[id], body = PROMPT_EN[id] || e.en;
