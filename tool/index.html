@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>동서고금 집 · 성곽 · 건축 도감 · 23판 · 내부</title>
+<title>동서고금 집 · 성곽 · 건축 도감 · 24판 · 내부</title>
 <meta name="claude:search" content="동서고금의 집 · 성곽 · 도성 · 목욕탕 · 난방 기술과 성 부품(옹성 · 해자 · 치 · 여장) · 절 · 탑 · 교회 · 모스크 · 신전 · 사당 · 고인돌 · 피라미드 · 능 · 움집 · 게르 · 이글루 · 토루 · 바람 탑 · 궁궐 · 행궁 · 의사당 · 첨성대 · 개선문 · 저수지 · 둑 · 카나트 · 물길 다리 · 운하 · 등대 · 돌다리 · 배다리 · 줄다리를 쓰임 축과 기술 축으로 나눠 찾는 건축 도감입니다. 세로 분류 칸에서 고르거나 찾기 칸에 이름을 치면 건물 한 장에 사진 · 복원 그림 · 평면 · 단면이 나란히 나오고, 남아 있음 · 복원 여부 · 출처 줄이 붙습니다. 온돌 · 하이포코스트 · 하맘 · 반야 같은 난방 · 목욕 갈래를 견줌 판 · 대입표 · 교차표 · 연표로 볼 수 있습니다. 건축 사전, 건축사 백과, 문화유산 목록과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
@@ -232,7 +232,7 @@ footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);
 <marker id="a-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
 </defs></svg>
 <header class="top">
- <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 23판 · 내부</span></div>
+ <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 24판 · 내부</span></div>
  <div class="bar">
   <button class="ib" id="home" title="처음 화면" aria-label="처음 화면">⌂ 처음</button>
   <button class="ib" id="back" title="이전 화면" aria-label="이전 화면">◀ 이전</button>
@@ -4106,6 +4106,45 @@ const Q23 = [
 })();
 const MORE_PROMPT23 = {};
 
+/* ───────── 24판 — 갈래 꼴 · 남은 「확인 전」을 지키는 곳 · 지정 목록 · 논문으로 ───────── */
+Object.assign(SRC, {
+  khs24Seongeup: { t: '국가유산청 국가유산 검색 열린 목록 — 제주 성읍마을', u: 'https://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=' + encodeURIComponent('성읍'), c: '공식 지정 등록 자료 · 「해제 N」 = 지정이 이어짐', tier: '1차', got: '2026-12-17' },
+  thjodveldi24: R21('Þjóðveldisbærinn(아이슬란드 다시 지은 농가) — 공식 쪽', 'https://www.thjodveldisbaer.is/is/thjodveldisbaerinn.html', '관리 기관 기록'),
+  lejreHall: R21('Sagnlandet Lejre — 다시 지은 바이킹 큰 집', 'https://sagnlandet.dk/danmarks-stoerste-vikingehal/', '관리 기관(실험 고고 마을) 기록'),
+  bdpiUro: R21('페루 문화부 원주민 자료 — Uro', 'https://bdpi.cultura.gob.pe/pueblos/uro', '나라 자료 기록'),
+  kizhiOshevnev: R21('키지 박물관 — 오셰브네프 집(1876)', 'https://site.kizhi.karelia.ru/architecture/russkie-zaonezhya/dom-oshevneva-iz-d-oshevnevo', '박물관 기록 · 요약 도구로만 읽어 따옴은 싣지 않음'),
+  sciadvBarbegal: R21('Passchier 외 「Barbegal watermills」, Science Advances 2018(DOI 10.1126/sciadv.aar3620)', 'https://doi.org/10.1126/sciadv.aar3620', '논문 초록(PubMed)'),
+  fatihBazaar: R21('파티흐 구청 소식 — Kapalıçarşı', 'https://www.fatih.bel.tr/tr/main/news/kapalicarsi-yenilenen-cehresiyle-misafirlerin/3556', '구청 소식 글', '2차'),
+  cadwDE018: R21('웨일스 정부 Cadw 지정 기념물 DE018 — Tomen y Rhodwydd', 'https://cadwpublic-api.azurewebsites.net/reports/sam/FullReport?lang=en&id=2923', '나라 지정 기록'),
+  inpaMasada: R21('이스라엘 자연 · 공원청 — 마사다 안내지', 'https://static.parks.org.il/wp-content/uploads/2017/08/brochureEn-16.pdf', '관리 기관 기록'),
+  bjwwSiheyuan: R21('북경시 문물국 — 제7차 시급 문물 보호 단위 사합원 기록(동성구)', 'https://wwj.beijing.gov.cn/bjww/362771/362780/bjsdqpsjwwbhdw/522439/index.html', '시 지정 기록 · 번지는 싣지 않음'),
+  inahXochicalco: R21('멕시코 국립 인류학 역사 연구소(INAH) — 소치칼코 유적', 'https://lugares.inah.gob.mx/es/node/4307', '관리 기관 기록'),
+  aeaeKrounovka: R21('「Archaeology, Ethnology & Anthropology of Eurasia」 54(1), 2026 — 구들 논문(DOI 10.17746/1563-0110.2026.54.1.065-072)', 'https://doi.org/10.17746/1563-0110.2026.54.1.065-072', '논문 초록(출판사가 낸 초록)'),
+  metuYakh: R21('METU 건축대 학술지 29(2), 2012 — 이란 얼음 집 논문(DOI 10.4305/METU.JFA.2012.2.10)', 'https://jfa.arch.metu.edu.tr/uploads/docs/sayilar/sayi-29-2/223-234.pdf', '논문 본문')
+});
+const Q24 = [
+  ['jejuchoga', 'remain', 'khs24Seongeup', 'ccmaName=국가민속문화유산 · ccbaMnm1=제주 성읍마을 · ccbaAsno=0001880000000 · ccbaCncl=N', '초가가 남은 마을이 나라 민속유산(두 번 읽어 맞음)'],
+  ['longhouse', 'rebuild', 'thjodveldi24', 'Þjóðveldisbærinn var byggður í tilefni 1100 ára afmælis Íslandsbyggðar árið 1974.', '1974년 짓기 시작 · 1977년 엶(같은 쪽)'],
+  ['longhouse', 'rebuild', 'lejreHall', 'Den genskabte kongehal er en del af det rekonstruerede vikingemiljø i Sagnlandet Lejre.', '다시 지은 큰 집이 서 있음 · 옛 집 자체는 터만'],
+  ['uros', 'remain', 'bdpiUro', 'habita principalmente en las islas flotantes del lago Titicaca, frente a la Península de Capachica y cerca de la isla de Amantani; dentro de la Reserva Nacional', '지금도 갈대 섬에 삶'],
+  ['barbegal', 'remain', 'sciadvBarbegal', 'The 16 water wheels are no longer extant as all woodwork has decayed. However, carbonate deposits precipitated from water during operation of the mills forming casts on the woodwork.', '나무 바퀴는 없음 · 물이 남긴 석회 덩이로 연구'],
+  ['motte', 'remain', 'cadwDE018', 'The monument comprises the remains of a motte and bailey castle, lying at the head of the Nant y Garth Pass', '한 곳 보기 · 1149년 쌓았다는 기록(같은 쪽)'],
+  ['mikveh', 'remain', 'inpaMasada', 'constructed a synagogue and mikvehs (Jewish ritual baths).', '마사다 · 지금 걷는 길에 듦'],
+  ['siheyuan', 'remain', 'bjwwSiheyuan', '院落形制保存完好，尤其是砖、石和木雕雕镂精细，独具特色。', '시 지정 사합원 한 곳 · 번지는 싣지 않음'],
+  ['temazcal', 'remain', 'inahXochicalco', 'forma una unidad con el Juego de Pelota Norte, el Salón del Altar Policromado, y un Temazcal o baño de vapor', '소치칼코 유적 안 옛 김 목욕 터'],
+  ['krounovka', 'remain', 'aeaeKrounovka', 'In the areas of the Krounovka (Tuanjie) culture in Primorye, Northeastern Korea and Manchuria, ondols of similar construction have been known as early as the 3rd century BC.', '집터 구들이 발굴로 알려짐'],
+  ['yakhchal', 'remain', 'metuYakh', 'Some of fortunate ones are restored in the city of Kerman', '케르만 몇 곳을 고쳐 둠'],
+  ['yakhchal', 'size', 'metuYakh', 'This structure with a height of 15m. is one of the tallest structures in the city', '메이보드 얼음 집 높이 15 m']
+];
+(() => {
+  const by = id => BUILDINGS.find(b => b.id === id);
+  const add = (b, s) => { if (!b.src.includes(s)) b.src.push(s); };
+  Q24.forEach(([id, k, s, q, n]) => { const b = by(id); if (!b) return; add(b, s); (b.proof = b.proof || []).push({ k, s, p: SRC[s].t, q, n }); });
+  [['izba', 'kizhiOshevnev'], ['grandbazaar', 'fatihBazaar']].forEach(([id, s]) => { const b = by(id); if (b) add(b, s); });
+  ['barbegal', 'krounovka'].forEach(id => { const b = by(id); if (b && b.remain[0] === '확인 전') b.remain = ['확인됨', b.remain[1]]; });
+})();
+const MORE_PROMPT24 = {};
+
 /* 단면 · 평면 그림 — 짓는 도면 아님 · 비례는 대략 · 점선 = 짐작 */
 const T = (x, y, s, a = 'middle', c = 'd-tx') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
 const L = (x1, y1, x2, y2, c = 'd-ln') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
@@ -5793,7 +5832,7 @@ Object.assign(PANELS, {
 });
 
 /* ───────── 19판 — 근거 열(1차 원문 따옴)을 한 장에 보임 ───────── */
-const PROOF_K19 = { remain: '남아 있음', era: '지은 때', size: '크기', cost: '지은 값', restore: '복원' };
+const PROOF_K19 = { remain: '남아 있음', era: '지은 때', size: '크기', cost: '지은 값', restore: '복원', rebuild: '다시 지어 본 기록' };
 const proofHTML19 = e => {
   const ps = (e.proof || []).filter(p => p.q && SRC[p.s]);
   if (!ps.length) return '';

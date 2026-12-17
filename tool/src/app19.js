@@ -1,5 +1,5 @@
 /* ───────── 19판 — 근거 열(1차 원문 따옴)을 한 장에 보임 ───────── */
-const PROOF_K19 = { remain: '남아 있음', era: '지은 때', size: '크기', cost: '지은 값', restore: '복원' };
+const PROOF_K19 = { remain: '남아 있음', era: '지은 때', size: '크기', cost: '지은 값', restore: '복원', rebuild: '다시 지어 본 기록' };
 const proofHTML19 = e => {
   const ps = (e.proof || []).filter(p => p.q && SRC[p.s]);
   if (!ps.length) return '';
