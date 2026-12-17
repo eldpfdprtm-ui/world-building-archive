@@ -93,7 +93,7 @@ Object.assign(PANELS, {
       const rows = L.map(e => [e, ...picRow(e)]);
       const n = i => rows.filter(r => r[i] !== '—').length;
       return `<p class="lede">한 화면에서 표제어마다 그림 칸을 봅니다. 요청 글을 복사하거나 모두 내려받고, 만든 그림을 바로 올립니다. 올린 그림은 이 기기에만 남습니다.</p>
-        <div class="acts"><button class="btn" data-dlall="1">요청 글 모두 내려받기(.txt · ${PROMPT_N()}개)</button><button class="btn" data-copyall="1">모두 복사</button></div>
+        <div class="acts"><button class="btn" data-dlall="1">요청 글 모두 내려받기(.txt · ${PROMPT_N()}개)</button><button class="btn" data-copyall="1">모두 복사</button><button class="btn" data-k25="pj">요청 글 JSON(그림 한꺼번에 만들기용)</button></div>
         ${tbl(['칸', '있음', '없음'], [['복원 그림(올린 그림)', n(1)], ['평면', n(2)], ['단면', n(3)]].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td><td>${L.length - v}</td></tr>`))}
         <p class="m">사진 칸은 바깥 공개 사진으로 잇기만 합니다(이용 조건이 사진마다 다름) · 건물 ${L.length}</p>
         ${tbl(['표제어', '복원 그림', '평면', '단면', '할 일'], rows.map(([e, a, b, c]) => `<tr><th>${eBtn(e.id)}</th><td>${a}</td><td>${b}</td><td>${c}</td><td><button class="chip sm" data-copyprompt="${e.id}:복원">요청 글</button><label class="chip sm">올리기<input type="file" accept="image/*" data-up="${e.id}" hidden></label></td></tr>`), 'stack')}`;
@@ -177,7 +177,7 @@ const checks9 = () => {
     <p>근거 열이 빈 확인됨 ${ok(proofEmpty)} · 2차 · 대중만 받친 확인됨 ${ok(only2)} · 누리집 첫 쪽 주소(쪽 주소가 아닌 출처) ${ok(urlBad.length)}${urlBad.length ? ' — ' + urlBad.map(esc).join(' · ') : ''}</p>
     <h4>짝 갈래 — 도구(건물) ↔ 기술</h4><p>기술 → 건물 짝 빠짐 ${ok(pairTB.length)} · 건물 → 기술 짝 빠짐 ${ok(pairBT.length)}${pairTB.length + pairBT.length ? '<br><span class="m">' + [...pairTB, ...pairBT].map(esc).join(' · ') + '</span>' : ''}${typeof PAIR_FIX !== 'undefined' ? `<br><span class="m">9판에 서로 채운 짝: 기술 → 건물 ${PAIR_FIX.before[0]} · 건물 → 기술 ${PAIR_FIX.before[1]}</span>` : ''}</p>
     <h4>분류 신뢰도 · 확인 전 %</h4><p>${Object.entries(countBy(ALL, e => trustOf(e)[0])).map(([k, v]) => `${k} ${v}`).join(' · ')} · 글 칸 가운데 확인 전 ${unkPct(ALL)}%(건물 ${unkPct(bs)}% · 기술 ${unkPct(ALL.filter(e => e.kind === 't'))}%)</p>
-    <h4>분류 일치도(κ) 두 번 재기</h4>${tbl(['차례', '표본', '경계 줄', 'κ', '무엇을 고쳤나'], KAPPA.map(k => `<tr><th>${esc(k.no)}</th><td>${k.n}</td><td>${k.hard}</td><td>${k.k}</td><td>${esc(k.fix)}</td></tr>`), 'stack')}
+    <h4>일꾼 κ — 같은 모델 · 코드북 점검(두 번 잼)</h4>${tbl(['차례', '표본', '경계 줄', 'κ', '무엇을 고쳤나'], KAPPA.map(k => `<tr><th>${esc(k.no)}</th><td>${k.n}</td><td>${k.hard}</td><td>${k.k}</td><td>${esc(k.fix)}</td></tr>`), 'stack')}
     <p class="m">${esc(KAPPA_NOTE)}</p>`;
 };
 

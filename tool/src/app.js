@@ -359,8 +359,10 @@ const PANELS = {
       const hit = EVENTS.filter(v => v.y === y && (!m || v.m === m));
       const near = EVENTS.filter(v => Math.abs(v.y - y) <= 100 && v.y !== y);
       const prev = [...YEARS].reverse().find(v => v < y), next = YEARS.find(v => v > y);
-      return `<div class="cal"><div class="calh"><button class="ib" data-cal="y-1" aria-label="지난해" title="지난해">«</button><button class="ib" data-cal="m-1" aria-label="지난달" title="지난달">‹</button>
-        <select id="calY" aria-label="해">${[...new Set([...YEARS, y, TODAY.getFullYear()])].sort((a, b) => a - b).map(v => `<option value="${v}" ${v === y ? 'selected' : ''}>${yearText(v)}년</option>`).join('')}</select>
+      const yy = TODAY.getFullYear() + 1, ann = ALL.filter(e => e.kind === 'b' && e.y != null && yy - e.y > 0 && (yy - e.y) % 100 === 0).map(e => `${e.ko} ${yy - e.y}년`);
+      const annLine = `<p class="m" id="ann">${yy}년에 ○백 주년: ${ann.length ? esc(ann.join(' · ')) : '해당 표제어 없음'} (지은 해 · 열린 해 기준, 어림 해 포함)</p>`;
+      return annLine + `<div class="cal"><div class="calh"><button class="ib" data-cal="y-1" aria-label="지난해" title="지난해">«</button><button class="ib" data-cal="m-1" aria-label="지난달" title="지난달">‹</button>
+        <select id="calY" aria-label="해">${[...new Set([...YEARS, y, TODAY.getFullYear() + 1])].sort((a, b) => a - b).map(v => `<option value="${v}" ${v === y ? 'selected' : ''}>${yearText(v)}년</option>`).join('')}</select>
         <select id="calM" aria-label="달"><option value="0">모든 달</option>${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${m === i + 1 ? 'selected' : ''}>${i + 1}월</option>`).join('')}</select>
         <button class="ib" data-cal="m+1" aria-label="다음 달" title="다음 달">›</button><button class="ib" data-cal="y+1" aria-label="다음 해" title="다음 해">»</button><button class="chip" data-cal="today">오늘</button></div>
         <div class="calh"><label class="mini">해 넣기 <input id="calT" inputmode="text" placeholder="예: 1433 · 기원전 2500" value=""></label><button class="chip" data-cal="go">가기</button>
