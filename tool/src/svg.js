@@ -620,3 +620,43 @@ const BRIDGE_BOARD = () => `<div class="boardpair"><svg viewBox="0 0 320 200" ro
   P('M112 170Q160 50 208 170L208 110H112Z', 'd-wall') + P('M112 170Q160 50 208 170', 'd-ln') + R(106, 102, 108, 8, 'd-floor2') + T(160, 60, '아치', 'middle') + T(160, 196, '눌림만(돌에 맞음)', 'middle', 'd-txs') +
   R(226, 40, 6, 130, 'd-wall') + R(298, 40, 6, 130, 'd-wall') + P('M229 42Q265 110 301 42', 'd-ln') + R(220, 118, 92, 5, 'd-floor2') + T(266, 30, '매달기', 'middle') + T(266, 196, '당김(줄 · 쇠줄)', 'middle', 'd-txs')}</svg>` +
   `<svg viewBox="0 0 320 200" role="img" aria-label="배다리">${DRAW.pontoon()}<text x="160" y="196" text-anchor="middle" class="d-txs">띄우기(배다리)</text></svg></div>`;
+
+/* ───────── 9판 · 일터 · 모임 · 숨긴 공법 ───────── */
+Object.assign(DRAW, {
+  arena: () => GROUND(176) +
+    P('M10 176V60l40 -8v124z', 'd-wall') + P('M310 176V60l-40 -8v124z', 'd-wall') +
+    [0, 1, 2].map(i => P(`M50 ${150 - i * 30}L${120 - i * 18} ${150 - i * 30 + 26}`, 'd-floor2')).join('') +
+    [0, 1, 2].map(i => P(`M270 ${150 - i * 30}L${200 + i * 18} ${150 - i * 30 + 26}`, 'd-floor2')).join('') +
+    P('M50 60L120 176M270 60L200 176', 'd-ln') + R(120, 168, 80, 8, 'd-floor') + R(120, 176, 80, 18, 'd-earth2') +
+    T(160, 164, '마당(모래)', 'middle', 'd-txs') + T(160, 190, '땅밑 칸 · 승강기', 'middle', 'd-txs') +
+    [16, 36].map(x => P(`M${x} 170v-14a6 6 0 0 1 12 0v14`, 'd-ln')).join('') + T(6, 46, '아치 고리 여러 겹', 'start', 'd-txs') +
+    P('M50 52L160 30L270 52', 'd-ln-gs') + T(160, 24, '해 가리개 천(짐작 · 점선)', 'middle', 'd-txs') +
+    T(160, 112, '바깥 위층 = 낮은 신분', 'middle', 'd-txs') + T(160, 130, '마당 가까이 = 높은 신분', 'middle', 'd-txs'),
+  dome2: () => GROUND(184) + R(40, 130, 240, 54, 'd-wall') +
+    P('M50 130Q160 -4 270 130', 'd-wall') + P('M70 130Q160 26 250 130', 'd-floor2') + P('M70 130Q160 26 250 130', 'd-ln') +
+    R(150, 20, 20, 26, 'd-wall') + T(176, 30, '등탑(뒤에 얹음)', 'start', 'd-txs') +
+    T(276, 92, '바깥 돔(비바람)', 'start', 'd-txs') + T(160, 100, '안 돔(무게)', 'middle', 'd-txs') + T(160, 116, '사이 계단 · 빈칸', 'middle', 'd-txs') +
+    T(160, 160, '팔각 북(벽)', 'middle', 'd-txs') + T(160, 198, '피렌체 돔 두 겹 단면 · 대략', 'middle', 'd-txs'),
+  panjeon: () => GROUND(170) + R(60, 70, 200, 100, 'd-wall2') + P('M44 72L160 30L276 72Z', 'd-roof') +
+    R(66, 140, 22, 18, 'd-light') + R(66, 82, 22, 10, 'd-light') + R(232, 140, 22, 8, 'd-light') + R(232, 82, 22, 18, 'd-light') +
+    T(52, 156, '아래 창 큼', 'end', 'd-txs') + T(52, 90, '위 창 작음', 'end', 'd-txs') + T(266, 146, '아래 창 작음', 'start', 'd-txs') + T(266, 92, '위 창 큼', 'start', 'd-txs') +
+    P('M90 150C140 150 180 100 230 92', 'd-coldl') + T(160, 132, '바람이 돌아 나감', 'middle', 'd-txs') +
+    R(60, 170, 200, 12, 'd-earth2') + T(160, 196, '바닥: 숯 · 횟가루 · 소금 · 모래 켜(전해 오는 말)', 'middle', 'd-txs'),
+  icevault: () => P('M0 70Q160 10 320 70V200H0Z', 'd-earth') + L(0, 70, 320, 70, 'd-ln-gs') +
+    P('M50 180V120Q160 40 270 120V180Z', 'd-wall') + P('M66 180V124Q160 58 254 124V180Z', 'd-floor2') +
+    [110, 160, 210].map(x => R(x - 4, 36, 8, 40, 'd-light')).join('') + T(160, 28, '바람 구멍 셋(더운 공기 나감)', 'middle', 'd-txs') +
+    R(110, 150, 100, 30, 'd-air2') + T(160, 170, '얼음 · 짚', 'middle', 'd-txs') + P('M66 182L254 190', 'd-ln') + T(160, 199, '바닥 기울기 · 물 빠짐(확인 전)', 'middle', 'd-txs') +
+    T(290, 60, '흙 덮개', 'end', 'd-txs') + T(30, 140, '돌 아치', 'middle', 'd-txs'),
+  yakhchal: () => GROUND(150) + R(10, 40, 14, 110, 'd-wall2') + T(30, 34, '그늘 벽(동서로 긺)', 'start', 'd-txs') +
+    R(30, 142, 100, 8, 'd-wat') + T(80, 136, '얕은 못 40 ~ 50 cm', 'middle', 'd-txs') +
+    P('M170 150Q170 40 240 20Q310 40 310 150Z', 'd-wall2') + R(180, 150, 120, 40, 'd-earth3') + R(196, 156, 88, 30, 'd-air2') + T(240, 176, '얼음 구덩이', 'middle', 'd-txs') +
+    P('M132 130L150 70', 'd-smk') + T(156, 72, '밤하늘로 열이 빠짐', 'start', 'd-txs') + T(160, 198, '야크찰 단면 · 대략', 'middle', 'd-txs'),
+  herringbone: () => [0, 1, 2, 3, 4, 5].map(r => R(20, 40 + r * 22, 280, 18, 'd-wall2')).join('') +
+    [0, 1, 2, 3, 4, 5].map(r => R(40 + r * 44, 30 + r * 22, 10, 36, 'd-wall')).join('') +
+    P('M45 48L265 158', 'd-ln-gs') + T(160, 24, '눕힌 벽돌 사이에 세운 벽돌 — 빗살로 돌아 올라감', 'middle', 'd-txs') + T(160, 186, '빗살 쌓기 · 대략', 'middle', 'd-txs')
+});
+Object.assign(PLAN, {
+  star9: () => { const pts = Array.from({ length: 18 }, (_, i) => { const a = Math.PI * 2 * i / 18 - Math.PI / 2, r = i % 2 ? 58 : 84; return `${160 + r * Math.cos(a)} ${100 + r * Math.sin(a)}`; }).join(' L');
+    return P(`M${pts}Z`, 'd-wall') + Array.from({ length: 6 }, (_, i) => { const a = Math.PI * 2 * i / 6; return L(160, 100, 160 + 54 * Math.cos(a), 100 + 54 * Math.sin(a), 'd-ln'); }).join('') +
+      P('M148 93l12 -7l12 7v14l-12 7l-12 -7z', 'd-floor2') + T(160, 196, '아홉 뿔 별 꼴 · 가운데 육각 광장', 'middle', 'd-txs') + T(250, 20, '뿔 보루', 'middle', 'd-txs'); }
+});

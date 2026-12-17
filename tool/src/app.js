@@ -14,7 +14,7 @@ const ALL = [...BUILDINGS.map(b => ({ ...b, kind: 'b' })), ...TECHS.map(t => ({ 
 const byId = Object.fromEntries(ALL.map(e => [e.id, e]));
 const AXES = { use: { name: '쓰임', tree: USE_AXIS, list: ALL.filter(e => e.kind === 'b'), k1: 'u1', k2: 'u2' }, tech: { name: '기술', tree: TECH_AXIS, list: ALL.filter(e => e.kind === 't'), k1: 't1', k2: 't2' } };
 const l1Of = e => e.kind === 'b' ? e.u1 : e.t1, l2Of = e => e.kind === 'b' ? e.u2 : e.t2;
-const remainOf = e => e.kind === 'b' ? e.remain[0] : '해당 없음';
+const remainOf = e => e.kind === 'b' ? remainBucket(e) : '해당 없음';
 const restoreOf = e => e.kind === 'b' ? e.restore[0] : '해당 없음';
 
 /* ───────── 상태 ───────── */
@@ -101,11 +101,12 @@ const renderCols = () => {
   const L = listNow();
   const hint = S.q && !L.length && otherN ? `<button class="chip" data-axis="${other}">${AXES[other].name} 축에 찾은 것 ${otherN}개 보기</button>` : '';
   const panelHits = S.q ? Object.entries(PANELS).filter(([k, p]) => norm(p.t + ' ' + (p.k || '')).includes(norm(S.q))) : [];
-  $('#c3').innerHTML = `<div class="c3h"><h3>표제어</h3><span class="cnt">${L.length}개 중 ${L.length ? '1–' + L.length : '0'}</span>
+  const lv = store.get('lv', 'list');
+  $('#c3').innerHTML = `<div class="c3h"><h3>표제어</h3><span class="cnt">거른 ${L.length} / 전체 ${AXES[S.axis].list.length}</span><span class="lvs" role="group" aria-label="보기"><button class="chip sm ${lv === 'list' ? 'on' : ''}" data-lv="list" aria-pressed="${lv === 'list'}">목록</button><button class="chip sm ${lv === 'table' ? 'on' : ''}" data-lv="table" aria-pressed="${lv === 'table'}">표로 보기</button></span>
       <label class="mini">정렬 <select id="sort"><option value="ko">가나다</option><option value="year">시대 순</option><option value="region">땅 순</option></select></label></div>` +
     (panelHits.length ? `<div class="hits">기능 ${panelHits.map(([k, p]) => `<button class="chip" data-panel="${k}">${esc(p.t)}</button>`).join('')}</div>` : '') +
-    (L.length ? L.map(e => `<button class="item ${S.id === e.id ? 'on' : ''}" data-id="${e.id}"><span class="nm">${esc(e.ko)}</span><span class="sub">${esc(l2Of(e))} · ${esc(e.region)} · ${esc(eraOf(e.y))}</span>${e.kind === 'b' ? `<span class="v3 v-${esc(remainOf(e))}">${esc(remainOf(e))}</span>` : ''}</button>`).join('')
-      : `<div class="empty"><b>찾은 것 0</b><p>다른 이름(그 땅 이름 · 영어 이름)으로 찾거나 거르기를 푸세요. 실린 갈래: 난방 · 목욕 · 성곽 · 도성 · 종교 · 무덤 · 사는 집 · 다스림 · 물 · 길 · 다리(쓰임 · 기술 두 축).</p>${hint}<button class="chip" id="clr">찾기 · 거르기 모두 풀기</button></div>`);
+    (L.length && lv === 'table' ? listTable9(L) : L.length ? L.map(e => `<button class="item ${S.id === e.id ? 'on' : ''}" data-id="${e.id}"><span class="nm">${esc(e.ko)}</span><span class="sub">${esc(l2Of(e))} · ${esc(e.region)} · ${esc(eraOf(e.y))}</span>${e.kind === 'b' ? tagV(remainShow(e)) : ''}</button>`).join('')
+      : `<div class="empty"><b>찾은 것 0</b><p>다른 이름(그 땅 이름 · 영어 이름)으로 찾거나 거르기를 푸세요. 실린 갈래: 난방 · 목욕 · 성곽 · 도성 · 종교 · 무덤 · 사는 집 · 다스림 · 물 · 길 · 다리 · 일터 · 모임(쓰임 · 기술 두 축).</p>${hint}<button class="chip" id="clr">찾기 · 거르기 모두 풀기</button></div>`);
   $('#sort').value = S.sort;
   /* 위 거르기 드롭다운 — 값마다 수 */
   const fdef = [['remain', '남아 있음', ['확인됨', '확인 전', '없음', '해당 없음'], remainOf], ['restore', '복원', ['원래대로', '고쳐 지음', '새로 지음', '그림 · 모형만', '해당 없음', '모름'], restoreOf], ['region', '큰 땅', REGIONS, e => e.region], ['era', '시대', ERAS.map(e => e[0]), e => eraOf(e.y)]];
@@ -117,10 +118,10 @@ const renderCols = () => {
 };
 
 /* ───────── 한 장 ───────── */
-const srcLine = k => { const s = SRC[k]; return s ? `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a> · <span class="m">${esc(s.c)} · 받은 날 ${GOT}</span></li>` : ''; };
-const tagV = (v) => `<span class="v3 v-${esc(v)}">${esc(v)}</span>`;
-const field = (k, v) => v ? `<div class="f"><dt>${k}</dt><dd>${esc(v)}</dd></div>` : '';
-const fieldH = (k, v) => v ? `<div class="f"><dt>${k}</dt><dd>${v}</dd></div>` : '';
+const srcLine = k => { const s = SRC[k]; return s ? `<li><span class="tier t-${tierOf(k) === '1차' ? 1 : tierOf(k) === '2차' ? 2 : 3}">${tierOf(k)}</span> <a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a> · <span class="m">${esc(s.c)} · 받은 날 ${s.got || GOT}</span></li>` : ''; };
+const tagV = (v) => `<span class="v3 v-${tagCls(v)}">${esc(v)}</span>`;
+const field = (k, v) => v ? `<div class="f" id="${slug(k)}"><dt>${k}</dt><dd>${esc(v)}</dd></div>` : '';
+const fieldH = (k, v) => v ? `<div class="f" id="${slug(k)}"><dt>${k}</dt><dd>${v}</dd></div>` : '';
 const histHTML = h => `<ol class="hist">${h.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>`;
 const mythHTML = ids => ids.length ? `<table class="myth"><thead><tr><th>말</th><th>통설</th><th>판정</th></tr></thead><tbody>${ids.map(i => MYTHS.find(m => m.id === i)).filter(Boolean).map(m => `<tr><td>${esc(m.s)}</td><td>${esc(m.f)}</td><td>${verdict(m.v)}</td></tr>`).join('')}</tbody></table>` : '<p class="m">이 표제어에 걸린 흔한 오해 없음</p>';
 const verdict = v => `<span class="vd vd-${v === '틀림' ? 'x' : v === '반쯤 맞음' ? 'h' : 's'}">${esc(v)}</span>`;
@@ -141,13 +142,13 @@ const renderCard = () => {
   const ax = e.kind === 'b' ? '쓰임' : '기술';
   const head = `<div class="ch"><p class="crumb">${ax} › ${esc(l1Of(e))} › ${esc(l2Of(e))} › <b>${esc(e.ko)}</b></p>
     <h2>${esc(e.ko)}</h2><p class="names"><span title="그 땅 이름">${esc(e.local)}</span> · <span title="영어 이름">${esc(e.en)}</span>${e.old && e.old !== '—' ? ` · <span title="옛 이름 · 다른 이름">${esc(e.old)}</span>` : ''}</p>
-    <div class="badges">${e.kind === 'b' ? `<span class="bd">남아 있음 ${tagV(e.remain[0])}</span><span class="bd">복원 <b>${esc(e.restore[0])}</b></span><span class="bd">${esc(e.form)}</span>` : `<span class="bd">무엇을 해결: <b>${esc(e.solves)}</b></span>`}
-    <span class="bd">설명 세기 <b>${esc(e.strength)}</b></span>${(e.tags || []).map(t => `<span class="bd tag">걸친 쓰임 · ${esc(t)}</span>`).join('')}</div>
+    <div class="badges">${e.kind === 'b' ? `<span class="bd">남아 있음 ${tagV(remainShow(e))}</span><span class="bd">복원 <b>${esc(e.restore[0])}</b></span><span class="bd">${esc(e.form)}</span>` : `<span class="bd">무엇을 해결: <b>${esc(e.solves)}</b></span>`}
+    <span class="bd">설명 세기 <b>${esc(e.strength)}</b></span>${trustChip(e)}${whsChip(e)}${(e.tags || []).map(t => `<span class="bd tag">걸친 쓰임 · ${esc(t)}</span>`).join('')}</div>${fchips(e)}
     ${e.kind === 'b' ? `<p class="note">${esc(e.remain[1])} / 복원: ${esc(e.restore[1])}</p>` : ''}</div>`;
   let figs;
   if (e.kind === 'b') {
     const views = [['four', '넷 나란히'], ['photo', '사진'], ['recon', '복원 그림'], ['plan', '평면'], ['sec', '단면']];
-    const parts = { photo: photoSlot(e), recon: imgSlot(e), plan: svgFig(PLAN[e.plan], '평면', e), sec: svgFig(DRAW[e.sec], '단면', e) };
+    const parts = { photo: photoSlot(e), recon: imgSlot(e), plan: PLAN[e.plan] ? svgFig(PLAN[e.plan], '평면', e) : autoOK(e) ? svgFig(() => AUTO_PLAN(e), '평면(자료로 그림)', e) : svgFig(null, '평면', e), sec: DRAW[e.sec] ? svgFig(DRAW[e.sec], '단면', e) : autoOK(e) ? svgFig(() => AUTO_SEC(e), '단면(자료로 그림)', e) : svgFig(null, '단면', e) };
     figs = `<div class="vchips" role="group" aria-label="그림 결">${views.map(([k, n]) => `<button class="chip ${S.view === k ? 'on' : ''}" data-view="${k}" aria-pressed="${S.view === k}">${n}</button>`).join('')}</div>
       <div class="figs ${S.view === 'four' ? 'four' : 'one'}">${S.view === 'four' ? parts.photo + parts.recon + parts.plan + parts.sec : parts[S.view]}</div>`;
   } else {
@@ -168,11 +169,11 @@ const renderCard = () => {
       ${field('연료', e.fuel)}${e.risk ? fieldH('위험', esc(e.risk) + ' · <span class="m">그때 할 일은 재난 대처 길잡이</span>') : ''}${field('식힘 짝', e.cool)}
       ${e.retry ? fieldH('다시 해 보기', `${esc(e.retry)} · <span class="m">실험 기록 · 옛사람이 꼭 그렇게 했다는 증거는 아님</span>`) : ''}
       ${e.pair ? fieldH('짝(공격 쪽)', `${esc(e.pair)} · <span class="m">공격 세부는 동서고금 무기 도감 · 여기는 뜻만</span>`) : ''}</dl>`;
-  const ev = (e.events || []).length ? `<ul class="ev">${e.events.map(([y, m, t]) => `<li><b>${yearText(y)}${m ? '년 ' + m + '월' : '년'}</b> ${esc(t)}</li>`).join('')}</ul>` : '<p class="m">해가 적힌 일 없음 · 시대 칸만</p>';
+  const ev = evList9(e);
   const memo = store.get('memo:' + e.id, '');
-  $('#card').innerHTML = head + figs + rest +
+  $('#card').innerHTML = head + figs + rest + more9(e) +
     `<section><h4>고친 이력 <span class="m">옛 생각 → 새 근거 → 지금</span></h4>${histHTML(e.history)}</section>
-     ${e.views ? `<section><h4>두 견해 나란히 <span class="m">판정 없음 · 한쪽 편들기 없음</span></h4><div class="views"><div><b>믿는 사람의 말</b><p>${esc(e.views[0])}</p></div><div><b>학계의 말</b><p>${esc(e.views[1])}</p></div></div></section>` : ''}
+     ${e.views ? `<section id="${slug('두 견해 나란히')}"><h4>두 견해 나란히 <span class="m">판정 없음 · 한쪽 편들기 없음</span></h4><div class="views"><div><b>믿는 사람의 말</b><p>${esc(e.views[0])}</p></div><div><b>학계의 말</b><p>${esc(e.views[1])}</p></div></div></section>` : ''}
      <section><h4>흔한 오해</h4>${mythHTML(e.myths)}</section>
      <section><h4>해 · 때</h4>${ev}</section>
      <section><h4>고리 <span class="m">다른 도구 열쇠</span></h4><p class="links">${e.links.map(l => `<span class="lk">${esc(l)}</span>`).join('')}</p></section>
@@ -199,7 +200,7 @@ const covReport = () => {
   out.pairs = AXES.tech.list.filter(e => e.t1 === '지킴 부품'); out.pairMiss = out.pairs.filter(e => !e.pair).map(e => e.ko);
   out.faith = AXES.use.list.filter(e => e.u1 === '종교'); out.faithMiss = out.faith.filter(e => !e.views || !e.views[0] || !e.views[1]).map(e => e.ko);
   out.noSubst = ALL.filter(e => !SUBST.some(r => r.v.some(v => norm(v).includes(norm(e.ko)) || norm(e.ko).includes(norm(v.replace(/\(.*?\)/g, '')))))).map(e => e.ko);
-  out.boundary = [['쓰임이 학설로 갈림(무덤 · 제단 · 표지)', 'dolmenk'], ['쓰임이 학설로 갈림(무덤 · 해 · 모임)', 'stonehenge'], ['묻힌 사람이 학설로 갈림', 'janggun'], ['쓰임이 바뀜(성당 → 모스크 → 박물관 → 모스크)', 'hagiasophia'], ['건물인가 다시 짓는 솜씨인가', 'ise'], ['쓰임이 학설로 갈림', 'greatbath'], ['쓰임이 학설로 갈림', 'temazcal'], ['건물인가 살림 기구인가', 'kotatsu'], ['한 건물인가 여럿인가', 'caracalla'], ['지은 것인가 고쳐 지은 것인가', 'gangnyeong'], ['목욕 + 다스림 겹침', 'onyang'], ['건물인가 땅 꼴인가(파서 만든 집)', 'cappadocia'], ['건물인가 땅 꼴인가(파서 만든 집)', 'yaodong'], ['건물인가 살림 기구인가(접어 옮김)', 'ger'], ['건물인가 살림 기구인가(접어 옮김)', 'blacktent'], ['쓰임이 학설로 갈림(관측대 · 제단 · 상징)', 'cheomseong'], ['건물인가 터인가(바깥 모임)', 'thingvellir'], ['지은 것인가 다시 지은 것인가(기록으로 다시 지음)', 'hwaseonghg'], ['쓰임이 학설로 갈림(서울인가 의식 도시인가)', 'persepolis'], ['물인가 다리인가(물이 건너는 다리)', 'pontdugard'], ['물인가 길인가(둑 위 큰길)', 'afsluit'], ['건물인가 해마다 다시 짓는 솜씨인가', 'qeswachaka'], ['지은 것인가 그때만 놓은 것인가(쓰고 걷음)', 'baedari'], ['길인가 지킴인가(군선 항구)', 'cothon']];
+  out.boundary = [['쓰임이 학설로 갈림(무덤 · 제단 · 표지)', 'dolmenk'], ['쓰임이 학설로 갈림(무덤 · 해 · 모임)', 'stonehenge'], ['묻힌 사람이 학설로 갈림', 'janggun'], ['쓰임이 바뀜(성당 → 모스크 → 박물관 → 모스크)', 'hagiasophia'], ['건물인가 다시 짓는 솜씨인가', 'ise'], ['쓰임이 학설로 갈림', 'greatbath'], ['쓰임이 학설로 갈림', 'temazcal'], ['건물인가 살림 기구인가', 'kotatsu'], ['한 건물인가 여럿인가', 'caracalla'], ['지은 것인가 고쳐 지은 것인가', 'gangnyeong'], ['목욕 + 다스림 겹침', 'onyang'], ['건물인가 땅 꼴인가(파서 만든 집)', 'cappadocia'], ['건물인가 땅 꼴인가(파서 만든 집)', 'yaodong'], ['건물인가 살림 기구인가(접어 옮김)', 'ger'], ['건물인가 살림 기구인가(접어 옮김)', 'blacktent'], ['쓰임이 학설로 갈림(관측대 · 제단 · 상징)', 'cheomseong'], ['건물인가 터인가(바깥 모임)', 'thingvellir'], ['지은 것인가 다시 지은 것인가(기록으로 다시 지음)', 'hwaseonghg'], ['쓰임이 학설로 갈림(서울인가 의식 도시인가)', 'persepolis'], ['물인가 다리인가(물이 건너는 다리)', 'pontdugard'], ['물인가 길인가(둑 위 큰길)', 'afsluit'], ['건물인가 해마다 다시 짓는 솜씨인가', 'qeswachaka'], ['지은 것인가 그때만 놓은 것인가(쓰고 걷음)', 'baedari'], ['길인가 지킴인가(군선 항구)', 'cothon'], ['일터(창고)인가 종교(절 안)인가', 'panjeon'], ['기념물인가 일터(무선 탑)인가', 'eiffel'], ['사는 집인가 옛 성인가', 'kowloon'], ['제단인가 무덤인가', 'moai']];
   out.homes = AXES.use.list.filter(e => e.u1 === '사는 집'); out.rebuildMiss = out.homes.filter(e => !Array.isArray(e.rebuild) || !['확인됨', '확인 전', '없음'].includes(e.rebuild[0])).map(e => e.ko);
   out.rebuild = countBy(out.homes.filter(e => Array.isArray(e.rebuild)), e => e.rebuild[0]);
   out.remain = countBy(AXES.use.list, remainOf); out.restore = countBy(AXES.use.list, restoreOf);
@@ -281,6 +282,7 @@ if (typeof MORE_PROMPT5 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT5);
 if (typeof MORE_PROMPT6 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT6);
 if (typeof MORE_PROMPT7 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT7);
 if (typeof MORE_PROMPT8 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT8);
+if (typeof MORE_PROMPT9 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT9);
 const DEFENCE = e => e.u1 === '지킴 성곽' || e.u1 === '무덤' || e.t1 === '옮기기' || ['지킴 부품', '다지기', '터 · 도시 짜기'].includes(e.t1) || e.id === 'seokchuk';
 const buildPrompt = (id, kind) => {
   const e = byId[id], body = PROMPT_EN[id] || e.en;
@@ -406,13 +408,15 @@ const PANELS = {
         <h4>대입표에 없는 표제어 ${c.noSubst.length} / ${ALL.length}</h4><p class="m">${c.noSubst.map(esc).join(' · ')}</p>
         <h4>경계 사례</h4><ul class="notes">${c.boundary.map(([k, id]) => `<li>${esc(k)} — ${eBtn(id)}</li>`).join('')}</ul>
         <h4>남아 있음 · 복원 가름 셈</h4><p>남아 있음: ${Object.entries(c.remain).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}<br>복원: ${Object.entries(c.restore).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}</p>
+        ${checks9()}
         <h4>단계 손잡이</h4>${tbl(['기능', '지금 단계', '덧붙임'], DIALS.map(([a, b, d]) => `<tr><th>${esc(a)}</th><td><span class="dial d-${b === '꺼짐' ? 0 : 1}">${esc(b)}</span></td><td>${esc(d)}</td></tr>`), 'stack')}`;
     } },
   sources: { t: '출처 모음', k: '출처 자료 근거 이용 조건', r: () => { const use = {}; ALL.forEach(e => e.src.forEach(s => (use[s] = use[s] || []).push(e.id))); MYTHS.forEach(m => m.src && (use[m.src] = use[m.src] || [])); return `<p class="lede">기록마다 출처 · 이용 조건 · 받은 날. 공개로 바꿀 때 이용 조건을 다시 셉니다.</p>` + tbl(['출처', '이용 조건', '쓴 표제어'], Object.keys(use).map(k => `<tr><td><a href="${esc(SRC[k].u)}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a></td><td>${esc(SRC[k].c)} · ${GOT}</td><td>${[...new Set(use[k])].map(eBtn).join('') || '흔한 오해 표'}</td></tr>`), 'stack'); } },
-  device: { t: '이 기기 · 새로 시작', k: '새로 시작 초기화 처음부터 지우기 비우기 메모', r: () => {
+  device: { t: '이 기기 · 처음 값으로', k: '처음 값으로 되돌리기 새로 시작 초기화 처음부터 지우기 비우기 메모 설정', r: () => {
       const n = store.keys().length, memos = store.keys().filter(k => k.startsWith('jsg:memo:')).length, imgs = store.keys().filter(k => k.startsWith('jsg:img:')).length;
       return `<p class="lede">이 기기(브라우저)에만 남는 것: 메모 ${memos} · 올린 그림 ${imgs} · 보기 설정 · 마지막 본 자리. 다른 기기 · 다른 사람에게는 가지 않습니다.</p>
-        <div class="acts"><button class="btn" data-dev="fresh">새로 시작(처음 화면 · 거르기 풀기)</button><span class="m">메모 · 그림은 그대로 둠</span></div>
+        <div class="acts"><button class="btn primary" data-dev9="defaults">처음 값으로</button><span class="m">글자 크기 · 고대비 · 밝기 · 거르기 · 정렬 · 보기 · 달력 · 고른 칩을 처음 값으로 · 메모 · 그림은 그대로 둠 · 되돌리기 가능</span></div>
+        <div class="acts"><button class="btn" data-dev="fresh">새로 시작(처음 화면 · 거르기 풀기)</button><span class="m">보기 설정 · 메모 · 그림은 그대로 둠</span></div>
         <div class="acts"><button class="btn" data-dev="memo">이 표제어 메모 비우기</button><span class="m">비운 뒤 되돌리기 가능</span></div>
         <div class="acts"><button class="btn" data-dev="export">남은 것 모두 글로 복사(.json 글)</button><button class="btn warn" data-dev="wipe">이 기기에 남은 것 모두 지우기 (${n})</button></div>
         <div id="devConfirm"></div>`;
@@ -536,6 +540,7 @@ document.addEventListener('change', ev => {
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.classList && ev.target.classList.contains('d-lbl')) { openEntry(ev.target.dataset.id); return; } if (ev.key === 'Escape' && S.panel) go({ panel: null }); if (ev.key === 'Enter' && ev.target.id === 'q') { const L = listNow(); if (L[0]) openEntry(L[0].id); } });
 
+/*APP9*/
 /* ───────── 시작 ───────── */
 applyCfg();
 const h0 = location.hash.slice(1);
