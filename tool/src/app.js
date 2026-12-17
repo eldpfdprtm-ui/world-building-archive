@@ -178,6 +178,7 @@ const renderCard = () => {
      <section><h4>해 · 때</h4>${ev}</section>
      <section><h4>고리 <span class="m">다른 도구 열쇠</span></h4><p class="links">${e.links.map(l => `<span class="lk">${esc(l)}</span>`).join('')}</p></section>
      <section><h4>출처 줄</h4><ul class="src">${e.src.map(srcLine).join('')}</ul></section>
+     ${typeof proofHTML19 === 'function' ? proofHTML19(e) : ''}
      <section><h4>내 메모 <span class="m">이 기기에만 저장</span></h4><textarea id="memo" rows="3" placeholder="예: 답사 때 볼 것 · 배경 그림에 쓸 칸">${esc(memo)}</textarea></section>
      <p class="m tagline">「짓는 도면 아님」 — 단면 · 평면 · 치수로 짓지 않습니다. 지금 건축 법 · 구조 계산은 전문가 · 관청 원문을 보세요.</p>`;
 };
