@@ -161,7 +161,7 @@ const renderCard = () => {
       ${field('지금 쓰임', e.nowUse)}${field('지은 사람', e.builder)}${field('지은 값', e.cost === '확인 전' || e.cost === '모름' ? e.cost + ' · 「그때 값 → 지금 값」은 물가 대비 도감 열쇠로' : e.cost)}
       ${e.span ? fieldH('다리 짜임', `<b>${esc(e.span)}</b> · <span class="m">${esc(SPAN_SAY[e.span] || '')} · 「다리 짜임 판」</span>`) : ''}
       ${e.halls ? fieldH('궁궐 → 전각', e.halls.map(([n, u, id]) => id && byId[id] ? `${eBtn(id)} ${esc(u)}` : `<b>${esc(n)}</b> ${esc(u)}`).join(' · ') + ' · <span class="m">「궁궐 → 전각」 판</span>') : ''}
-      ${e.buried ? fieldH('묻힌 사람', `${esc(e.buried)} · <span class="m">주검 · 묻은 물건은 뜻 한 줄만 · 세부 싣지 않음</span>`) : ''}${e.u1 === '무덤' && typeof DIG_LINE !== 'undefined' ? fieldH('캐 가기 0 · 알릴 곳', esc(DIG_LINE)) : ''}
+      ${e.buried ? fieldH('묻힌 사람', `${esc(e.buried)} · <span class="m">주검 · 묻은 물건은 뜻 한 줄만 · 세부 싣지 않음</span>`) : ''}${e.u1 === '무덤' && typeof DIG_LINE !== 'undefined' ? fieldH('캐 가기 0 · 알릴 곳', esc(DIG_LINE)) : ''}${(e.u1 === '무덤' || /유적|터/.test(e.ko)) && typeof DIG_SUPPORT !== 'undefined' ? fieldH('나라가 발굴을 돕는 길', esc(DIG_SUPPORT)) : ''}
       ${Array.isArray(e.rebuild) ? fieldH('다시 지어 본 기록', `${tagV(e.rebuild[0])} ${esc(e.rebuild[1])}`) : field('다시 지어 본 기록', e.rebuild)}${fieldH('위험', esc(e.risk) + (e.risk && e.risk !== '—' ? ' · <span class="m">그때 할 일은 재난 대처 길잡이</span>' : ''))}
       ${fieldH('쓴 기술', e.techs.length ? e.techs.map(t => `<button class="chip" data-id="${t}">${esc(byId[t].ko)}</button>`).join('') : '—')}</dl>`
     : `<dl class="fields">${field('쓴 땅', `${e.place} (${e.region})`)}${field('시대', e.era)}${field('기후 띠', e.climate)}${field('같은 일 다른 땅', e.other)}
@@ -284,6 +284,7 @@ if (typeof MORE_PROMPT7 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT7);
 if (typeof MORE_PROMPT8 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT8);
 if (typeof MORE_PROMPT9 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT9);
 if (typeof MORE_PROMPT11 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT11);
+if (typeof MORE_PROMPT12 !== 'undefined') Object.assign(PROMPT_EN, MORE_PROMPT12);
 const DEFENCE = e => e.u1 === '지킴 성곽' || e.u1 === '무덤' || e.t1 === '옮기기' || ['지킴 부품', '다지기', '터 · 도시 짜기'].includes(e.t1) || e.id === 'seokchuk';
 const buildPrompt = (id, kind) => {
   const e = byId[id], body = PROMPT_EN[id] || e.en;
