@@ -556,7 +556,8 @@ if (h0.startsWith('e-') && byId[h0.slice(2)]) { const e = byId[h0.slice(2)]; Obj
 else if (h0.startsWith('p-') && PANELS[h0.slice(2)]) S.panel = h0.slice(2);
 fixState();
 snaps[hashOf()] = JSON.parse(JSON.stringify(S));
-$('#tools').innerHTML = Object.entries(PANELS).map(([k, p]) => `<button class="tool" data-panel="${k}">${esc(p.t)}</button>`).join('');
+const TOOLGRP = [['견줌 판', ['buried', 'matclim', 'halls', 'bridge', 'castle', 'compare', 'wash', 'myths', 'timeline', 'year', 'narrow', 'house', 'climhome', 'fortline', 'matremain', 'badbuild', 'citypath', 'restoremap', 'height', 'remainlost', 'gojang', 'parts25']], ['자료 표', ['tables', 'cross25', 'subst', 'proofs', 'sources', 'whs', 'ruler', 'costs', 'keytab']], ['관리', ['prompts', 'checks', 'device', 'pics']]];
+$('#tools').innerHTML = TOOLGRP.map(([g, ks]) => { const hit = ks.filter(k => PANELS[k]); return hit.length ? `<div class="tgrp" role="group" aria-label="${g}"><b class="tgn">${g}</b>${hit.map(k => `<button class="tool" data-panel="${k}">${esc(PANELS[k].t)}</button>`).join('')}</div>` : ''; }).join('') + (() => { const rest = Object.keys(PANELS).filter(k => !TOOLGRP.some(([, ks]) => ks.includes(k))); return rest.length ? `<div class="tgrp" role="group" aria-label="그 밖"><b class="tgn">그 밖</b>${rest.map(k => `<button class="tool" data-panel="${k}">${esc(PANELS[k].t)}</button>`).join('')}</div>` : ''; })();
 if (resumed) { $('#resume').hidden = false; $('#resumeT').textContent = `지난번 본 「${byId[S.id].ko}」에서 이어서 엽니다`; }
 render();
 }
