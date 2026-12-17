@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>동서고금 집 · 성곽 · 건축 도감 · 16판 · 내부</title>
+<title>동서고금 집 · 성곽 · 건축 도감 · 17판 · 내부</title>
 <meta name="claude:search" content="동서고금의 집 · 성곽 · 도성 · 목욕탕 · 난방 기술과 성 부품(옹성 · 해자 · 치 · 여장) · 절 · 탑 · 교회 · 모스크 · 신전 · 사당 · 고인돌 · 피라미드 · 능 · 움집 · 게르 · 이글루 · 토루 · 바람 탑 · 궁궐 · 행궁 · 의사당 · 첨성대 · 개선문 · 저수지 · 둑 · 카나트 · 물길 다리 · 운하 · 등대 · 돌다리 · 배다리 · 줄다리를 쓰임 축과 기술 축으로 나눠 찾는 건축 도감입니다. 세로 분류 칸에서 고르거나 찾기 칸에 이름을 치면 건물 한 장에 사진 · 복원 그림 · 평면 · 단면이 나란히 나오고, 남아 있음 · 복원 여부 · 출처 줄이 붙습니다. 온돌 · 하이포코스트 · 하맘 · 반야 같은 난방 · 목욕 갈래를 견줌 판 · 대입표 · 교차표 · 연표로 볼 수 있습니다. 건축 사전, 건축사 백과, 문화유산 목록과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
@@ -232,7 +232,7 @@ footer{max-width:1400px;margin:0 auto;padding:12px 16px 40px;color:var(--muted);
 <marker id="a-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
 </defs></svg>
 <header class="top">
- <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 16판 · 내부</span></div>
+ <div class="ver"><span class="inner">내부판</span><span>동서고금 집 · 성곽 · 건축 도감 · 17판 · 내부</span></div>
  <div class="bar">
   <button class="ib" id="home" title="처음 화면" aria-label="처음 화면">⌂ 처음</button>
   <button class="ib" id="back" title="이전 화면" aria-label="이전 화면">◀ 이전</button>
@@ -3516,6 +3516,149 @@ const COST16 = [
   COST16.forEach(([id, y, v, sk, q]) => { const b = by(id); if (!b) return; b.cost = v; b.costY = y; b.costSrc = sk; if (!b.src.includes(sk)) b.src.push(sk); if (q) (b.proof = b.proof || []).push({ k: 'cost', s: sk, p: SRC[sk].t, q }); });
 })();
 
+/* 17판 — 얇은 고장: 전남 · 제주 · 전북 · 충북 · 북녘 12곳 */
+const EK17 = (n, t) => ({ t: `한국민족문화대백과 「${t}」`, u: `https://encykorea.aks.ac.kr/Article/${n}`, c: '백과', tier: '2차', got: '2026-12-17' });
+const ITKC17 = (id, t, jt) => ({ t, u: `https://db.itkc.or.kr/dir/node?dataId=${id}&viewSync=TR`, c: '옛 글 · 한국고전번역원 번역문', tier: '1차', got: '2026-12-17' });
+Object.assign(SRC, {
+  ekDaeheung: EK17('E0015277', '대흥사'), ekGeumseong: EK17('E0011462', '나주 금성관'), ekNajuEup: EK17('E0070974', '나주읍성'),
+  hwGeumseong: { t: '한국학중앙연구원 문화유산 위키 「나주 금성관」', u: 'https://dh.aks.ac.kr/~heritage/wiki/index.php/%EB%82%98%EC%A3%BC_%EA%B8%88%EC%84%B1%EA%B4%80', c: '사전', tier: '2차', got: '2026-12-17' },
+  itkcNaju: ITKC17('ITKC_BT_B001A_0360_010_0010', '『신증동국여지승람』 35권 나주목'),
+  ekCheonghae: EK17('E0048392', '완도 청해진 유적'), ekCheonghaeJ: EK17('E0056856', '청해진'),
+  itkcCheonghae: ITKC17('ITKC_BT_B002A_0060_010_0320', '『동국여지지』 5권상 강진현 고적'),
+  jungCheonghae: { t: '정의도, 「장도 청해진설에 대한 비판적 검토」 『한국성곽학보』 27, 2022', u: 'https://db.koreascholar.com/Article/Detail/421753', c: '논문 초록', tier: '1차', got: '2026-12-17' },
+  ekBannam: EK17('E0070986', '나주 반남 고분군'), ekSinchon: EK17('E0011490', '나주 신촌리 고분군'), ekDaean: EK17('E0011466', '나주 대안리 고분군'),
+  itkcJeju: ITKC17('ITKC_BT_B001A_0390_010_0010', '『신증동국여지승람』 38권 제주목'),
+  ekHwanhae: EK17('E0024719', '삼별초 항쟁(환해장성 대목)'), wkHwanhae: W('Wikipedia — Hwanhaejangseong', 'https://en.wikipedia.org/wiki/Hwanhaejangseong'),
+  ekChoga: EK17('E0051425', '제주도 민가'), ekSeongeup: EK17('E0029486', '제주 성읍마을'),
+  ekSamseong: EK17('E0026674', '삼성혈'), ekSamseongM: EK17('E0026659', '삼성 신화'),
+  itkcSejong24: ITKC17('ITKC_JT_D0_A24_06A_22A_00030', '『세종실록』 세종 24년(1442) 6월 22일'),
+  ekGyeonggi: EK17('E0002336', '전주 경기전'), ekGyeonggiJ: EK17('E0069100', '경기전 정전'),
+  itkcYeollyeo: ITKC17('ITKC_BT_1300A_0430_010_0040', '『연려실기술』 별집 4권 서원'), ekMuseong: EK17('E0019088', '정읍 무성서원'),
+  ekTappyeong: EK17('E0053906', '충주 탑평리 칠층석탑'),
+  ekManwol: EK17('E0001650', '개성 만월대'), ekManwolG: EK17('E0017684', '고려 궁궐'), ekYeongyeong: EK17('E0036673', '연경궁'),
+  ekSeonjuk: EK17('E0028936', '선죽교'), itkcGanijip: ITKC17('ITKC_BT_0215A_0080_030_0060', '최립 『간이집』 7권 송도록'),
+  itkcJeolyo1216: ITKC17('ITKC_BT_1294A_0150_040_0040', '『고려사절요』 14권 고종 3년(1216)')
+});
+
+const K17 = o => B9(Object.assign({ region: '동아시아', climate: '온대 계절풍', strength: '관찰됨', nowUse: '유적 · 관광', builder: '확인 전', events: [], links: [], techs: [] }, o));
+BUILDINGS.push(
+  K17({ id: 'daeheungsa', ko: '해남 대흥사', local: '海南 大興寺', en: 'Daeheungsa Temple, Haenam', old: '대둔사 · 한듬절', u1: '종교', u2: '절', form: '갈래 꼴(절 마당 둘레)',
+    place: '전남 해남 두륜산', y: 900, era: '창건 숫자는 모름 — 절 기록은 426 · 514 · 신라 말 세 설을 싣고 엮은이도 믿기 어렵다 함 · 탑 · 불상 양식으로 신라 말 짐작(백과) · 1811년 큰불 · 1813 ~ 17년 다시 지음 · 2018년 세계유산(산사)', strength: '학설',
+    remain: ['확인됨', '지금도 수행하는 절 · 전각 대부분은 1811년 큰불 뒤 것'], restore: ['원래대로', '1811년 불탄 뒤 다시 지음'], material: ['나무', '돌', '기와'], structure: ['짜기'],
+    size: '세계유산 일곱 절 합친 구역만 있음 · 대흥사 몫은 따로 없음(확인 전)', rooms: '북원 · 남원 · 별원 · 마당을 네 채가 둘러쌈', mat0: '나무', roof: '팔작 · 기와', plan: 'sansa', risk: '불',
+    history: [['옛 생각', '426년에 세운 아주 오래된 절'], ['새 근거', '창건 해는 뒤 시대 절 기록의 전승 · 탑 · 불상 양식은 신라 말'], ['지금', '「신라 말 짐작」으로 씀']],
+    views: ['믿는 쪽: 서산대사의 옷과 발우를 모신 으뜸 도량 · 지금도 수행하는 절(백과)', '학계: 창건 설은 뒤 시대 절 기록의 전승 · 양식으로 신라 말을 짐작(백과)'],
+    more: { '처음 평판': '1817년 천불전에 모실 옥돌 불상 1,000구를 경주에서 배로 나르다 768구를 실은 배가 바람에 떠밀려 규슈에 닿았다가 이듬해 돌아옴(백과)' },
+    src: ['ekDaeheung'], words: '대흥사 대둔사 해남 두륜산 산사 천불전 daeheungsa' }),
+  K17({ id: 'geumseong', ko: '나주 금성관', local: '羅州 錦城館', en: 'Geumseonggwan Guesthouse, Naju', old: '나주 객사', u1: '다스림', u2: '관청', tags: ['모임(손님 맞이)'],
+    place: '전남 나주 나주읍성 안', y: 1487, era: '1487 ~ 89년 목사 이유인이 지음(옛 지리지 증보 · 지정 기록) · 1603 · 1884년 고침 · 일제 때 군청 · 1976 ~ 77년 헐어 다시 맞춤',
+    remain: ['확인됨', '정청이 서 있음'], restore: ['원래대로', '1976 ~ 77년 헐어 다시 맞춤 · 2000년대 날개 채 · 문루 다시 지음'], material: ['나무', '돌', '기와'], structure: ['짜기'],
+    size: '정청 앞면 5칸 · 옆면 4칸 · 바닥 약 603 ㎡(사전 · 2차)', builder: '나주목사 이유인(옛 지리지)', nowUse: '관광', rooms: '가운데 정청 · 양쪽 날개 채 · 앞 문루', mat0: '나무', roof: '팔작 · 겹처마', sec: 'palace', risk: '불',
+    history: [['옛 생각', '조선 초기 건물'], ['새 근거', '옛 지리지 「신증」(1530 증보) 대목이 이유인 목사가 지었다고 함 → 15세기 말'], ['지금', '흔한 객사(앞면 3칸 · 맞배)보다 크고 지붕이 특이함']],
+    more: { '왜 이 꼴': '객사 정청에는 임금을 뜻하는 패를 모시고 고을 수령이 예를 올림 — 그래서 고을에서 가장 격 높은 집으로 지음(확인 전 · 일반 설명)' },
+    src: ['itkcNaju', 'ekGeumseong', 'ekNajuEup', 'hwGeumseong'], words: '금성관 나주 객사 이유인 geumseonggwan naju guesthouse', events: [[1487, null, '나주 금성관 지음(대략)']] }),
+  K17({ id: 'cheonghae', ko: '완도 청해진 유적(장도)', local: '淸海鎭', en: 'Cheonghaejin Site, Jangdo Island, Wando', old: '청해진', u1: '지킴 성곽', u2: '바닷가 요새', tags: ['일터(바다 장사 기지)', '길(뱃길)'],
+    place: '전남 완도 장도', y: 828, era: '828년 설치 · 851년 없앰(옛 지리지 · 백과) · 지금 남은 흙성이 그때 것인지는 논쟁 — 바닥 유물은 10 ~ 12세기라는 논문(2022) · 나무 기둥 연대는 9세기 가운데라는 발굴 쪽', strength: '학설',
+    remain: ['확인됨', '섬 둘레 흙성 터 · 문 터 둘 · 치 넷 · 우물'], restore: ['다시 지음', '1991 ~ 2001년 발굴 뒤 성문 · 성벽 · 망루를 다시 세움(끝난 해 확인 전)'], material: ['흙', '돌', '나무(목책)'], structure: ['다지기'],
+    size: '성 둘레 약 890 m · 갯벌 목책 약 331 m(백과)', builder: '장보고가 왕의 허락을 받아(백과)', rooms: '섬 위 흙성 · 문 터 · 갯벌 나무 울타리', mat0: '흙', sec: 'pansuk', risk: '무너짐 · 바닷물',
+    history: [['옛 생각', '안팎 겹 성 · 장보고가 쌓은 그 성'], ['새 근거', '발굴해 보니 홑겹(들어오는 쪽만 겹 벽) · 쌓은 때는 논쟁'], ['지금', '828년 설치는 문헌 · 남은 성의 때는 학계가 갈림']],
+    techs: ['pansuk'], src: ['itkcCheonghae', 'jungCheonghae', 'ekCheonghae', 'ekCheonghaeJ'], words: '청해진 장도 완도 장보고 바다 무역 cheonghaejin wando jang bogo', events: [[828, null, '청해진 설치'], [851, null, '청해진 없앰']] }),
+  K17({ id: 'bannam', ko: '나주 반남 고분군', local: '羅州 潘南 古墳群', en: 'Bannam Ancient Tombs, Naju', old: '—', u1: '무덤', u2: '독무덤 언덕', form: '갈래 꼴(무덤 무리)',
+    place: '전남 나주 반남면(덕산리 · 신촌리 · 대안리)', y: 450, era: '삼국 때 · 숫자 연대는 확인 전(5 ~ 6세기라는 보도) · 1917년 첫 발굴 · 1999년 다시 발굴 · 2011년 세 무리를 하나로 지정', strength: '학설',
+    remain: ['확인됨', '무덤 언덕 대부분 남음 · 일부는 밭 · 길로 줄거나 사라짐'], restore: ['해당 없음', '—'], material: ['흙', '독(질그릇)'], structure: ['쌓기'],
+    size: '신촌리 9호분 밑변 약 30.5 × 27.5 m · 높이 약 4 m · 대안리 9호분 39 × 31 m · 높이 5.1 m(백과)', builder: '영산강 둘레 그 땅 세력(이름 모름)', rooms: '흙 언덕 안 큰 독 여러 개 · 둘레 도랑', mat0: '흙', sec: 'ongkwan', risk: '밭갈이 · 길',
+    buried: '그 땅 우두머리들(이름 모름)', history: [['옛 생각', '한 사람 무덤'], ['새 근거', '한 언덕에 큰 독을 때를 달리해 여럿 묻음'], ['지금', '금동관을 누가 만들었는지는 학계 양론(보도)']],
+    more: { '처음 평판': '1917년 발굴 때 금동관 · 금동신발이 나옴 · 금동관은 박물관에 있음(백과 · 보도)' },
+    src: ['ekBannam', 'ekSinchon', 'ekDaean'], words: '반남 고분군 나주 독무덤 옹관 신촌리 금동관 bannam tombs' }),
+  K17({ id: 'hwanhae', ko: '제주 환해장성', local: '環海長城', en: 'Hwanhaejangseong (Jeju coastal wall)', old: '고장성', u1: '지킴 성곽', u2: '긴 성벽', form: '갈래 꼴(토막 성벽)',
+    place: '제주 바닷가 10곳(곤을동 · 별도 · 온평 등)', y: 1270, era: '1270년 고려 조정이 보낸 무리가 쌓기 시작(옛 지리지) · 뒤에 삼별초가 늘려 쌓음 · 조선 때 왜구 막이로 고침 · 1998년 도 기념물 · 2001년부터 다시 쌓음', climate: '바닷가 · 바람',
+    remain: ['확인됨', '10곳에 토막으로 남음 · 무너짐 · 방치 보도가 이어짐'], restore: ['다시 지음', '2001년부터 다시 쌓음 · 원래 자리 · 꼴과 다르다는 비판(보도 · 2차)'], material: ['돌(현무암)'], structure: ['쌓기'],
+    size: '옛 글 「둘레 3백여 리」 · 지정 구간 합 약 5,120 m · 남은 곳 너비 약 2 m · 높이 약 3 m(2차)', builder: '고려 조정 · 삼별초 · 조선 고을', rooms: '바닷가를 따라 쌓은 돌담 성', mat0: '돌', sec: 'hwanhae', risk: '파도 · 무너짐',
+    history: [['옛 생각', '만리장성처럼 한 번에 쌓은 이어진 성'], ['새 근거', '600년 가까이 여러 번 고쳐 쌓음 · 쌓은 쪽이 막으려던 쪽으로 바뀌기도 함'], ['지금', '토막으로만 남고 다시 쌓은 구간이 많음']],
+    rlog: [['2001년부터', '제주도', '무너진 구간을 다시 쌓음', '논란', '원래 자리 · 꼴과 다른 구간이 있다는 비판 · 옛것과 새것을 가르지 않은 곳(2차 · 보도)']],
+    src: ['itkcJeju', 'ekHwanhae', 'wkHwanhae'], words: '환해장성 제주 바닷가 성벽 현무암 삼별초 고장성 hwanhaejangseong', events: [[1270, null, '환해장성 쌓기 시작']] }),
+  HOME({ id: 'jejuchoga', ko: '제주 초가', local: '濟州 草家', en: 'Jeju thatched house (choga)', old: '초가', u2: '나무 짜기 집', tags: ['돌집(바깥 덧벽)'], form: '갈래 꼴',
+    region: '동아시아', place: '제주(성읍마을 등)', y: 1800, era: '조선 뒤기 ~ 근대 민가 갈래 · 성읍마을은 19세기 초 집이 가운데 · 지금 사람이 사는 마을이라 낱 집 이름 · 사진은 싣지 않음', climate: '바닷가 · 센 바람', strength: '관찰됨',
+    remain: ['확인됨', '드묾 · 성읍마을 몇 채가 지정 보호'], restore: ['해당 없음', '갈래 꼴'], material: ['나무', '흙', '돌(현무암)', '풀(새)'], structure: ['짜기', '쌓기'], heat: '굴묵(따로 불 때는 구멍) · 부엌 불', cool: '—', water: '빗물',
+    size: '확인 전', rooms: '안거리(부모 세대) · 밖거리(자녀 세대) · 올레 → 안마당', mat0: '풀 · 돌', roof: '새 지붕 · 새줄 그물', sec: 'jejuchoga', risk: '센 바람 · 불', rebuild: '없음',
+    history: [['옛 생각', '줄로 얽은 지붕은 가난해서'], ['새 근거', '센 바람에 지붕이 날아가지 않게 얽음 · 2년마다 새로 임'], ['지금', '드물어짐 · 마을 단위로 보호']],
+    more: { '바람 · 불 · 공기와 집': '나무 · 흙 벽 바깥에 현무암 덧벽을 둘러 바람을 막고, 처마에 비바람 가림(풍채)을 닮(백과)', '왜 이 꼴': '육지 집은 안채 · 사랑채로 나누지만 제주 초가는 세대로 나눠 부엌 · 살림을 따로 함(백과)' },
+    techs: [], links: [], myths: [], src: ['ekChoga', 'ekSeongeup'], words: '제주 초가 새 지붕 새줄 안거리 밖거리 성읍 choga jeju thatched', events: [] }),
+  K17({ id: 'samseong', ko: '제주 삼성혈', local: '三姓穴', en: 'Samseonghyeol, Jeju', old: '모흥혈', u1: '종교', u2: '사당', tags: ['제단'], form: '갈래 꼴(성지 · 땅 구멍과 사당)',
+    place: '제주 제주시 이도1동', y: 1526, era: '구멍은 땅 꼴이라 지은 해가 없음 · 1526년 목사가 돌 울타리 · 붉은 문 · 비를 세움(백과) · 1698 사당 · 1772 담 · 1849 숭보당', strength: '관찰됨',
+    remain: ['확인됨', '구멍 셋 · 사당 건물 · 재단이 돌봄'], restore: ['원래대로', '—'], material: ['돌', '나무', '흙'], structure: ['쌓기', '짜기'],
+    size: '구멍 하나 둘레 6자 · 둘은 각 3자(백과) · 경내 넓이 확인 전', builder: '제주 목사 · 방어사들(백과)', nowUse: '제례 · 관광', rooms: '「品」 자 꼴 구멍 셋 · 돌담 · 사당', mat0: '돌', plan: 'samseong', risk: '—',
+    history: [['옛 생각', '구멍이 바다까지 통함(전승)'], ['새 근거', '옛 지리지가 「모흥혈」을 적음 · 둘레 담 · 사당은 16 ~ 19세기에 차례로 더함'], ['지금', '봄 · 가을 · 겨울 제사를 지내는 곳']],
+    views: ['믿는 쪽: 고 · 양 · 부 세 성씨 시조가 땅에서 솟아난 성지 · 봄 · 가을 · 겨울에 제사(백과)', '학계: 「땅에서 솟은 시조」는 한반도에 드물고 남쪽 섬들에 있어 여러 이야기가 섞인 씨족 신화로 봄(백과)'],
+    src: ['itkcJeju', 'ekSamseong', 'ekSamseongM'], words: '삼성혈 모흥혈 제주 고양부 시조 신화 samseonghyeol' }),
+  K17({ id: 'gyeonggijeon', ko: '전주 경기전', local: '全州 慶基殿', en: 'Gyeonggijeon Shrine, Jeonju', old: '어용전', u1: '종교', u2: '사당', tags: ['다스림(왕실 기념)'],
+    place: '전북 전주 완산구', y: 1410, era: '1410년 지음(백과) · 1442년 「경기전」 이름을 정함(실록) · 1597년 불탐 · 1614년 다시 지음 · 1872년 크게 고침',
+    remain: ['확인됨', '정전 · 문 · 날개 칸'], restore: ['원래대로', '1614년 다시 지은 모습이 남음'], material: ['나무', '돌', '기와'], structure: ['짜기'],
+    size: '사적 구역 약 4.95 ha(백과 — 건물 하나의 크기 아님) · 정전 앞면 3칸 · 옆면 3칸', builder: '조선 조정', nowUse: '관광 · 제례', rooms: '바깥 문 → 안 문 → 정전 한 줄 · 정전 앞 튀어나온 칸(丁 꼴)', mat0: '나무', roof: '맞배 · 다포', plan: 'gyeonggi', risk: '불',
+    history: [['옛 생각', '지금 걸린 임금 초상은 1410년 원본'], ['새 근거', '1872년에 다시 그린 것(백과)'], ['지금', '조선 초 진전 배치를 보여 주는 건축']],
+    views: ['왕실 · 제례 쪽: 임금 초상을 임금처럼 모시고 제사 지내는 곳(백과)', '학계: 나라 의례책의 진전 그림과 배치가 같아 조선 초 제도를 보여 줌 · 丁 꼴 정전은 뒤에 바뀐 것으로 봄(백과)'],
+    more: { '바람 · 불 · 공기와 집': '초상을 습기에서 지키려 처음엔 숯 화로를 두고 · 1439년 침실 바닥에 온돌을 놓되 밖에서 연기 없는 숯을 넣음 · 1872년 마루로 바꿈(백과)' },
+    src: ['itkcSejong24', 'ekGyeonggi', 'ekGyeonggiJ'], words: '경기전 전주 어진 태조 진전 gyeonggijeon jeonju shrine', events: [[1410, null, '전주 경기전 지음']] }),
+  K17({ id: 'museong', ko: '정읍 무성서원', local: '井邑 武城書院', en: 'Museongseowon, Jeongeup', old: '태산사(전승)', u1: '모임', u2: '학교', tags: ['종교(사우)'],
+    place: '전북 정읍 칠보면', y: 1615, era: '1615년 서원으로 섬(옛 글) · 그 앞 고려 사당 이야기는 전승 · 사액 해는 1696 · 을축으로 갈림 · 1868년 철폐령에도 남은 47곳 · 2019년 세계유산(서원)',
+    remain: ['확인됨', '사우 · 누각 · 명륜당 · 두 재'], restore: ['원래대로', '1828 명륜당 · 1884 사우 다시 지음'], material: ['나무', '돌', '기와'], structure: ['짜기'],
+    size: '명륜당 앞면 5칸 · 옆면 3칸 · 누각 2층 3칸(백과) · 높이 확인 전', builder: '그 고을 선비들', nowUse: '제례 · 관광', rooms: '앞 누각 → 명륜당 → 사우 · 양옆 두 재', mat0: '나무', roof: '팔작 · 맞배', plan: 'seowon', risk: '불',
+    history: [['옛 생각', '최치원이 세운 서원'], ['새 근거', '최치원(신라)을 모신 서원이고 서원으로 선 것은 1615년(옛 글)'], ['지금', '해마다 2월 · 8월 제사']],
+    views: ['선비 쪽: 앞선 학자를 모시고 제사 지내는 곳(백과)', '학계: 중국 성리학 서원이 한국 땅에 맞게 바뀐 배움 · 제사 시설(유네스코 글)'],
+    src: ['itkcYeollyeo', 'ekMuseong'], words: '무성서원 정읍 칠보 최치원 서원 museongseowon', events: [[1615, null, '무성서원 세움']] }),
+  K17({ id: 'tappyeong', ko: '충주 탑평리 칠층석탑', local: '塔坪里 七層石塔', en: 'Seven-storey Stone Pagoda, Tappyeong-ri, Chungju', old: '중앙탑', u1: '종교', u2: '탑',
+    place: '충북 충주 중앙탑면 탑평리', y: 780, era: '8세기 뒤쪽 짐작(양식 · 기록 없음) · 1917년 헐어 다시 쌓음 · 그때 고려 때 다시 모신 사리 그릇이 나옴', strength: '학설',
+    remain: ['확인됨', '처음 자리에 서 있음'], restore: ['원래대로', '1917년 헐어 다시 쌓음(누가 했는지는 확인 전)'], material: ['돌(화강암)'], structure: ['쌓기'],
+    size: '높이 약 14.5 m · 통일신라 돌탑 가운데 가장 큼(백과)', builder: '확인 전(절 이름 기록 없음)', nowUse: '관광', rooms: '두 층 기단 · 7층 몸돌 · 머리 장식', mat0: '돌', sec: 'stonepagoda7', risk: '기울어짐',
+    history: [['옛 생각', '한반도 한가운데를 재서 세운 탑'], ['새 근거', '남북 끝에서 걸은 두 사람이 늘 여기서 만났다는 설화'], ['지금', '세운 해 · 절 이름은 모르고 양식으로 짐작']],
+    views: ['믿는 쪽: 부처 사리를 모신 예배 대상 · 탑 안에서 사리 그릇이 나옴(백과)', '학계: 기록이 없어 양식으로 8세기 뒤쪽을 짐작 · 너비에 비해 높아 안정감이 적다는 평(백과)'],
+    more: { '숨긴 공법': '지붕돌 귀퉁이에 풍경을 달던 작은 구멍이 남아, 처음에는 바람에 소리 나던 탑으로 봄(백과)' },
+    techs: ['seokchuk'], src: ['ekTappyeong'], words: '탑평리 칠층석탑 중앙탑 충주 남한강 돌탑 tappyeong pagoda' }),
+  K17({ id: 'manwoldae', ko: '개성 만월대', local: '滿月臺', en: 'Manwoldae (Koryo palace site), Kaesong', old: '고려 본궐', u1: '다스림', u2: '궁궐',
+    place: '개성 송악산 남쪽', y: 919, era: '919년 고려 태조가 지음 · 1361년 불탐(백과) · 「만월대」는 조선 때 부른 이름 · 2007 ~ 18년 남북 함께 8번 발굴 · 2013년 세계유산(개성)',
+    remain: ['확인됨', '터 · 돌 축대 · 계단 · 주춧돌'], restore: ['해당 없음', '발굴 뒤 터로 둠'], material: ['돌', '흙', '나무(사라짐)'], structure: ['쌓기', '짜기'],
+    size: '전체 약 39 ha(백과) · 정전 앞면 9칸 · 옆면 4칸', builder: '고려 태조', nowUse: '유적', rooms: '비탈에 돌 축대 · 계단 · 위에 정전 · 네 무리 건물 터', mat0: '돌', sec: 'terraceh', risk: '—',
+    history: [['옛 생각', '만월대 = 고려 때 궁궐 이름'], ['새 근거', '조선 때 흔히 부른 이름 · 조선 초 지리지는 별궁을 본궐로 잘못 적음(백과)'], ['지금', '남북 함께 발굴로 임금 초상 모신 경령전 터를 찾음(2008)']],
+    halls: [['회경전', '정전 · 나라 큰 의식(앞면 9칸)'], ['경령전', '임금 초상을 모신 곳 · 2008년 터를 찾음'], ['원덕전', '1992년 북녘 발굴']],
+    src: ['ekManwol', 'ekManwolG', 'ekYeongyeong'], words: '만월대 개성 고려 궁궐 회경전 송악산 manwoldae kaesong koryo palace', events: [[919, null, '고려 궁궐(만월대) 지음']] }),
+  K17({ id: 'seonjuk', ko: '개성 선죽교', local: '善竹橋', en: 'Sonjuk Bridge, Kaesong', old: '선지교', u1: '다리', u2: '돌다리',
+    place: '개성 자남산 동쪽 개울', y: 919, era: '고려 초 짐작(919년 설은 2차 · 근거 확인 전) · 1216년 앞에 비슷한 이름 다리가 나옴(옛 글 · 같은 다리인지는 짐작) · 1780년 돌난간을 두름 · 2013년 세계유산(개성)', strength: '학설',
+    remain: ['확인됨', '다리와 옆 비각 · 다리 위는 막고 옆에 새 다리'], restore: ['원래대로', '1780년 난간 더함'], material: ['돌(화강암)'], structure: ['쌓기'],
+    size: '길이 약 8.35 m · 너비 약 3.36 m(학생용 위키 · 대중 · 1차 확인 전)', builder: '확인 전', nowUse: '유적', rooms: '돌기둥 위 시렁돌 · 판돌 바닥', mat0: '돌', sec: 'slabbridge', risk: '—',
+    history: [['옛 생각', '고려 끝 무렵 사건의 핏자국이 지금도 남음'], ['새 근거', '이른 나라 기록에는 이곳이 나오지 않고 16세기 문인 시에 처음 보임 · 18세기 사람도 핏자국을 못 봄(보도 재인용)'], ['지금', '「사건 전승지」로 봄 · 핏자국은 전설']],
+    src: ['ekSeonjuk', 'itkcGanijip', 'itkcJeolyo1216'], words: '선죽교 개성 돌다리 정몽주 전승 sonjuk bridge kaesong' })
+);
+
+USE_AXIS.find(a => a[0] === '무덤')[1].push('독무덤 언덕');
+REF_NAMES['종교'].push('해남 대흥사', '제주 삼성혈', '전주 경기전', '충주 탑평리 칠층석탑');
+REF_NAMES['다스림'].push('나주 금성관', '개성 만월대');
+REF_NAMES['지킴 성곽'].push('완도 청해진 유적(장도)', '제주 환해장성');
+REF_NAMES['무덤'].push('나주 반남 고분군');
+REF_NAMES['사는 집'].push('제주 초가');
+REF_NAMES['모임'].push('정읍 무성서원');
+REF_NAMES['다리'].push('개성 선죽교');
+WHS_APPLY([
+  ['daeheungsa', '1562', 2018, 'Sansa, Buddhist Mountain Monasteries in Korea', 'These mountain monasteries are sacred places, which have survived as living centres of faith and daily religious practice to the present.'],
+  ['museong', '1498', 2019, 'Seowon, Korean Neo-Confucian Academies', 'Learning, veneration of scholars and interaction with the environment were the essential functions of the seowons, expressed in their design.'],
+  ['manwoldae', '1278', 2013, 'Historic Monuments and Sites in Kaesong', 'its palaces, institutions and tomb complex, defensive walls and gates embody the political, cultural, philosophical and spiritual values of a crucial era'],
+  ['seonjuk', '1278', 2013, 'Historic Monuments and Sites in Kaesong', '']
+]);
+
+const MORE_PROMPT17 = {
+  daeheungsa: 'Korean Buddhist mountain monastery in a forested valley: wooden halls with tiled hip-and-gable roofs around an open courtyard, stone pagoda, no people',
+  geumseong: 'Joseon-era government guesthouse hall: large wooden hall five bays wide on a raised stone platform, double-eaved hip-and-gable tiled roof, no people',
+  cheonghae: 'Small island off the southern Korean coast with a reconstructed rammed-earth fortress wall, wooden gate tower and a line of timber posts on the tidal flat, no people',
+  bannam: 'Low grassy burial mounds in a rural Korean plain, one mound in cutaway showing large pottery jar coffins inside, illustration, no people',
+  hwanhae: 'Black basalt coastal wall running along a rocky volcanic shoreline on Jeju Island, sea waves, overcast sky, no people',
+  jejuchoga: 'Generic Jeju thatched house type: low stone-walled cottage with a rounded straw roof tied down by a grid of straw ropes, basalt walls, illustration of the type, no people, no specific house',
+  samseong: 'Sacred site with three shallow holes in the ground arranged in a triangle, surrounded by a low stone wall and old pine trees, small shrine hall, no people',
+  gyeonggijeon: 'Joseon royal portrait shrine: wooden hall with gable roof and a projecting front bay, gates in a straight line, walled courtyard, no people',
+  museong: 'Korean Confucian academy: two-storey wooden gate pavilion, lecture hall and shrine on rising ground, tiled roofs, no people',
+  tappyeong: 'Tall seven-storey granite pagoda from Unified Silla on a grassy riverside terrace, two-tier base, no people',
+  manwoldae: 'Ruins of a Goryeo palace site on a hillside: massive stepped stone terraces, staircases and foundation stones, no buildings standing, no people',
+  seonjuk: 'Small old granite slab bridge over a stream with stone railings, a stele pavilion nearby, autumn trees, no people'
+};
+
 /* 단면 · 평면 그림 — 짓는 도면 아님 · 비례는 대략 · 점선 = 짐작 */
 const T = (x, y, s, a = 'middle', c = 'd-tx') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
 const L = (x1, y1, x2, y2, c = 'd-ln') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
@@ -4332,6 +4475,33 @@ Object.assign(DRAW, {
     T(160, 30, '가로 날개 둥근 지붕(유리)', 'middle', 'd-txs') + T(64, 112, '쇠 기둥 · 유리 판', 'middle', 'd-txs') + T(256, 112, '같은 크기 틀 되풀이', 'middle', 'd-txs') + T(64, 144, '2층 마루', 'middle', 'd-txs') + T(160, 192, '유리 궁 단면 · 대략', 'middle', 'd-txs'),
   menkaure: () => GROUND(176) + P('M40 176L160 60L280 176Z', 'd-earth3') + P('M40 176L160 60L280 176', 'd-ln-gs') + P('M40 176L66 151H254L280 176Z', 'd-stone') +
     T(160, 54, '처음 꼴(겉돌 있을 때 · 짐작)', 'middle', 'd-txs') + T(160, 130, '속 돌(석회암)', 'middle', 'd-txs') + T(160, 168, '아래 몇 켜 화강암 겉돌만 남음', 'middle', 'd-txs') + T(160, 192, '멘카우레 피라미드 겉돌 · 대략', 'middle', 'd-txs')
+});
+
+/* ───────── 17판 · 남녘 · 북녘 고장 ───────── */
+Object.assign(DRAW, {
+  ongkwan: () => GROUND(170) + P('M30 170Q60 92 160 88Q260 92 290 170Z', 'd-earth2') + P('M20 170V182H300V170', 'd-ln-gs') +
+    P('M96 132l40 -6l4 12l-40 6z', 'd-stone') + P('M170 140l44 2l-2 12l-44 -2z', 'd-stone') + P('M120 156l40 0l0 10l-40 0z', 'd-stone') +
+    T(160, 80, '흙을 여러 겹 다져 쌓은 무덤 언덕', 'middle', 'd-txs') + T(160, 118, '큰 독(옹관) 여러 개 · 때를 달리해 묻음', 'middle', 'd-txs') + T(28, 194, '둘레 도랑', 'start', 'd-txs') + T(160, 198, '독무덤 언덕 단면 · 대략', 'middle', 'd-txs'),
+  hwanhae: () => WATER(150) + R(0, 150, 150, 50, 'd-earth') + L(0, 150, 150, 150) + P('M120 150V96L150 90L176 150Z', 'd-stone') + STONES(126, 100, 40, 48, 5) +
+    T(60, 140, '뭍 쪽', 'middle', 'd-txs') + T(240, 140, '바다 쪽', 'middle', 'd-txs') + T(150, 82, '현무암 돌담 쌓기 · 높이 약 3 m', 'middle', 'd-txs') + T(160, 196, '바닷가 돌 성벽 단면 · 대략', 'middle', 'd-txs'),
+  jejuchoga: () => GROUND(176) + P('M40 112Q160 52 280 112L280 120Q160 62 40 120Z', 'd-roof') + Array.from({ length: 7 }, (_, i) => L(64 + i * 32, 78 + Math.abs(3 - i) * 6, 64 + i * 32, 116)).join('') + L(48, 96, 272, 96) +
+    R(60, 118, 200, 58, 'd-floor') + R(48, 118, 12, 58, 'd-stone') + R(260, 118, 12, 58, 'd-stone') +
+    T(160, 46, '새(띠) 지붕 · 새줄로 그물처럼 얽음', 'middle', 'd-txs') + T(160, 148, '나무 · 흙 벽 안채', 'middle', 'd-txs') + T(8, 192, '현무암 덧벽(양 끝)', 'start', 'd-txs') + T(160, 196, '제주 초가 단면 · 대략', 'middle', 'd-txs'),
+  stonepagoda7: () => GROUND(184) + R(110, 164, 100, 20, 'd-stone') + R(118, 150, 84, 14, 'd-stone') +
+    Array.from({ length: 7 }, (_, i) => { const w = 60 - i * 5, y = 136 - i * 17, x = 160 - w / 2; return R(x + 8, y, w - 16, 12, 'd-stone') + P(`M${x - 6} ${y}H${x + w + 6}L${x + w - 4} ${y - 5}H${x + 4}Z`, 'd-stone'); }).join('') + L(160, 18, 160, 32) +
+    T(250, 170, '두 층 기단', 'start', 'd-txs') + T(250, 100, '몸돌 · 지붕돌 7층', 'start', 'd-txs') + T(250, 30, '머리 장식', 'start', 'd-txs') + T(160, 198, '돌탑 단면 · 대략', 'middle', 'd-txs'),
+  terraceh: () => GROUND(184) + STEPS11(20, 184, 4, 70, 22) + R(220, 80, 70, 16, 'd-wood') + P('M210 80L255 52L300 80Z', 'd-roof') + COLS(226, 4, 20, 96, 0, 4) +
+    T(60, 140, '돌 축대를 계단처럼', 'middle', 'd-txs') + T(255, 44, '꼭대기 정전(사라짐 · 짐작)', 'middle', 'd-txs') + P('M210 80L255 52L300 80', 'd-ln-gs') + T(160, 198, '비탈 궁터 단면 · 대략', 'middle', 'd-txs'),
+  slabbridge: () => WATER(150) + R(0, 120, 60, 80, 'd-earth') + R(260, 120, 60, 80, 'd-earth') + R(104, 120, 14, 50, 'd-stone') + R(202, 120, 14, 50, 'd-stone') + R(56, 112, 208, 10, 'd-stone') + R(56, 104, 208, 8, 'd-stoneslab') +
+    T(160, 96, '판돌을 깐 다리 바닥', 'middle', 'd-txs') + T(160, 140, '돌기둥 위 시렁돌', 'middle', 'd-txs') + T(160, 196, '돌 널다리 단면 · 대략', 'middle', 'd-txs')
+});
+Object.assign(PLAN, {
+  sansa: () => R(120, 30, 80, 36, 'd-floor') + R(30, 80, 50, 60, 'd-floor') + R(240, 80, 50, 60, 'd-floor') + R(120, 154, 80, 30, 'd-floor') + R(100, 76, 120, 68, 'd-light') +
+    T(160, 52, '부처 모신 집', 'middle', 'd-txs') + T(55, 112, '강당', 'middle', 'd-txs') + T(265, 112, '승방', 'middle', 'd-txs') + T(160, 172, '누각(드나듦)', 'middle', 'd-txs') + T(160, 114, '마당', 'middle', 'd-txs'),
+  samseong: () => P('M40 40H280V180H40Z', 'd-ln') + C(160, 92, 14, 'd-earth2') + C(126, 132, 8, 'd-earth2') + C(194, 132, 8, 'd-earth2') + R(220, 50, 50, 26, 'd-floor') +
+    T(160, 70, '구멍 셋 「品」 자 꼴', 'middle', 'd-txs') + T(245, 66, '사당', 'middle', 'd-txs') + T(160, 196, '돌담 안 · 대략', 'middle', 'd-txs'),
+  gyeonggi: () => R(130, 160, 60, 20, 'd-floor') + R(130, 110, 60, 20, 'd-floor') + R(120, 30, 80, 40, 'd-floor') + R(146, 70, 28, 16, 'd-floor') + R(90, 30, 30, 40, 'd-light') + R(200, 30, 30, 40, 'd-light') + L(160, 86, 160, 110) + L(160, 130, 160, 160) +
+    T(160, 54, '정전(어진)', 'middle', 'd-txs') + T(230, 80, '튀어나온 앞칸 · 丁 꼴', 'start', 'd-txs') + T(160, 124, '안 문', 'middle', 'd-txs') + T(160, 174, '바깥 문', 'middle', 'd-txs') + T(105, 22, '날개 칸', 'middle', 'd-txs')
 });
 
 {

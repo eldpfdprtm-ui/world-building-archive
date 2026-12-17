@@ -815,3 +815,30 @@ Object.assign(DRAW, {
   menkaure: () => GROUND(176) + P('M40 176L160 60L280 176Z', 'd-earth3') + P('M40 176L160 60L280 176', 'd-ln-gs') + P('M40 176L66 151H254L280 176Z', 'd-stone') +
     T(160, 54, '처음 꼴(겉돌 있을 때 · 짐작)', 'middle', 'd-txs') + T(160, 130, '속 돌(석회암)', 'middle', 'd-txs') + T(160, 168, '아래 몇 켜 화강암 겉돌만 남음', 'middle', 'd-txs') + T(160, 192, '멘카우레 피라미드 겉돌 · 대략', 'middle', 'd-txs')
 });
+
+/* ───────── 17판 · 남녘 · 북녘 고장 ───────── */
+Object.assign(DRAW, {
+  ongkwan: () => GROUND(170) + P('M30 170Q60 92 160 88Q260 92 290 170Z', 'd-earth2') + P('M20 170V182H300V170', 'd-ln-gs') +
+    P('M96 132l40 -6l4 12l-40 6z', 'd-stone') + P('M170 140l44 2l-2 12l-44 -2z', 'd-stone') + P('M120 156l40 0l0 10l-40 0z', 'd-stone') +
+    T(160, 80, '흙을 여러 겹 다져 쌓은 무덤 언덕', 'middle', 'd-txs') + T(160, 118, '큰 독(옹관) 여러 개 · 때를 달리해 묻음', 'middle', 'd-txs') + T(28, 194, '둘레 도랑', 'start', 'd-txs') + T(160, 198, '독무덤 언덕 단면 · 대략', 'middle', 'd-txs'),
+  hwanhae: () => WATER(150) + R(0, 150, 150, 50, 'd-earth') + L(0, 150, 150, 150) + P('M120 150V96L150 90L176 150Z', 'd-stone') + STONES(126, 100, 40, 48, 5) +
+    T(60, 140, '뭍 쪽', 'middle', 'd-txs') + T(240, 140, '바다 쪽', 'middle', 'd-txs') + T(150, 82, '현무암 돌담 쌓기 · 높이 약 3 m', 'middle', 'd-txs') + T(160, 196, '바닷가 돌 성벽 단면 · 대략', 'middle', 'd-txs'),
+  jejuchoga: () => GROUND(176) + P('M40 112Q160 52 280 112L280 120Q160 62 40 120Z', 'd-roof') + Array.from({ length: 7 }, (_, i) => L(64 + i * 32, 78 + Math.abs(3 - i) * 6, 64 + i * 32, 116)).join('') + L(48, 96, 272, 96) +
+    R(60, 118, 200, 58, 'd-floor') + R(48, 118, 12, 58, 'd-stone') + R(260, 118, 12, 58, 'd-stone') +
+    T(160, 46, '새(띠) 지붕 · 새줄로 그물처럼 얽음', 'middle', 'd-txs') + T(160, 148, '나무 · 흙 벽 안채', 'middle', 'd-txs') + T(8, 192, '현무암 덧벽(양 끝)', 'start', 'd-txs') + T(160, 196, '제주 초가 단면 · 대략', 'middle', 'd-txs'),
+  stonepagoda7: () => GROUND(184) + R(110, 164, 100, 20, 'd-stone') + R(118, 150, 84, 14, 'd-stone') +
+    Array.from({ length: 7 }, (_, i) => { const w = 60 - i * 5, y = 136 - i * 17, x = 160 - w / 2; return R(x + 8, y, w - 16, 12, 'd-stone') + P(`M${x - 6} ${y}H${x + w + 6}L${x + w - 4} ${y - 5}H${x + 4}Z`, 'd-stone'); }).join('') + L(160, 18, 160, 32) +
+    T(250, 170, '두 층 기단', 'start', 'd-txs') + T(250, 100, '몸돌 · 지붕돌 7층', 'start', 'd-txs') + T(250, 30, '머리 장식', 'start', 'd-txs') + T(160, 198, '돌탑 단면 · 대략', 'middle', 'd-txs'),
+  terraceh: () => GROUND(184) + STEPS11(20, 184, 4, 70, 22) + R(220, 80, 70, 16, 'd-wood') + P('M210 80L255 52L300 80Z', 'd-roof') + COLS(226, 4, 20, 96, 0, 4) +
+    T(60, 140, '돌 축대를 계단처럼', 'middle', 'd-txs') + T(255, 44, '꼭대기 정전(사라짐 · 짐작)', 'middle', 'd-txs') + P('M210 80L255 52L300 80', 'd-ln-gs') + T(160, 198, '비탈 궁터 단면 · 대략', 'middle', 'd-txs'),
+  slabbridge: () => WATER(150) + R(0, 120, 60, 80, 'd-earth') + R(260, 120, 60, 80, 'd-earth') + R(104, 120, 14, 50, 'd-stone') + R(202, 120, 14, 50, 'd-stone') + R(56, 112, 208, 10, 'd-stone') + R(56, 104, 208, 8, 'd-stoneslab') +
+    T(160, 96, '판돌을 깐 다리 바닥', 'middle', 'd-txs') + T(160, 140, '돌기둥 위 시렁돌', 'middle', 'd-txs') + T(160, 196, '돌 널다리 단면 · 대략', 'middle', 'd-txs')
+});
+Object.assign(PLAN, {
+  sansa: () => R(120, 30, 80, 36, 'd-floor') + R(30, 80, 50, 60, 'd-floor') + R(240, 80, 50, 60, 'd-floor') + R(120, 154, 80, 30, 'd-floor') + R(100, 76, 120, 68, 'd-light') +
+    T(160, 52, '부처 모신 집', 'middle', 'd-txs') + T(55, 112, '강당', 'middle', 'd-txs') + T(265, 112, '승방', 'middle', 'd-txs') + T(160, 172, '누각(드나듦)', 'middle', 'd-txs') + T(160, 114, '마당', 'middle', 'd-txs'),
+  samseong: () => P('M40 40H280V180H40Z', 'd-ln') + C(160, 92, 14, 'd-earth2') + C(126, 132, 8, 'd-earth2') + C(194, 132, 8, 'd-earth2') + R(220, 50, 50, 26, 'd-floor') +
+    T(160, 70, '구멍 셋 「品」 자 꼴', 'middle', 'd-txs') + T(245, 66, '사당', 'middle', 'd-txs') + T(160, 196, '돌담 안 · 대략', 'middle', 'd-txs'),
+  gyeonggi: () => R(130, 160, 60, 20, 'd-floor') + R(130, 110, 60, 20, 'd-floor') + R(120, 30, 80, 40, 'd-floor') + R(146, 70, 28, 16, 'd-floor') + R(90, 30, 30, 40, 'd-light') + R(200, 30, 30, 40, 'd-light') + L(160, 86, 160, 110) + L(160, 130, 160, 160) +
+    T(160, 54, '정전(어진)', 'middle', 'd-txs') + T(230, 80, '튀어나온 앞칸 · 丁 꼴', 'start', 'd-txs') + T(160, 124, '안 문', 'middle', 'd-txs') + T(160, 174, '바깥 문', 'middle', 'd-txs') + T(105, 22, '날개 칸', 'middle', 'd-txs')
+});
